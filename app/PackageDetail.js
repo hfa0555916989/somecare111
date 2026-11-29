@@ -2,7 +2,7 @@ import { getContent } from "@/lib/content";
 import { localize, prefix } from "@/lib/i18n";
 import { siteUrl } from "@/lib/defaults";
 import {
-  ALWAYS_INCLUDED, APP_REVIEW_NOTE, NOT_INCLUDED, categoryOf, formatPrice, packageBySlug, packageFeatures, packageImage,
+  ALWAYS_INCLUDED, APP_REVIEW_NOTE, NOT_INCLUDED, REVISION_NOTE, categoryOf, formatPrice, packageBySlug, packageFeatures, packageImage,
   packagePath, packageSpecs, packageTitle, packagesIn,
 } from "@/lib/service-packages";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
@@ -97,6 +97,7 @@ export default async function PackageDetail({ slug, lang }) {
                   </div>
                 ))}
               </dl>
+              {p.revisions && <p className="pkd-note pkd-rev">{REVISION_NOTE[L]}</p>}
               <div className="pkd-cta">
                 <a className="btn" href={wa(waText)} target="_blank" rel="noopener">
                   <WaIcon size={18} /> {en ? "Order this package on WhatsApp" : "اطلب هذه الباقة عبر واتساب"}

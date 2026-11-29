@@ -8,10 +8,11 @@ for (const cat of P.CATEGORIES) {
     const i = L(lang);
     const rows = [];
     const spec = (key, label) => {
-      if (tiers.some((t) => t[key])) rows.push({ label, cells: tiers.map((t) => (t[key] ? t[key][i] : "—")), spec: true });
+      if (tiers.some((t) => t[key])) rows.push({ label, cells: tiers.map((t) => (t[key] ? (key === "revisions" ? t[key][i].replace(/\s*(بعد التسليم|after delivery)/, "") : t[key][i]) : "—")), spec: true });
     };
     spec("pages", lang === "ar" ? "عدد الصفحات" : "Pages");
     spec("languages", lang === "ar" ? "اللغات" : "Languages");
+    spec("revisions", lang === "ar" ? "التعديلات بعد التسليم" : "Revisions after delivery");
     spec("delivery", lang === "ar" ? "مدة التسليم" : "Delivery");
     let feats = cat.features;
     if (cat.id === "store") {
