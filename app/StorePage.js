@@ -9,6 +9,8 @@ import AdvancedFeatures from "./AdvancedFeatures";
 import PreviousWork from "./PreviousWork";
 import { NOTE_AR, NOTE_EN, OFFER_DESC_AR, OFFER_DESC_EN, offerJsonLd } from "@/lib/platform-offer";
 import StoreCare from "./StoreCare";
+import PackageTiers from "./PackageTiers";
+import { cardPackageSlug, packagePath, storeCardFeatures } from "@/lib/service-packages";
 import { STORE_CARE } from "@/lib/store-care";
 
 const FAQ = {
@@ -105,14 +107,14 @@ export default async function StorePage({ lang }) {
             <div className="pk-grid">
               {/* صفحة المتاجر تعرض باقات المتجر فقط، والمواقع والتطبيقات الخدمية في الرئيسية وصفحة الباقات */}
               {(c.packages || []).filter((p) => !p.oneTime).map((p) => (
-                <article key={p.name} id={isBigStorePackage(p) ? "big-store" : undefined} className={"pk" + (p.featured ? " pk-featured" : "")}>
+                <article key={p.name} id={isBigStorePackage(p) ? "big-store" : undefined} className={"pk" + (p.featured ? " pk-featured" : "") + (cardPackageSlug(p) ? " pk-linked" : "")}>
                   <div className="pk-head">
                     {p.icon && <span className="ic-ring"><Icon name={p.icon} size={26} /></span>}
-                    <div>{p.label && <p className="pk-label">{p.label}</p>}<h3>{p.name}</h3></div>
+                    <div>{p.label && <p className="pk-label">{p.label}</p>}<h3>{cardPackageSlug(p) ? <a className="pk-card-link" href={packagePath(cardPackageSlug(p), c.lang)}>{p.name}</a> : p.name}</h3></div>
                   </div>
                   <PackagePrice p={p} />
                   {p.desc && <p className="pk-desc">{p.desc}</p>}
-                  <PackagePoints features={p.features} lang={c.lang} />
+                  <PackagePoints features={storeCardFeatures(p.features, c.lang)} lang={c.lang} />
                   <StoreShowcase data={packageShowcase(p)} lang={c.lang} />
                   <a className={"btn" + (p.featured ? "" : " btn-ghost")} href={waLink(p.name)} target="_blank" rel="noopener">{copy.order}</a>
                 </article>
@@ -149,6 +151,12 @@ export default async function StorePage({ lang }) {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="tiers-section" className="sec">
+          <div className="wrap">
+            <PackageTiers lang={c.lang} />
           </div>
         </section>
 

@@ -2,6 +2,7 @@ import { getContent } from "@/lib/content";
 import { siteUrl } from "@/lib/defaults";
 import { SEO_DATE, SEO_PAGES } from "@/lib/seo-pages";
 import { RESERVED_SLUGS, SITE_NAV } from "@/lib/sitelinks";
+import { PACKAGE_SLUGS } from "@/lib/service-packages";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,11 @@ export default async function sitemap() {
     ...SITE_NAV.flatMap((item) => [
       { url: `${base}${item.path}`, lastModified: dated, changeFrequency: "weekly", priority: 0.8, alternates: { languages: both(item.path) } },
       { url: `${base}/en${item.path}`, lastModified: dated, changeFrequency: "weekly", priority: 0.7, alternates: { languages: both(item.path) } },
+    ]),
+    // صفحة لكل باقة تفصيلية
+    ...PACKAGE_SLUGS.flatMap((slug) => [
+      { url: `${base}/packages/${slug}`, lastModified: dated, changeFrequency: "monthly", priority: 0.8, alternates: { languages: both(`/packages/${slug}`) } },
+      { url: `${base}/en/packages/${slug}`, lastModified: dated, changeFrequency: "monthly", priority: 0.6, alternates: { languages: both(`/packages/${slug}`) } },
     ]),
     ...SEO_PAGES.map((p) => ({
       url: `${base}${p.path}`,

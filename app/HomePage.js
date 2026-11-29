@@ -15,6 +15,7 @@ import { isBigStorePackage } from "@/lib/big-store";
 import { PackagePoints, packageShowcase } from "./PackagePoints";
 import { DemoCarousel } from "./StoreShowcase";
 import { SecTag, Terminal, CodeCard, Frame, PackageVisual } from "./CodeParts";
+import { cardPackageSlug, packagePath } from "@/lib/service-packages";
 
 // روابط النسختين لجوجل (hreflang)
 export const homeAlternates = (lang) => ({
@@ -108,14 +109,16 @@ export default async function HomePage({ lang }) {
               <p className="sub">{c.titles.packagesSub}</p>
             </div>
             <div className="pk-grid">
-              {c.packages.map((p, i) => (
-                <article key={i} id={isBigStorePackage(p) ? "big-store" : undefined} className="pk pk-shot">
+              {c.packages.map((p, i) => {
+                const slug = cardPackageSlug(p);
+                return (
+                <article key={i} id={isBigStorePackage(p) ? "big-store" : undefined} className={"pk pk-shot" + (slug ? " pk-linked" : "")}>
                   <PackageVisual p={p} lang={c.lang} />
                   {p.icon && <span className="ic-ring"><Icon name={p.icon} size={24} /></span>}
                   <div className="pk-body">
                     <div>
                       {p.label && <p className="pk-label">{p.label}</p>}
-                      <h3>{p.name}</h3>
+                      <h3>{slug ? <a className="pk-card-link" href={packagePath(slug, c.lang)}>{p.name}</a> : p.name}</h3>
                     </div>
                     {p.desc && <p className="pk-desc">{p.desc}</p>}
                     <PackagePoints features={p.features} lang={c.lang} />
@@ -131,7 +134,8 @@ export default async function HomePage({ lang }) {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

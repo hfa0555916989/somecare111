@@ -7,6 +7,7 @@ import { SiteHeader, SiteFooter } from "./SiteChrome";
 import { DemoGallery } from "./StoreShowcase";
 import { makeWaLink, WaIcon } from "./HomePage";
 import PriceAddendum from "./PriceAddendum";
+import { StartsFromLinks } from "./PackageTiers";
 
 function Parts({ parts }) {
   return (
@@ -117,6 +118,7 @@ export default async function SeoArticle({ id }) {
           <div className="prose">
             <Blocks blocks={page.blocks} />
             <PriceAddendum lang="ar" />
+            <StartsFromLinks lang="ar" />
           </div>
           <p>
             <a className="btn" href={wa} target="_blank" rel="noopener">

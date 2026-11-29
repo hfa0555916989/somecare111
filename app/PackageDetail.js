@@ -1,0 +1,173 @@
+import { getContent } from "@/lib/content";
+import { localize, prefix } from "@/lib/i18n";
+import { siteUrl } from "@/lib/defaults";
+import {
+  ALWAYS_INCLUDED, APP_REVIEW_NOTE, NOT_INCLUDED, categoryOf, formatPrice, packageBySlug, packageFeatures, packageImage,
+  packagePath, packageSpecs, packageTitle, packagesIn,
+} from "@/lib/service-packages";
+import { SiteFooter, SiteHeader } from "./SiteChrome";
+import { makeWaLink, WaIcon } from "./HomePage";
+import { TierCard } from "./PackageTiers";
+
+export function packageMeta(slug, lang) {
+  const p = packageBySlug(slug);
+  if (!p) return {};
+  const en = lang === "en";
+  const title = `${packageTitle(p, lang)} ${en ? `for ${formatPrice(p.price)} SAR` : `بـ ${formatPrice(p.price)} ريال`} | ${en ? "Developer Hassan" : "المطور حسن"}`;
+  const features = packageFeatures(p, lang);
+  const description = en
+    ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR one-time. ${features.slice(0, 4).join(", ")}. Domain, hosting and one year of support included. Delivery: ${p.delivery[1]}.`
+    : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة: ${features.slice(0, 4).join("، ")}. يشمل الدومين والاستضافة والدعم الفني لسنة. مدة التسليم: ${p.delivery[0]}.`;
+  const path = packagePath(p, lang);
+  const image = { url: packageImage(p), width: 1080, height: 1350, alt: packageTitle(p, lang) };
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: path, languages: { "ar-SA": packagePath(p, "ar"), en: packagePath(p, "en"), "x-default": packagePath(p, "ar") } },
+    robots: { index: true, follow: true },
+    openGraph: { type: "website", locale: en ? "en_US" : "ar_SA", url: path, title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [packageImage(p)] },
+  };
+}
+
+export default async function PackageDetail({ slug, lang }) {
+  const p = packageBySlug(slug);
+  const c = localize(await getContent(), lang);
+  const en = c.lang === "en";
+  const L = en ? "en" : "ar";
+  const cat = categoryOf(p);
+  const wa = makeWaLink(c);
+  const home = prefix(c.lang) || "/";
+  const title = packageTitle(p, L);
+  const features = packageFeatures(p, L);
+  const specs = packageSpecs(p, L);
+  const siblings = packagesIn(p.cat);
+  const site = siteUrl(c);
+  const url = `${site}${packagePath(p, L)}`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: en ? "Home" : "الرئيسية", item: en ? `${site}/en` : `${site}/` },
+          { "@type": "ListItem", position: 2, name: en ? "Packages" : "الباقات", item: `${site}${en ? "/en" : ""}/packages` },
+          { "@type": "ListItem", position: 3, name: title, item: url },
+        ],
+      },
+      {
+        "@type": "Product",
+        name: title,
+        image: `${site}${packageImage(p)}`,
+        description: features.join(en ? ", " : "، "),
+        brand: { "@type": "Brand", name: en ? "Developer Hassan" : "المطور حسن" },
+        offers: { "@type": "Offer", price: String(p.price), priceCurrency: "SAR", availability: "https://schema.org/InStock", url },
+      },
+    ],
+  };
+  const waText = en ? `${title} (${formatPrice(p.price)} SAR)` : `${title} (${formatPrice(p.price)} ريال)`;
+
+  return (
+    <>
+      <SiteHeader c={c} icon={<WaIcon size={18} />} altPath={`/packages/${p.slug}`} />
+      <main className="page-main">
+        <div className="wrap">
+          <nav className="crumbs" aria-label={en ? "Breadcrumb" : "مسار التنقل"}>
+            <a href={home}>{en ? "Home" : "الرئيسية"}</a>
+            <span aria-hidden="true">/</span>
+            <a href={`${prefix(c.lang)}/packages`}>{en ? "Packages" : "الباقات"}</a>
+            <span aria-hidden="true">/</span>
+            <a href={`${prefix(c.lang)}/packages#tiers-${p.cat}`}>{en ? cat.en : cat.ar}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{en ? p.en : p.ar}</span>
+          </nav>
+          <div className="pkd">
+            <div className="pkd-main">
+              <p className="pk-label">{en ? cat.en : cat.ar}</p>
+              <h1>{title}</h1>
+              <p className="pkd-price">
+                <strong>{formatPrice(p.price)}</strong> <span>{en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"}</span>
+              </p>
+              <p className="sub">{en ? cat.leadEn : cat.leadAr}</p>
+              <dl className="pkd-specs">
+                {specs.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="pkd-cta">
+                <a className="btn" href={wa(waText)} target="_blank" rel="noopener">
+                  <WaIcon size={18} /> {en ? "Order this package on WhatsApp" : "اطلب هذه الباقة عبر واتساب"}
+                </a>
+                <a className="btn btn-ghost" href={`${prefix(c.lang)}/contact`}>
+                  {en ? "Contact us" : "تواصل معنا"}
+                </a>
+              </div>
+            </div>
+            <figure className="pkd-img">
+              <a href={packageImage(p)} target="_blank" rel="noopener">
+                <img src={packageImage(p, "webp")} width="1080" height="1350" alt={title} />
+              </a>
+            </figure>
+          </div>
+
+          <h2 className="sec-h3">{en ? "Full specifications" : "المواصفات الكاملة"}</h2>
+          <ul className="pkd-list">
+            {features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+
+          <div className="pkd-cols">
+            <section>
+              <h2 className="sec-h3">{en ? "Included" : "مشمول في الباقة"}</h2>
+              <ul className="pkd-list">
+                {ALWAYS_INCLUDED[L].map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h2 className="sec-h3">{en ? "Not included" : "غير مشمول"}</h2>
+              <ul className="pkd-list pkd-no">
+                {NOT_INCLUDED[L].map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              {p.apps && <p className="pkd-note">{APP_REVIEW_NOTE[L]}</p>}
+              {p.customFeatures && (
+                <p className="pkd-note">
+                  {en
+                    ? `The ${p.customFeatures} custom features are named in the contract before work starts. Any other feature is quoted separately.`
+                    : `الميزات الخاصة (حتى ${p.customFeatures}) تُكتب بالاسم في العقد قبل بدء العمل، وأي ميزة غيرها تتسعّر بشكل منفصل.`}
+                </p>
+              )}
+            </section>
+          </div>
+
+          <p className="pkd-note">
+            {en
+              ? "The quote and the contract for this package list these same specifications, the delivery time and the support."
+              : "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة التسليم والدعم."}
+          </p>
+
+          <h2 className="sec-h3">{en ? `All ${cat.en.toLowerCase()} packages` : `كل باقات ${cat.ar}`}</h2>
+          <div className="tier-grid">
+            {siblings.map((s) => (
+              <TierCard key={s.slug} p={s} lang={L} />
+            ))}
+          </div>
+          <p className="page-cta">
+            <a className="btn btn-ghost" href={`${prefix(c.lang)}/packages`}>
+              {en ? "All packages and prices" : "كل الباقات والأسعار"}
+            </a>
+          </p>
+        </div>
+      </main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <SiteFooter c={c} />
+    </>
+  );
+}

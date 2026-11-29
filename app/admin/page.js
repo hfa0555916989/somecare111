@@ -17,6 +17,7 @@ import Guide from "./Guide";
 import Stores from "./Stores";
 import Subscriptions from "./Subscriptions";
 import { DOC_TEMPLATES } from "@/lib/doc-templates";
+import { CATEGORIES, SERVICE_PACKAGES, packageBySlug, packageDocParts, packageTitle, formatPrice, packagePath } from "@/lib/service-packages";
 
 // مسودة التعديلات على هذا الجهاز (تُحفظ تلقائياً حتى لا تضيع قبل الضغط على «حفظ التغييرات»)
 const DRAFT_KEY = "admin-draft";
@@ -934,6 +935,98 @@ function IdeaCard({ doc, setDoc, ai, packages, addons, siteFeatures }) {
   );
 }
 
+// بناء عرض سعر أو عقد من باقة تفصيلية: السعر والمواصفات الكاملة والمشمول وغير المشمول والتسليم والدعم من lib/service-packages.js
+function docFromServicePackage(base, slug, customFeatures) {
+  const parts = packageDocParts(slug, { customFeatures });
+  if (!parts) return base;
+  const kind = base.type === "contract" ? "عقد" : "عرض سعر";
+  const doc = {
+    ...base,
+    title: parts.title,
+    intro: `${kind} لباقة ${parts.title} بسعر ${formatPrice(parts.sections[0].price)} ريال، بالمواصفات الكاملة في الملحق.`,
+    sections: parts.sections,
+    duration: parts.duration,
+    support: parts.support,
+    annex: parts.annex,
+    pkg: parts.pkg,
+    customFeatures: parts.customFeatures,
+  };
+  return { ...doc, payments: paymentPlan(doc), terms: withPaymentTerm(doc.terms) };
+}
+
+// يحدّث ملحق «الميزات الخاصة» في وثيقة الباقة المؤسسية بدون المساس ببقية البنود
+function withCustomFeatures(doc, list) {
+  const p = packageBySlug(doc.pkg);
+  if (!p?.customFeatures) return doc;
+  const fresh = packageDocParts(p, { customFeatures: list });
+  const block = fresh.annex.find((a) => a.title.startsWith("الميزات البرمجية الخاصة"));
+  const annex = (doc.annex || []).filter((a) => !String(a.title || "").startsWith("الميزات البرمجية الخاصة"));
+  return { ...doc, customFeatures: list, annex: [...annex, block] };
+}
+
+function ServicePackagePicker({ k, onPick }) {
+  const [type, setType] = useState("quote");
+  const [cat, setCat] = useState("store");
+  const [slug, setSlug] = useState("");
+  const [client, setClient] = useState({ name: "", phone: "" });
+  const [custom, setCustom] = useState(["", "", ""]);
+  const p = packageBySlug(slug);
+  const list = SERVICE_PACKAGES.filter((x) => x.cat === cat);
+  return (
+    <div className="adm-card">
+      <b>عرض سعر أو عقد من باقة</b>
+      <span className="adm-hint">اختر الباقة فتنكتب في الوثيقة تلقائياً بسعرها ومواصفاتها الكاملة، والمشمول وغير المشمول، ومدة التسليم والتعديلات والدعم. نفس البيانات المعروضة في صفحات الباقات على الموقع.</span>
+      <div className="acc-chips small">
+        {[["quote", "عرض سعر"], ["contract", "عقد"]].map(([v, l]) => (
+          <button key={v} type="button" className={type === v ? "on" : ""} onClick={() => setType(v)}>{l}</button>
+        ))}
+      </div>
+      <div className="acc-chips small">
+        {CATEGORIES.map((c) => (
+          <button key={c.id} type="button" className={cat === c.id ? "on" : ""} onClick={() => { setCat(c.id); setSlug(""); }}>{c.ar}</button>
+        ))}
+      </div>
+      <div className="acc-chips small">
+        {list.map((x) => (
+          <button key={x.slug} type="button" className={slug === x.slug ? "on" : ""} onClick={() => setSlug(x.slug)}>{x.ar} · {formatPrice(x.price)}</button>
+        ))}
+      </div>
+      {p && (
+        <>
+          <div className="row">
+            <Text label="اسم العميل (اختياري)" value={client.name} onChange={(v) => setClient({ ...client, name: v })} />
+            <Text label="الجوال (اختياري)" ltr value={client.phone} onChange={(v) => setClient({ ...client, phone: v })} />
+          </div>
+          {p.customFeatures > 0 && (
+            <>
+              <span className="acc-lbl">الميزات البرمجية الخاصة (حتى {p.customFeatures})، تُكتب بالاسم في الوثيقة</span>
+              {custom.slice(0, p.customFeatures).map((v, i) => (
+                <Text key={i} label={`الميزة ${i + 1}`} value={v} onChange={(x) => setCustom(custom.map((y, j) => (j === i ? x : y)))} />
+              ))}
+            </>
+          )}
+          <div className="note info">
+            {packageTitle(p, "ar")}: <b style={{ color: "#d4a84b" }}>{formatPrice(p.price)} ريال</b> · التسليم {p.delivery[0]} ·{" "}
+            <a href={packagePath(p)} target="_blank" rel="noopener">صفحة الباقة</a>
+          </div>
+          <button
+            type="button"
+            className="primary"
+            style={{ justifySelf: "start" }}
+            onClick={() => {
+              const base = blankDoc(type, k);
+              const doc = docFromServicePackage({ ...base, client: { ...base.client, name: client.name.trim(), phone: client.phone.trim() } }, p.slug, custom);
+              onPick(doc);
+            }}
+          >
+            إنشاء {type === "contract" ? "العقد" : "عرض السعر"} من الباقة
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
 // بداية عرض السعر: العميل، ثم باقة واحدة بمستواها أو مشروع خاص، وفكرة العميل اختيارياً
 function QuoteStarter({ k, packages = [], addons, siteFeatures, ai, onDone, onCancel }) {
   const offers = packages.map((p) => ({ p, o: packageOptions(p) })).filter((x) => x.o.name && (x.o.once.length || x.o.monthly.length));
@@ -1090,6 +1183,26 @@ function DocEditor({ doc, setDoc, k, items, ai, packages, addons, siteFeatures, 
         </label>
         <Text label="رقم الوثيقة (اتركه فارغاً للترقيم التلقائي)" ltr value={doc.number} onChange={(v) => set("number", v)} />
       </div>
+      {packageBySlug(doc.pkg) && (
+        <div className="note info">
+          مبنية على باقة: <b>{packageTitle(packageBySlug(doc.pkg), "ar")}</b> ({formatPrice(packageBySlug(doc.pkg).price)} ريال)
+          {packageBySlug(doc.pkg).customFeatures > 0 && !(doc.status === "accepted") && (
+            <div style={{ display: "grid", gap: 6, marginTop: 8 }}>
+              {[0, 1, 2].slice(0, packageBySlug(doc.pkg).customFeatures).map((i) => (
+                <Text
+                  key={i}
+                  label={`الميزة الخاصة ${i + 1}`}
+                  value={(doc.customFeatures || [])[i] || ""}
+                  onChange={(v) => {
+                    const next = [0, 1, 2].map((j) => (j === i ? v : (doc.customFeatures || [])[j] || ""));
+                    setDoc(withCustomFeatures(doc, next));
+                  }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
       {dup && (
         <div className="note">
           الرقم {dup.number} مستخدم في وثيقة محفوظة ({DOC_STATUS[dup.status]}).
@@ -1432,6 +1545,13 @@ function Docs({ k, saved = {}, setK, about, site, packages, addons, siteFeatures
             <button type="button" className="gold" onClick={() => setEditing(blankDoc("contract", k))}>+ عقد جديد</button>
             <button type="button" className="gold" onClick={() => setEditing(blankDoc("invoice", k))}>+ فاتورة جديدة</button>
           </div>
+          <ServicePackagePicker
+            k={k}
+            onPick={(doc) => {
+              setEditing(doc);
+              setMsg("راجع الوثيقة ثم احفظ. المواصفات من الباقة كما هي في الموقع.");
+            }}
+          />
           {templates.length > 0 && (
             <div className="adm-card">
               <b>قوالب جاهزة</b>

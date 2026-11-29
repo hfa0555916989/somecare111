@@ -5,6 +5,10 @@ import { BIG_STORE_NAME, BIG_STORE_PRODUCT, STORE_PAGE_FREE } from "@/lib/big-st
 import { PackagePoints, StoreShowcase, packageShowcase } from "../PackagePoints";
 import PriceAddendum from "../PriceAddendum";
 import StoreCare from "../StoreCare";
+import PackageTiers from "../PackageTiers";
+import { packagePath } from "@/lib/service-packages";
+
+const PLAN_PAGES = { purchase: "store-no-apps", website: "intro-basic", service: "service-basic" };
 import { STORE_CARE } from "@/lib/store-care";
 
 export const dynamic = "force-dynamic";
@@ -86,7 +90,11 @@ const PLANS = [
   },
 ];
 
-const OFFER = { name: BIG_STORE_NAME, items: BIG_STORE_PRODUCT };
+// المتجر بـ 8,500 ريال بدون تطبيقات، والتطبيقان في المتجر مع تطبيقين من 12,500 ريال
+const OFFER = {
+  name: BIG_STORE_NAME,
+  items: BIG_STORE_PRODUCT.map((f) => (/تطبيق جوال iOS/.test(f) ? "تطبيق جوال iOS وAndroid للمتجر: في المتجر مع تطبيقين من 12,500 ريال" : f)),
+};
 
 const FREE = STORE_PAGE_FREE;
 
@@ -160,8 +168,8 @@ export default async function AppStoreDevelopment() {
             <p className="sub">شراء لمرة واحدة بدون اشتراكات.</p>
             <div className="pk-grid">
               {PLANS.map((p, i) => (
-                <article key={p.id} id={p.id} className={i === 0 ? "pk pk-featured" : "pk"}>
-                  <div className="pk-head"><div><h3>{p.name}</h3></div></div>
+                <article key={p.id} id={p.id} className={(i === 0 ? "pk pk-featured" : "pk") + (PLAN_PAGES[p.id] ? " pk-linked" : "")}>
+                  <div className="pk-head"><div><h3>{PLAN_PAGES[p.id] ? <a className="pk-card-link" href={packagePath(PLAN_PAGES[p.id], "ar")}>{p.name}</a> : p.name}</h3></div></div>
                   <p className="pk-price">
                     <strong>{p.price}</strong>
                     <span>{p.unit}</span>
@@ -177,7 +185,7 @@ export default async function AppStoreDevelopment() {
         <section id="big-store" className="sec sec-alt">
           <div className="wrap narrow">
             <h2>ماذا يشمل المتجر</h2>
-            <p className="sub">كل المزايا الحالية ضمن سعر 8,500 ريال.</p>
+            <p className="sub">كل المزايا الحالية ضمن سعر 8,500 ريال، والتطبيقان في المتجر مع تطبيقين الذي يبدأ من 12,500 ريال.</p>
             <PackagePoints features={OFFER.items} lang="ar" />
             <StoreShowcase data={packageShowcase(OFFER)} lang="ar" />
           </div>
@@ -199,6 +207,12 @@ export default async function AppStoreDevelopment() {
         </section>
 
         <PriceAddendum lang="ar" />
+
+        <section id="tiers-section" className="sec">
+          <div className="wrap">
+            <PackageTiers lang="ar" />
+          </div>
+        </section>
 
         <section id="faq" className="sec">
           <div className="wrap narrow">

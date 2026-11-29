@@ -14,6 +14,8 @@ import PriceAddendum from "./PriceAddendum";
 import { DemoGallery } from "./StoreShowcase";
 import PreviousWork from "./PreviousWork";
 import StoreCare from "./StoreCare";
+import PackageTiers, { StartsFromLinks } from "./PackageTiers";
+import { cardPackageSlug, packagePath, storeCardFeatures } from "@/lib/service-packages";
 
 const COPY = {
   ar: {
@@ -30,9 +32,9 @@ const COPY = {
     openAdmin: "لوحة التحكم",
     ask: "اطلب هذه الخدمة",
     services: [
-      { href: "/packages", title: "مواقع تعريفية", text: "موقع يعرض خدمتك ورقم التواصل ونموذج الطلب بـ 2,300 ريال، مناسب إن لم تكن تبيع منتجات بسلة شراء." },
-      { href: "/app-design-saudi", title: "تطبيقات الجوال", text: "موقع خدمي مع تطبيق iOS وAndroid ولوحة تحكم بـ 11,300 ريال مرة واحدة." },
-      { href: "/create-online-store", title: "متجر إلكتروني مع تطبيق", text: "منتجات غير محدودة، سلة، ولوحة تحكم بـ 8,500 ريال مرة واحدة بدون اشتراكات، مع ربط الدفع والشحن، واستضافة ودعم فني لسنة ودومين مجاناً." },
+      { href: "/packages", title: "مواقع تعريفية", text: "موقع يعرض خدمتك ورقم التواصل ونموذج الطلب يبدأ من 2,300 ريال، مناسب إن لم تكن تبيع منتجات بسلة شراء." },
+      { href: "/app-design-saudi", title: "تطبيقات الجوال", text: "موقع خدمي مع تطبيق iOS وAndroid ولوحة تحكم يبدأ من 11,300 ريال مرة واحدة." },
+      { href: "/create-online-store", title: "متجر إلكتروني مع تطبيق", text: "منتجات غير محدودة، سلة، ولوحة تحكم. المتجر بدون تطبيقات يبدأ من 8,500 ريال مرة واحدة بدون اشتراكات، والمتجر مع تطبيقين iOS وAndroid يبدأ من 12,500 ريال، مع ربط الدفع والشحن، واستضافة ودعم فني لسنة ودومين مجاناً." },
       { href: "/security", title: "الأمن السيبراني", text: "خدمات الأمن للشركات بالشراكة مع فريق متخصص، في صفحة مستقلة بتفاصيلها وعرضها." },
     ],
   },
@@ -50,9 +52,9 @@ const COPY = {
     openAdmin: "Admin panel",
     ask: "Ask about this service",
     services: [
-      { href: "/en/packages", title: "Business websites", text: "A 2,300 SAR site that presents your service, phone number and inquiry form when you are not selling through a cart." },
-      { href: "/app-design-saudi", title: "Mobile apps", text: "A service website with an iOS and Android app and a dashboard for 11,300 SAR once." },
-      { href: "/create-online-store", title: "Online store with an app", text: "Unlimited products, cart and admin panel for 8,500 SAR once with no subscriptions, with payment and shipping integration, a free year of hosting and support, and a free domain." },
+      { href: "/en/packages", title: "Business websites", text: "A site from 2,300 SAR that presents your service, phone number and inquiry form when you are not selling through a cart." },
+      { href: "/app-design-saudi", title: "Mobile apps", text: "A service website with an iOS and Android app and a dashboard, starting from 11,300 SAR once." },
+      { href: "/create-online-store", title: "Online store with an app", text: "Unlimited products, cart and admin panel. A store without apps starts from 8,500 SAR once with no subscriptions, and a store with two iOS and Android apps starts from 12,500 SAR, with payment and shipping integration, a free year of hosting and support, and a free domain." },
       { href: "/en/security", title: "Cybersecurity", text: "Enterprise security services with a specialist partner, on their own page with the offer details." },
     ],
   },
@@ -159,6 +161,7 @@ export default async function SitelinkPage({ id, lang }) {
                     </article>
                   ))}
                 </div>
+                <StartsFromLinks lang={c.lang} />
                 <PriceAddendum lang={c.lang} />
                 <p className="page-cta">
                   <a className="btn" href={`${home}/contact`}>
@@ -192,8 +195,10 @@ export default async function SitelinkPage({ id, lang }) {
                 <p className="sub">{copy.packagesLead}</p>
                 <p className="pk-included-note">{c.lang === "en" ? NOTE_EN : NOTE_AR}</p>
                 <div className="pk-grid">
-                  {(c.packages || []).map((p, i) => (
-                    <article key={i} id={isBigStorePackage(p) ? "big-store" : undefined} className={"pk" + (p.featured ? " pk-featured" : "")}>
+                  {(c.packages || []).map((p, i) => {
+                    const slug = cardPackageSlug(p);
+                    return (
+                    <article key={i} id={isBigStorePackage(p) ? "big-store" : undefined} className={"pk" + (p.featured ? " pk-featured" : "") + (slug ? " pk-linked" : "")}>
                       <div className="pk-head">
                         {p.icon && (
                           <span className="ic-ring">
@@ -202,19 +207,21 @@ export default async function SitelinkPage({ id, lang }) {
                         )}
                         <div>
                           {p.label && <p className="pk-label">{p.label}</p>}
-                          <h2>{p.name}</h2>
+                          <h2>{slug ? <a className="pk-card-link" href={packagePath(slug, c.lang)}>{p.name}</a> : p.name}</h2>
                         </div>
                       </div>
                       <PackagePrice p={p} />
                       {p.desc && <p className="pk-desc">{p.desc}</p>}
-                      <PackagePoints features={p.features} lang={c.lang} />
+                      <PackagePoints features={slug === "store-no-apps" ? storeCardFeatures(p.features, c.lang) : p.features} lang={c.lang} />
                       <StoreShowcase data={packageShowcase(p)} lang={c.lang} />
                       <a className={"btn" + (p.featured ? "" : " btn-ghost")} href={wa(p.name)} target="_blank" rel="noopener">
                         {t.orderPackage}
                       </a>
                     </article>
-                  ))}
+                    );
+                  })}
                 </div>
+                <PackageTiers lang={c.lang} />
               </>
             )}
             {id === "blog" && <BlogList lang={c.lang} />}
