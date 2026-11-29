@@ -9,7 +9,6 @@ import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { Icon } from "./Icons";
 import { About, Contact, makeWaLink, WaIcon } from "./HomePage";
 import { PackagePoints, PackagePrice, StoreShowcase, packageShowcase } from "./PackagePoints";
-import { NOTE_AR, NOTE_EN } from "@/lib/platform-offer";
 import PriceAddendum from "./PriceAddendum";
 import { DemoGallery } from "./StoreShowcase";
 import PreviousWork from "./PreviousWork";
@@ -21,7 +20,7 @@ const COPY = {
   ar: {
     servicesLead: "أبني من الرياض أربعة مسارات واضحة: موقع يعرّف بنشاطك، تطبيق جوال، متجر إلكتروني مع تطبيق، وخدمات أمن سيبراني للشركات.",
     worksLead: "هذه نماذج حقيقية من المتجر التجريبي ولوحة التحكم، لترى الواجهة والطلب والإدارة قبل أن تطلب التنفيذ.",
-    packagesLead: "المواقع والمتاجر بدون اشتراكات: المتجر الإلكتروني بـ 8,500 ريال شراءً لمرة واحدة بكل المزايا الحالية، مع ربط الدفع والشحن، واستضافة مجانية لمدة سنة، ودعم فني مجاني لمدة سنة، ودومين مجاني. والموقع التعريفي بـ 2,300 ريال. والموقع الخدمي مع تطبيق iOS وAndroid بـ 11,300 ريال مرة واحدة. ونظام إدارة الأملاك بـ 7,200 ريال شامل الاستضافة والدعم الفني والدومين لسنة. وبرنامج المحاسب المحترف بـ 39 ريال شهرياً أو 390 ريال سنوياً، مع تجربة مجانية 7 أيام.",
+    packagesLead: "اختر الباقة المناسبة، والدفع مرة واحدة بدون اشتراكات.",
     blogLead: "مقالات عن انشاء المتاجر والمواقع وأسعارها. المتجر الإلكتروني بـ 8,500 ريال بدون اشتراكات، والموقع التعريفي بـ 2,300 ريال.",
     guides: "صفحات الشرح",
     posts: "المقالات",
@@ -41,7 +40,7 @@ const COPY = {
   en: {
     servicesLead: "Four clear paths from Riyadh: a business website, a mobile app, an online store with an app, and enterprise cybersecurity.",
     worksLead: "Real screenshots of the demo store and its admin panel, so you can see the shop, the cart and the dashboard before you order.",
-    packagesLead: "No subscriptions on websites and stores: the online store is 8,500 SAR as a one-time purchase with every current feature, payment and shipping integration, free hosting for one year, free technical support for one year, and a free domain. A business website is 2,300 SAR. A service website with an iOS and Android app is 11,300 SAR once. A property management system is 7,200 SAR including hosting, technical support and the domain for a year. The Professional Accountant software is 39 SAR a month or 390 SAR a year, with a 7-day free trial.",
+    packagesLead: "Pick the package that fits you. Pay once, no subscriptions.",
     blogLead: "The articles are written in Arabic. The online store is 8,500 SAR with no subscriptions, and a business website is 2,300 SAR.",
     guides: "Guides",
     posts: "Articles",
@@ -193,7 +192,6 @@ export default async function SitelinkPage({ id, lang }) {
             {id === "packages" && (
               <>
                 <p className="sub">{copy.packagesLead}</p>
-                <p className="pk-included-note">{c.lang === "en" ? NOTE_EN : NOTE_AR}</p>
                 <div className="pk-grid">
                   {(c.packages || []).map((p, i) => {
                     const slug = cardPackageSlug(p);
