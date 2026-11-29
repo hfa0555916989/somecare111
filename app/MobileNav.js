@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function MobileNav({ links, openLabel, closeLabel, navLabel }) {
+export function MobileNav({ links, openLabel, closeLabel, navLabel, extra, extraLabel }) {
   const [open, setOpen] = useState(false);
   const btn = useRef(null);
   const menu = useRef(null);
@@ -49,6 +49,12 @@ export function MobileNav({ links, openLabel, closeLabel, navLabel }) {
             {item.label}
           </a>
         ))}
+        {extra && (
+          <div className="menu-extra">
+            <span>{extraLabel}</span>
+            {extra}
+          </div>
+        )}
       </nav>
     </>
   );

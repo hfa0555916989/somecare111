@@ -69,9 +69,12 @@ export function SiteHeader({ c, icon, altPath = "/" }) {
               ...SITE_NAV.map((item) => ({ href: navHref(item, c.lang), label: item.id === "security" && sec.navLabel ? sec.navLabel : (c.lang === "en" ? item.en : item.ar) })),
               ...extra.map((p) => ({ href: `${home}/${p.slug}`, label: p.title })),
             ]}
+            extra={<ThemeToggle mode={c.theme.mode} label={t.themeToggle} title={t.themeTitle} />}
+            extraLabel={t.themeTitle}
           />
           <a className="lang-btn" href={other} hrefLang={c.lang === "en" ? "ar" : "en"} title={t.switchTitle}>
-            {t.switchLabel}
+            <span className="lang-full">{t.switchLabel}</span>
+            <span className="lang-short" aria-hidden="true">{c.lang === "en" ? t.switchLabel : "EN"}</span>
           </a>
           <ThemeToggle mode={c.theme.mode} label={t.themeToggle} title={t.themeTitle} />
           <a className="btn btn-sm" href={wa} target="_blank" rel="noopener" aria-label={t.whatsapp}>

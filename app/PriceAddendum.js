@@ -1,12 +1,17 @@
-// بطاقة السعر الحالي: المتجر 8,500 ريال مرة واحدة، والموقع التعريفي 2,300 ريال، والموقع الخدمي مع التطبيق 11,300 ريال، ونظام إدارة الأملاك 7,200 ريال، والمحاسب المحترف 39 ريال شهرياً أو 390 سنوياً.
+// بطاقة السعر الحالي: المتجر يبدأ من 8,500 ريال (ومع تطبيقين من 12,500)، والموقع التعريفي 2,300 ريال، والموقع الخدمي مع التطبيق 11,300 ريال، ونظام إدارة الأملاك 7,200 ريال، والمحاسب المحترف 39 ريال شهرياً أو 390 سنوياً.
 import { CARE_LINE_AR, CARE_LINE_EN } from "@/lib/store-care";
 
 const ROWS = {
   ar: [
     {
       label: "المتجر الإلكتروني",
-      price: "8,500 ريال مرة واحدة",
+      price: "يبدأ من 8,500 ريال مرة واحدة",
       note: "شراء بدون اشتراكات، بكل المزايا الحالية، مع ربط بوابات الدفع وشركات الشحن.",
+    },
+    {
+      label: "المتجر مع تطبيقين iOS وAndroid",
+      price: "يبدأ من 12,500 ريال مرة واحدة",
+      note: "المتجر مع تطبيقين باسمه وإشعارات، وباقات أعلى حتى المؤسسية.",
     },
     {
       label: "مجاناً مع المتجر",
@@ -15,12 +20,12 @@ const ROWS = {
     },
     {
       label: "الموقع التعريفي",
-      price: "2,300 ريال",
+      price: "يبدأ من 2,300 ريال",
       note: "موقع تعريفي احترافي بسعر ثابت مرة واحدة، يشمل لوحة تحكم مع إحصائيات الزوار، واستضافة ودعم فني لسنة، ودومين مجاني.",
     },
     {
       label: "موقع خدمي + تطبيق iOS وAndroid",
-      price: "11,300 ريال مرة واحدة",
+      price: "يبدأ من 11,300 ريال مرة واحدة",
       note: "تطبيق ويب مخصص لاستقبال الطلبات أو الحجوزات مع تطبيقين iOS وAndroid ولوحة تحكم واحدة.",
     },
     {
@@ -37,8 +42,13 @@ const ROWS = {
   en: [
     {
       label: "Online store",
-      price: "8,500 SAR one-time",
+      price: "From 8,500 SAR one-time",
       note: "A purchase with no subscriptions, with every current feature and payment and shipping integration.",
+    },
+    {
+      label: "Store with two iOS and Android apps",
+      price: "From 12,500 SAR one-time",
+      note: "The store with two branded apps and push notifications, with higher packages up to Enterprise.",
     },
     {
       label: "Free with the store",
@@ -47,12 +57,12 @@ const ROWS = {
     },
     {
       label: "Business website",
-      price: "2,300 SAR",
+      price: "From 2,300 SAR",
       note: "A professional business website at a fixed one-time price, including a control panel with visitor statistics, a year of hosting and support, and a free domain.",
     },
     {
       label: "Service website + iOS and Android app",
-      price: "11,300 SAR one-time",
+      price: "From 11,300 SAR one-time",
       note: "A custom web app for orders or bookings with iOS and Android apps and one dashboard.",
     },
     {

@@ -164,6 +164,15 @@ export default async function PackageDetail({ slug, lang }) {
               {en ? "All packages and prices" : "كل الباقات والأسعار"}
             </a>
           </p>
+          <div className="pkd-sticky">
+            <p>
+              <small>{en ? p.en : p.ar}</small>
+              <b>{formatPrice(p.price)}</b> <span>{en ? "SAR" : "ريال"}</span>
+            </p>
+            <a className="btn" href={wa(waText)} target="_blank" rel="noopener">
+              <WaIcon size={18} /> {en ? "Order now" : "اطلب الباقة"}
+            </a>
+          </div>
         </div>
       </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />

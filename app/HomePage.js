@@ -11,11 +11,12 @@ import { homeSections } from "@/lib/home-sections";
 import { PREVIOUS_WORK, PREVIOUS_WORK_COPY } from "@/lib/previous-work";
 import { DEMO_URL } from "@/lib/demo-media";
 import PriceAddendum from "./PriceAddendum";
+import { StartsFromLinks } from "./PackageTiers";
 import { isBigStorePackage } from "@/lib/big-store";
 import { PackagePoints, packageShowcase } from "./PackagePoints";
 import { DemoCarousel } from "./StoreShowcase";
 import { SecTag, Terminal, CodeCard, Frame, PackageVisual } from "./CodeParts";
-import { cardPackageSlug, packagePath } from "@/lib/service-packages";
+import { cardPackageSlug, homeCardPoints, packageBySlug, packagePath } from "@/lib/service-packages";
 
 // روابط النسختين لجوجل (hreflang)
 export const homeAlternates = (lang) => ({
@@ -89,7 +90,7 @@ export default async function HomePage({ lang }) {
             {(c.packages || []).slice(0, 3).map((p) => (
               <div key={p.name} className="stat">
                 <span className="stat-l">{p.name}</span>
-                <p className="stat-v"><strong>{p.price}</strong><span>{p.unit}</span></p>
+                <p className="stat-v">{p.pricePrefix && <small className="stat-from">{p.pricePrefix}</small>}<strong>{p.price}</strong><span>{p.unit}</span></p>
               </div>
             ))}
             <div className="stat">
@@ -107,6 +108,7 @@ export default async function HomePage({ lang }) {
             <div className="sec-head">
               <h2><Hl text={c.titles.packages} /></h2>
               <p className="sub">{c.titles.packagesSub}</p>
+              <StartsFromLinks lang={c.lang} />
             </div>
             <div className="pk-grid">
               {c.packages.map((p, i) => {
@@ -121,22 +123,61 @@ export default async function HomePage({ lang }) {
                       <h3>{slug ? <a className="pk-card-link" href={packagePath(slug, c.lang)}>{p.name}</a> : p.name}</h3>
                     </div>
                     {p.desc && <p className="pk-desc">{p.desc}</p>}
-                    <PackagePoints features={p.features} lang={c.lang} />
+                    {slug ? (
+                      <ul className="pk-key">
+                        {homeCardPoints(slug, c.lang).map((f) => (
+                          <li key={f}>{f}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <PackagePoints features={p.features} lang={c.lang} />
+                    )}
+                    {slug === "store-no-apps" && (
+                      <a className="pk-upsell" href={packagePath("store-basic", c.lang)}>
+                        {c.lang === "en" ? "With two iOS and Android apps: from 12,500 SAR" : "مع تطبيقين iOS وAndroid: يبدأ من 12,500 ريال"}
+                      </a>
+                    )}
                     <div className="pk-foot">
                       <p className="pk-price">
                         {p.pricePrefix && <small>{p.pricePrefix}</small>}
                         <strong>{p.price}</strong>
                         <span>{p.unit}</span>
                       </p>
-                      <a className="btn btn-sm" href={waLink(p.name)} target="_blank" rel="noopener">
-                        {t.orderPackage}
-                      </a>
+                      {!slug && (
+                        <a className="btn btn-sm" href={waLink(p.name)} target="_blank" rel="noopener">
+                          {t.orderPackage}
+                        </a>
+                      )}
                     </div>
+                    {slug ? (
+                      <div className="pk-cta">
+                        <a className="btn btn-sm" href={packagePath(slug, c.lang)}>
+                          {c.lang === "en" ? "Package details" : "تفاصيل الباقة"}
+                        </a>
+                        <a className="btn btn-ghost btn-sm" href={`${prefix(c.lang)}/packages#tiers-${packageBySlug(slug).cat}`}>
+                          {c.lang === "en" ? "All packages" : "عرض كل الباقات"}
+                        </a>
+                        <a className="pk-wa" href={waLink(p.name)} target="_blank" rel="noopener" aria-label={t.orderPackage}>
+                          <WaIcon size={20} />
+                        </a>
+                      </div>
+                    ) : (
+                      p.url && (
+                        <a className="more-link" href={p.url} target="_blank" rel="noopener">
+                          {c.lang === "en" ? "Visit the site" : "زيارة الموقع"}
+                        </a>
+                      )
+                    )}
                   </div>
                 </article>
                 );
               })}
             </div>
+            <p className="pk-all">
+              <a className="btn btn-ghost" href={`${prefix(c.lang)}/packages`}>
+                {c.lang === "en" ? "Compare all packages and prices" : "قارن كل الباقات والأسعار"}
+              </a>
+            </p>
           </div>
         </section>
 
@@ -148,8 +189,8 @@ export default async function HomePage({ lang }) {
             {(c.packages || []).some(isBigStorePackage) && (
               <p className="pk-included-note">
                 {c.lang === "en"
-                  ? "In the large store package with the app: payment gateway with Tabby and Tamara instalments, all shipping companies, domain and SSL, and a WhatsApp button your customers use to reach you."
-                  : "داخل باقة المتجر الكبير شامل التطبيق: بوابة الدفع مع تابي وتمارا، وربط جميع شركات الشحن، والدومين وشهادة SSL، وزر واتساب يتواصل به عملاؤك معك."}
+                  ? "In every store package, starting from 8,500 SAR: payment gateway with Tabby and Tamara instalments, all shipping companies, domain and SSL, and a WhatsApp button your customers use to reach you. The store with two apps starts from 12,500 SAR."
+                  : "داخل كل باقات المتجر التي تبدأ من 8,500 ريال: بوابة الدفع مع تابي وتمارا، وربط جميع شركات الشحن، والدومين وشهادة SSL، وزر واتساب يتواصل به عملاؤك معك. والمتجر مع تطبيقين يبدأ من 12,500 ريال."}
               </p>
             )}
             <div className="addons">
