@@ -6,7 +6,9 @@ export function TierCard({ p, lang }) {
   const en = lang === "en";
   const prev = p.level > 0;
   const fresh = packageNewFeatures(p, lang);
-  const shown = prev ? fresh : packageFeatures(p, lang);
+  const base = prev ? fresh : packageFeatures(p, lang);
+  // باقات الدعم: التعديلات الصغيرة الشهرية تظهر في البطاقة مع المزايا
+  const shown = p.edits ? [p.edits[en ? 1 : 0], ...base] : base;
   const delivery = packageSpecs(p, lang).find((r) => r[0] === (en ? "Delivery" : "مدة التسليم") || r[0] === (en ? "Response time" : "سرعة الرد"));
   return (
     <a className={"tier" + (p.featured ? " tier-featured" : "")} href={packagePath(p, lang)}>
