@@ -1228,3 +1228,6 @@ main>.sec:last-child{padding-bottom:var(--gap-sec)}
 .cmp-compact .cmp-item{transition:border-color .2s,transform .2s}
 .cmp-compact .cmp-item:hover{border-color:var(--price);transform:translateY(-2px)}
 @media(min-width:901px){.cmp-grid:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto}}
+/* الأزرار في رأس الجوال لا تنضغط أبداً، والشعار يأخذ المساحة الباقية */
+@media(max-width:600px){.nav-in>:not(.brand){flex-shrink:0}}
+@media(max-width:470px){.nav .brand-txt small{display:none}}
