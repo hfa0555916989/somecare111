@@ -1,20 +1,16 @@
 import { getContent } from "@/lib/content";
 import { localize, prefix, ui } from "@/lib/i18n";
 import { siteUrl } from "@/lib/defaults";
-import { isBigStorePackage } from "@/lib/big-store";
 import { SEO_PAGES } from "@/lib/seo-pages";
 import { DEMO_ADMIN_URL, DEMO_EMAIL, DEMO_PASSWORD, DEMO_URL } from "@/lib/demo-media";
 import { breadcrumbJsonLd, navItem } from "@/lib/sitelinks";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
-import { Icon } from "./Icons";
 import { About, Contact, makeWaLink, WaIcon } from "./HomePage";
-import { PackagePoints, PackagePrice, StoreShowcase, packageShowcase } from "./PackagePoints";
 import PriceAddendum from "./PriceAddendum";
 import { DemoGallery } from "./StoreShowcase";
 import PreviousWork from "./PreviousWork";
 import StoreCare from "./StoreCare";
 import PackageTiers, { ComparisonImages, StartsFromLinks, SupportTiers } from "./PackageTiers";
-import { cardPackageSlug, packagePath, storeCardFeatures } from "@/lib/service-packages";
 
 const COPY = {
   ar: {
@@ -192,33 +188,6 @@ export default async function SitelinkPage({ id, lang }) {
             {id === "packages" && (
               <>
                 <p className="sub">{copy.packagesLead}</p>
-                <div className="pk-grid">
-                  {(c.packages || []).map((p, i) => {
-                    const slug = cardPackageSlug(p);
-                    return (
-                    <article key={i} id={isBigStorePackage(p) ? "big-store" : undefined} className={"pk" + (p.featured ? " pk-featured" : "") + (slug ? " pk-linked" : "")}>
-                      <div className="pk-head">
-                        {p.icon && (
-                          <span className="ic-ring">
-                            <Icon name={p.icon} size={26} />
-                          </span>
-                        )}
-                        <div>
-                          {p.label && <p className="pk-label">{p.label}</p>}
-                          <h2>{slug ? <a className="pk-card-link" href={packagePath(slug, c.lang)}>{p.name}</a> : p.name}</h2>
-                        </div>
-                      </div>
-                      <PackagePrice p={p} />
-                      {p.desc && <p className="pk-desc">{p.desc}</p>}
-                      <PackagePoints features={slug === "store-no-apps" ? storeCardFeatures(p.features, c.lang) : p.features} lang={c.lang} />
-                      <StoreShowcase data={packageShowcase(p)} lang={c.lang} />
-                      <a className={"btn" + (p.featured ? "" : " btn-ghost")} href={wa(p.name)} target="_blank" rel="noopener">
-                        {t.orderPackage}
-                      </a>
-                    </article>
-                    );
-                  })}
-                </div>
                 <PackageTiers lang={c.lang} />
                 <ComparisonImages lang={c.lang} />
                 <SupportTiers lang={c.lang} />

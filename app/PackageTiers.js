@@ -46,7 +46,7 @@ export function TierGroup({ cat, lang, heading = "h2" }) {
           {en ? `starts from ${formatPrice(startsFrom(cat))} SAR${c.yearly ? " a year" : ""}` : `تبدأ من ${formatPrice(startsFrom(cat))} ريال${c.yearly ? " سنوياً" : ""}`}
         </small>
       </H>
-      <p className="sub">{en ? c.leadEn : c.leadAr}</p>
+      {c.yearly && <p className="sub">{en ? c.leadEn : c.leadAr}</p>}
       <div className="tier-grid">
         {packagesIn(cat).map((p) => (
           <TierCard key={p.slug} p={p} lang={lang} />
@@ -65,8 +65,8 @@ export default function PackageTiers({ lang, only, title, lead }) {
       <p className="sub">
         {lead ||
           (en
-            ? "Business websites start from 2,300 SAR, online stores from 8,500 SAR (with two apps from 12,500 SAR), and service websites with apps from 11,300 SAR. Every package includes a domain, hosting and one year of support, SEO setup and continuous security updates. Open any package to see its full specifications."
-            : "الموقع التعريفي يبدأ من 2,300 ريال، والمتجر الإلكتروني يبدأ من 8,500 ريال (ومع تطبيقين يبدأ من 12,500 ريال)، والموقع الخدمي مع التطبيقات يبدأ من 11,300 ريال. كل الباقات تشمل الدومين والاستضافة والدعم الفني لسنة، وضبط SEO، وتحديثات أمنية مستمرة. افتح أي باقة لترى مواصفاتها الكاملة.")}
+            ? "Every package includes a domain, hosting and one year of support, SEO setup and continuous security updates. Open any package to see its full specifications."
+            : "كل الباقات تشمل الدومين والاستضافة والدعم الفني لسنة، وضبط SEO، وتحديثات أمنية مستمرة. افتح أي باقة لترى مواصفاتها الكاملة.")}
       </p>
       {cats.map((c) => (
         <TierGroup key={c.id} cat={c.id} lang={lang} heading="h3" />
@@ -126,7 +126,7 @@ export function ComparisonImages({ lang, cats = ["intro", "store", "service"], t
                 </picture>
               </a>
               <figcaption>
-                {names[c]} · {en ? `from ${formatPrice(startsFrom(c))} SAR` : `تبدأ من ${formatPrice(startsFrom(c))} ريال`}
+                {names[c]}
               </figcaption>
             </figure>
           );
