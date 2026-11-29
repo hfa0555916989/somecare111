@@ -1316,3 +1316,15 @@ main>.sec:last-child{padding-bottom:var(--gap-sec)}
 .sbc-lightbox-actions a[download],.sbc-lightbox-actions a[href$=".pdf"]{background:var(--primary);color:var(--buttonText);border-color:var(--primary)}
 .sbc-lightbox-img{overflow:auto;max-height:min(78vh,820px);border-radius:12px;background:#fff;border:1px solid var(--line)}
 .sbc-lightbox-img img{width:100%;height:auto;display:block;background:#fff}
+
+.sbc-badge-compact{margin-top:16px;margin-bottom:8px;padding:8px 10px;gap:10px}
+.sbc-badge-compact .sbc-hero-thumb{width:72px;height:54px}
+.sbc-badge-compact .sbc-hero-kicker{font-size:.86rem}
+.sbc-badge-compact .sbc-hero-meta{font-size:.78rem}
+.sbc-badge-page{background:var(--surface);border-color:var(--line-2);color:var(--text);box-shadow:none;backdrop-filter:none}
+.sbc-badge-page .sbc-hero-kicker{color:var(--text)}
+.sbc-badge-page .sbc-hero-meta{color:var(--muted)}
+.sbc-badge-page .sbc-hero-meta b{color:var(--text)}
+.sbc-badge-page .sbc-hero-thumb{border-color:var(--line-2)}
+.contact .sbc-hero-badge{margin-inline:auto;margin-top:22px;margin-bottom:0;text-align:start}
+.pkd-cta + .sbc-hero-badge{margin-top:16px;margin-bottom:0}

@@ -12,10 +12,15 @@ import {
   sbcCopy,
 } from "@/lib/sbc-certificate";
 
-export default function SbcCertificateBadge({ lang }) {
+export default function SbcCertificateBadge({ lang, compact = false, variant = "hero" }) {
   const t = sbcCopy(lang);
   const [open, setOpen] = useState(false);
   const titleId = useId();
+  const className = [
+    "sbc-hero-badge",
+    compact ? "sbc-badge-compact" : "",
+    variant === "page" ? "sbc-badge-page" : "",
+  ].filter(Boolean).join(" ");
 
   useEffect(() => {
     if (!open) return undefined;
@@ -33,7 +38,7 @@ export default function SbcCertificateBadge({ lang }) {
 
   return (
     <>
-      <div className="sbc-hero-badge">
+      <div className={className}>
         <button type="button" className="sbc-hero-thumb" onClick={() => setOpen(true)} aria-label={t.view}>
           <img src={SBC_CERT_IMAGE} alt="" width="2200" height="1640" />
         </button>
@@ -43,10 +48,19 @@ export default function SbcCertificateBadge({ lang }) {
             {t.kicker}
           </p>
           <p className="sbc-hero-meta">
-            {t.type} {t.numberLabel}{" "}
-            <b dir="ltr">{SBC_AUTH_NUMBER}</b>
-            <span className="sbc-hero-dot" aria-hidden="true">·</span>
-            <span>{t.status}</span>
+            {compact ? (
+              <>
+                {t.numberLabel}{" "}
+                <b dir="ltr">{SBC_AUTH_NUMBER}</b>
+              </>
+            ) : (
+              <>
+                {t.type} {t.numberLabel}{" "}
+                <b dir="ltr">{SBC_AUTH_NUMBER}</b>
+                <span className="sbc-hero-dot" aria-hidden="true">·</span>
+                <span>{t.status}</span>
+              </>
+            )}
           </p>
           <p className="sbc-hero-links">
             <a href={SBC_VERIFY_URL} target="_blank" rel="noopener noreferrer">

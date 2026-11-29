@@ -50,3 +50,17 @@ test("floating buttons sit on the right and the package bar leaves room for the 
   assert.doesNotMatch(css, /\.float-btns\{[^}]*inset-inline-start:20px/);
   assert.match(css, /\.pkd-sticky\{[^}]*padding-left:calc\(18px \+ 120px \+ 16px\)/);
 });
+
+test("a compact certificate badge sits at the packages, package-detail and contact decision moments", () => {
+  const packages = readFileSync(new URL("../app/SitelinkPage.js", import.meta.url), "utf8");
+  const detail = readFileSync(new URL("../app/PackageDetail.js", import.meta.url), "utf8");
+  const home = readFileSync(new URL("../app/HomePage.js", import.meta.url), "utf8");
+  const badge = readFileSync(new URL("../app/SbcCertificateBadge.js", import.meta.url), "utf8");
+  assert.match(packages, /<h1>\{id === "packages" && c\.lang !== "en" \? "الباقات والأسعار" : h1\}<\/h1>/);
+  assert.match(packages, /<SbcCertificateBadge lang=\{c\.lang\} compact variant="page" \/>/);
+  assert.match(detail, /اطلب هذه الباقة عبر واتساب/);
+  assert.match(detail, /<SbcCertificateBadge lang=\{c\.lang\} compact variant="page" \/>/);
+  assert.match(home, /<SbcCertificateBadge lang=\{c\.lang\} compact \/>/);
+  assert.match(badge, /compact = false/);
+  assert.match(badge, /variant = "hero"/);
+});

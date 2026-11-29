@@ -11,6 +11,7 @@ import { DemoGallery } from "./StoreShowcase";
 import PreviousWork from "./PreviousWork";
 import StoreCare from "./StoreCare";
 import PackageTiers, { ComparisonImages, StartsFromLinks, SupportTiers } from "./PackageTiers";
+import SbcCertificateBadge from "./SbcCertificateBadge";
 
 const COPY = {
   ar: {
@@ -188,6 +189,7 @@ export default async function SitelinkPage({ id, lang }) {
             {id === "packages" && (
               <>
                 <p className="sub">{copy.packagesLead}</p>
+                <SbcCertificateBadge lang={c.lang} compact variant="page" />
                 <PackageTiers lang={c.lang} />
                 <ComparisonImages lang={c.lang} />
                 <SupportTiers lang={c.lang} />

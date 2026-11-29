@@ -7,6 +7,7 @@ import {
 } from "@/lib/service-packages";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { makeWaLink, WaIcon } from "./HomePage";
+import SbcCertificateBadge from "./SbcCertificateBadge";
 import { TierCard } from "./PackageTiers";
 
 export function packageMeta(slug, lang) {
@@ -111,6 +112,7 @@ export default async function PackageDetail({ slug, lang }) {
                   {en ? "Contact us" : "تواصل معنا"}
                 </a>
               </div>
+              <SbcCertificateBadge lang={c.lang} compact variant="page" />
             </div>
             <figure className="pkd-img">
               <a href={packageImage(p)} target="_blank" rel="noopener">

@@ -415,6 +415,7 @@ export function Contact({ c, t, waLink, service, heading = "h2", title }) {
       <div className="wrap narrow center">
         <H><Hl text={title || c.titles.contact} /></H>
         <p className="sub">{c.contact.availability}</p>
+        <SbcCertificateBadge lang={c.lang} compact />
         <a className="btn btn-lg" href={waLink(service)} target="_blank" rel="noopener">
           <WaIcon size={26} /> {t.whatsapp} <span dir="ltr">{c.contact.phone}</span>
         </a>
