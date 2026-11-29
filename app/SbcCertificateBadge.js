@@ -8,12 +8,13 @@ import {
   SBC_EXPIRES,
   SBC_FREELANCE_DOC,
   SBC_ISSUED,
-  SBC_VERIFY_URL,
   sbcCopy,
+  sbcVerifyHref,
 } from "@/lib/sbc-certificate";
 
 export default function SbcCertificateBadge({ lang, compact = false, variant = "hero" }) {
   const t = sbcCopy(lang);
+  const verifyHref = sbcVerifyHref(lang);
   const [open, setOpen] = useState(false);
   const titleId = useId();
   const className = [
@@ -63,7 +64,7 @@ export default function SbcCertificateBadge({ lang, compact = false, variant = "
             )}
           </p>
           <p className="sbc-hero-links">
-            <a href={SBC_VERIFY_URL} target="_blank" rel="noopener noreferrer">
+            <a href={verifyHref} target="_blank" rel="noopener noreferrer">
               {t.verify}
             </a>
             <button type="button" onClick={() => setOpen(true)}>
@@ -90,7 +91,7 @@ export default function SbcCertificateBadge({ lang, compact = false, variant = "
                 </p>
               </div>
               <div className="sbc-lightbox-actions">
-                <a href={SBC_VERIFY_URL} target="_blank" rel="noopener noreferrer">{t.verify}</a>
+                <a href={verifyHref} target="_blank" rel="noopener noreferrer">{t.verify}</a>
                 <a href={SBC_CERT_PDF} target="_blank" rel="noopener noreferrer" download>{t.download}</a>
                 <button type="button" className="sbc-lightbox-close" onClick={() => setOpen(false)}>
                   {t.close}
