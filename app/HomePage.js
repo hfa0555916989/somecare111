@@ -12,6 +12,7 @@ import { PREVIOUS_WORK, PREVIOUS_WORK_COPY } from "@/lib/previous-work";
 import { DEMO_URL } from "@/lib/demo-media";
 import PriceAddendum from "./PriceAddendum";
 import { ComparisonImages, StartsFromLinks } from "./PackageTiers";
+import SbcCertificateBadge from "./SbcCertificateBadge";
 
 // ترتيب بطاقات الرئيسية: الموقع التعريفي بجانب المتجر، ثم الموقع الخدمي، ثم البقية
 const HOME_CARD_ORDER = ["intro-basic", "store-no-apps", "service-basic"];
@@ -75,6 +76,7 @@ export default async function HomePage({ lang }) {
             <div className="hero-text">
               <p className="hero-badge">{c.hero.badge}</p>
               <h1><Hl text={c.hero.title} /></h1>
+              <SbcCertificateBadge lang={c.lang} />
               <p className="lead">{c.hero.subtitle}</p>
               <div className="cta-row">
                 <a className="btn" href={waLink()} target="_blank" rel="noopener">

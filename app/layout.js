@@ -5,6 +5,7 @@ import { localize, langOf, ui } from "@/lib/i18n";
 import { BRAND_THEME, isFont, fontsHref, siteUrl, safeColor, sizesCss, themeCss } from "@/lib/defaults";
 import { socialLinks, xHandle, plain } from "./Icons";
 import Tracking from "./Tracking";
+import SbcSeal from "./SbcSeal";
 import { SITE_NAV, navHref } from "@/lib/sitelinks";
 
 export const dynamic = "force-dynamic";
@@ -147,6 +148,7 @@ export default async function RootLayout({ children }) {
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\u003c") }} />
         <Tracking t={c.tracking} />
+        <SbcSeal />
       </body>
     </html>
   );
