@@ -16,6 +16,7 @@ import Ideas from "./Ideas";
 import Guide from "./Guide";
 import Stores from "./Stores";
 import Subscriptions from "./Subscriptions";
+import QuickIssue, { convertQuote } from "./QuickIssue";
 import { DOC_TEMPLATES } from "@/lib/doc-templates";
 import { CATEGORIES, SERVICE_PACKAGES, packageBySlug, packageDocParts, packageTitle, formatPrice, packagePath } from "@/lib/service-packages";
 
@@ -1006,7 +1007,7 @@ function ServicePackagePicker({ k, onPick }) {
             </>
           )}
           <div className="note info">
-            {packageTitle(p, "ar")}: <b style={{ color: "#d4a84b" }}>{formatPrice(p.price)} ريال</b> · التسليم {p.delivery[0]} ·{" "}
+            {packageTitle(p, "ar")}: <b style={{ color: "#d4a84b" }}>{formatPrice(p.price)} ريال</b> · {p.delivery ? `التسليم ${p.delivery[0]}` : p.term?.[0]} ·{" "}
             <a href={packagePath(p)} target="_blank" rel="noopener">صفحة الباقة</a>
           </div>
           <button
@@ -1514,7 +1515,7 @@ function Docs({ k, saved = {}, setK, about, site, packages, addons, siteFeatures
         return (
           <div className="note info">
             <span className="ok">✓ بيانات الحساب تظهر في كل العروض والعقود: </span>
-            {s && <span dir="ltr">{s.replace(/(.{4})/g, "$1 ").trim()}</span>}
+            {s && <span dir="ltr">{`${s.slice(0, 2)}•• •••• ${s.slice(-4)}`}</span>}
             {s && cert && " · "}
             {cert && <a href={cert} target="_blank" rel="noopener" style={{ color: "#d4a84b" }}>شهادة الآيبان ↗</a>}
           </div>
@@ -1540,6 +1541,10 @@ function Docs({ k, saved = {}, setK, about, site, packages, addons, siteFeatures
         />
       ) : (
         <>
+          <QuickIssue k={k} site={site} onIssued={() => load()} />
+          <details className="qi-manual">
+            <summary>إنشاء يدوي متقدم (عرض أو عقد أو فاتورة من الصفر، القوالب، الاستيراد من PDF)</summary>
+            <div>
           <div className="adm-docs-h">
             <button type="button" className="gold" onClick={() => setStarting(true)}>+ عرض سعر جديد</button>
             <button type="button" className="gold" onClick={() => setEditing(blankDoc("contract", k))}>+ عقد جديد</button>
@@ -1602,6 +1607,8 @@ function Docs({ k, saved = {}, setK, about, site, packages, addons, siteFeatures
               ? "ارفع ملف عرض السعر، ويمكنك اختيار ملف الخصائص معه (حتى 4 ملفات و3MB) فتُعبّأ البنود والأسعار والشروط والملحق تلقائياً لتراجعها."
               : "لتفعيل الاستيراد من PDF أضف المتغير ANTHROPIC_API_KEY في Vercel ثم أعد النشر."}
           </span>
+            </div>
+          </details>
 
           <Text label="بحث (رقم، عنوان، عميل، جوال)" value={q} onChange={setQ} />
           {items === null ? (
@@ -1642,6 +1649,24 @@ function Docs({ k, saved = {}, setK, about, site, packages, addons, siteFeatures
                     <button type="button" className="mini" onClick={() => setEditing(structuredClone(d))}>تعديل</button>
                   )}
                   <button type="button" className="mini" onClick={() => setEditing(copyOf(d, d.type))}>نسخة جديدة</button>
+                  {d.type === "quote" && d.pkg && d.status !== "cancelled" && (
+                    <button
+                      type="button"
+                      className="mini"
+                      style={{ color: "#d4a84b" }}
+                      onClick={async () => {
+                        try {
+                          const c = await convertQuote(d, k);
+                          setMsg(`تم إصدار العقد ${c.number} من العرض ${d.number} ✓`);
+                          load();
+                        } catch (e) {
+                          setMsg(e.message);
+                        }
+                      }}
+                    >
+                      إصدار عقد بنقرة
+                    </button>
+                  )}
                   {d.type === "quote" && <button type="button" className="mini" onClick={() => setEditing(copyOf(d, "contract"))}>تحويل لعقد</button>}
                   {(d.type === "contract" || d.type === "quote") && (d.status === "accepted" || d.status === "sent") && (
                     <button type="button" className="mini" onClick={() => setEditing(copyOf(d, "invoice"))}>إصدار فاتورة</button>

@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { ANNUAL_AR, PLANS, POLICY_AR, STATUS, riyadhToday } from "@/lib/subscription-plans";
+import { ANNUAL_AR, PLANS, POLICY_AR, STATUS, isYearlyPlan, riyadhToday } from "@/lib/subscription-plans";
 
 const money = (n) => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 0 });
-const blank = () => ({ storeName: "", phone: "", plan: "basic", customAmount: "", cycle: "monthly", startDate: riyadhToday() });
+const blank = () => ({ storeName: "", phone: "", plan: "support-basic", customAmount: "", cycle: "annual", startDate: riyadhToday() });
 
 async function api(method, body, query = "") {
   const r = await fetch("/api/subscriptions" + query, {
@@ -128,7 +128,7 @@ export default function Subscriptions({ onCount }) {
 
   return (
     <div className="sub-board">
-      <p className="adm-hint">{POLICY_AR} {ANNUAL_AR}</p>
+      <p className="adm-hint">{POLICY_AR} باقات الدعم السنوية: الدعم الأساسي 1,800، والمتقدم 3,500، والشامل 6,000 ريال سنوياً، وتبدأ من السنة الثانية لأن السنة الأولى مجانية مع المتجر. الاشتراكات القديمة الشهرية تبقى كما هي ({ANNUAL_AR})</p>
       {storage === "file" && <p className="adm-hint">الحفظ على هذا الجهاز في الملف المحلي <span dir="ltr">.data/subscriptions.json</span>. على Vercel تُحفظ الاشتراكات في Upstash Redis نفسه المستخدم لبقية اللوحة.</p>}
       {err && <p className="err">{err}</p>}
 
@@ -180,16 +180,27 @@ export default function Subscriptions({ onCount }) {
             <label>
               الباقة
               <select value={form.plan} onChange={(e) => setField("plan", e.target.value)}>
-                {PLANS.map((p) => <option key={p.id} value={p.id}>{p.nameAr}{p.monthly ? ` — ${p.monthly}` : ""}</option>)}
+                {PLANS.filter((p) => !p.legacy || p.id === form.plan).map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.nameAr}{p.yearly ? ` — ${p.yearly.toLocaleString("en-US")} ريال سنوياً` : p.monthly ? ` — ${p.monthly} شهرياً` : ""}{p.legacy ? " (باقة قديمة)" : ""}
+                  </option>
+                ))}
               </select>
             </label>
-            <label>
-              الدورة
-              <select value={form.cycle} onChange={(e) => setField("cycle", e.target.value)}>
-                <option value="monthly">شهري</option>
-                <option value="annual">سنوي (شهران مجاناً)</option>
-              </select>
-            </label>
+            {isYearlyPlan(form.plan) ? (
+              <label>
+                الدورة
+                <input value="سنوي، يُدفع مقدّماً" readOnly />
+              </label>
+            ) : (
+              <label>
+                الدورة
+                <select value={form.cycle} onChange={(e) => setField("cycle", e.target.value)}>
+                  <option value="monthly">شهري</option>
+                  <option value="annual">سنوي (شهران مجاناً)</option>
+                </select>
+              </label>
+            )}
           </div>
           <div className="row">
             {form.plan === "custom" && (
@@ -219,7 +230,7 @@ export default function Subscriptions({ onCount }) {
               </div>
               <p className={"sub-answer " + tone}>{item.answer}</p>
               <dl className="sub-meta">
-                <div><dt>الباقة</dt><dd>{item.planName}{item.plan === "custom" ? ` (${money(item.monthly)} ر.س)` : ` — ${money(item.monthly)} ر.س`}</dd></div>
+                <div><dt>الباقة</dt><dd>{item.planName}{item.yearly ? ` — ${money(item.yearly)} ر.س سنوياً` : item.plan === "custom" ? ` (${money(item.monthly)} ر.س)` : ` — ${money(item.monthly)} ر.س شهرياً`}{item.legacy ? " (باقة قديمة)" : ""}</dd></div>
                 <div><dt>الدورة</dt><dd>{item.cycle === "annual" ? `سنوي، الدفعة ${money(item.periodAmount)} ر.س` : "شهري"}</dd></div>
                 <div><dt>البداية</dt><dd dir="ltr">{item.startDate}</dd></div>
                 <div><dt>التجديد القادم</dt><dd dir="ltr">{item.nextRenewal || "—"}</dd></div>

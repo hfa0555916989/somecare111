@@ -132,6 +132,8 @@ export default async function DocPage({ params }) {
                 {cl.phone && <p>الجوال: <span dir="ltr">{cl.phone}</span></p>}
                 {cl.email && <p>البريد: <span dir="ltr">{cl.email}</span></p>}
                 {cl.city && <p>المدينة: {cl.city}</p>}
+                {cl.address && <p>العنوان: {cl.address}</p>}
+                {cl.project && <p>المشروع / المتجر: <b>{cl.project}</b></p>}
               </>
             ) : (
               <p className="muted">العميل الكريم</p>
@@ -184,7 +186,7 @@ export default async function DocPage({ params }) {
             </table>
             {doc.vatRate == 0 && <p className="muted small">الأسعار بالريال السعودي، ومقدّم الخدمة غير مسجّل في ضريبة القيمة المضافة.</p>}
             {doc.recurring?.map((r, i) => <p key={i} className="recurring">{r}</p>)}
-            {doc.duration && <p className="recurring">مدة التنفيذ: {doc.duration}</p>}
+            {doc.duration && <p className="recurring">{/^support-/.test(doc.pkg || "") ? "مدة الباقة" : "مدة التنفيذ"}: {doc.duration}</p>}
           </section>
         )}
 
@@ -239,7 +241,11 @@ export default async function DocPage({ params }) {
           <section>
             <h3 className="paper-h">{isContract ? "بنود العقد" : isInvoice ? "ملاحظات" : "الشروط والملاحظات"}</h3>
             <ol className="terms">
-              {terms.map((x, i) => <li key={i}>{x}</li>)}
+              {terms.map((x, i) => {
+                // «عنوان البند: نصه» يظهر العنوان بخط عريض
+                const k = x.indexOf(":");
+                return <li key={i}>{k > 0 && k < 32 && !/\d/.test(x.slice(0, k)) ? <><b>{x.slice(0, k)}:</b>{x.slice(k + 1)}</> : x}</li>;
+              })}
               {payClause && (
                 <li>
                   <b>حساب السداد المعتمد:</b> يتم السداد بالتحويل البنكي حصراً إلى حساب الطرف الأول
@@ -332,6 +338,28 @@ export default async function DocPage({ params }) {
             </ul>
           </div>
         </section>
+
+        {isContract && (
+          <section className="signs">
+            <h3 className="paper-h">التوقيعات</h3>
+            <div className="signs-grid">
+              <div>
+                <b>الطرف الأول (مقدّم الخدمة)</b>
+                <p>{p.name}</p>
+                <p className="sign-line">التوقيع: ____________________</p>
+                <p className="sign-line">التاريخ: <span dir="ltr">{fmtDate(doc.date)}</span></p>
+              </div>
+              <div>
+                <b>الطرف الثاني (العميل)</b>
+                <p>{cl.company ? `${cl.company}${cl.name ? ` · ${cl.name}` : ""}` : cl.name || "—"}</p>
+                <p className="sign-line">
+                  التوقيع: {accepted ? <span className="ok">موافقة إلكترونية من {doc.acceptance.name}</span> : "____________________"}
+                </p>
+                <p className="sign-line">التاريخ: {accepted ? <span dir="ltr">{fmtDate(doc.acceptance.at.slice(0, 10))}</span> : "____________________"}</p>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="accept">
           {isInvoice ? (
