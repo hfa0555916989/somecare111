@@ -89,7 +89,7 @@ p{margin:0}
 .hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 38%;opacity:.62}
 .hero-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,#0a0c10 6%,rgba(10,12,16,.88) 44%,rgba(10,12,16,.3) 100%),linear-gradient(to bottom,rgba(10,12,16,.7) 0%,rgba(10,12,16,0) 24%,rgba(10,12,16,0) 60%,#0a0c10 100%)}
 [dir=ltr] .hero-scrim{background:linear-gradient(to right,#0a0c10 6%,rgba(10,12,16,.88) 44%,rgba(10,12,16,.3) 100%),linear-gradient(to bottom,rgba(10,12,16,.7) 0%,rgba(10,12,16,0) 24%,rgba(10,12,16,0) 60%,#0a0c10 100%)}
-.hero-in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px;padding-block:clamp(48px,7vw,104px) 156px}
+.hero-in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px;padding-block:clamp(48px,7vw,104px) 64px}
 .hero-text{flex:1 1 560px;max-width:760px;min-width:0}
 .hero-code h1{font-size:clamp(2.4rem,6vw,5.2rem);line-height:1.16}
 [dir=ltr] .hero-code h1{font-size:clamp(2.2rem,5vw,4.3rem)}
@@ -109,7 +109,7 @@ p{margin:0}
 @keyframes blink{50%{opacity:0}}
 @media(max-width:900px){
   .hero-scrim,[dir=ltr] .hero-scrim{background:linear-gradient(to bottom,rgba(10,12,16,.84),rgba(10,12,16,.8) 60%,#0a0c10)}
-  .hero-in{padding-block:36px 132px}
+  .hero-in{padding-block:36px 48px}
   .term{flex-basis:100%}
 }
 
