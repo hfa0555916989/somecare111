@@ -10,8 +10,7 @@ import { HOME_LANDING } from "@/lib/home-landing";
 import { homeSections } from "@/lib/home-sections";
 import { PREVIOUS_WORK, PREVIOUS_WORK_COPY } from "@/lib/previous-work";
 import { DEMO_URL } from "@/lib/demo-media";
-import PriceAddendum from "./PriceAddendum";
-import { ComparisonImages, StartsFromLinks } from "./PackageTiers";
+import { ComparisonImages } from "./PackageTiers";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 
 // ترتيب بطاقات الرئيسية: الموقع التعريفي بجانب المتجر، ثم الموقع الخدمي، ثم البقية
@@ -26,8 +25,8 @@ function orderHomeCards(list = []) {
 import { isBigStorePackage } from "@/lib/big-store";
 import { PackagePoints, packageShowcase } from "./PackagePoints";
 import { DemoCarousel } from "./StoreShowcase";
-import { SecTag, Terminal, CodeCard, Frame, PackageVisual } from "./CodeParts";
-import { cardPackageSlug, homeCardPoints, packageBySlug, packagePath } from "@/lib/service-packages";
+import { SecTag, Terminal, Frame, PackageVisual } from "./CodeParts";
+import { cardPackageSlug, homeCardPoints, packagePath } from "@/lib/service-packages";
 
 // روابط النسختين لجوجل (hreflang)
 export const homeAlternates = (lang) => ({
@@ -59,7 +58,6 @@ export default async function HomePage({ lang }) {
   const waLink = makeWaLink(c);
   const yt = youtubeId(c.video.url);
   const store = (c.packages || []).find(isBigStorePackage);
-  const post = store ? packageShowcase(store)?.post : null;
   // ترقيم الأقسام بالترتيب الذي تظهر به
   let no = 0;
   const tag = (path) => <SecTag n={++no} path={path} />;
@@ -96,22 +94,6 @@ export default async function HomePage({ lang }) {
           </div>
         </section>
 
-        {/* شريط الأسعار فوق حافة صورة الواجهة: أسعار الباقات كما هي، وبدون اشتراكات */}
-        <div className="wrap stat-wrap">
-          <div className="stats">
-            {(c.packages || []).slice(0, 3).map((p) => (
-              <div key={p.name} className="stat">
-                <span className="stat-l">{p.name}</span>
-                <p className="stat-v">{p.pricePrefix && <small className="stat-from">{p.pricePrefix}</small>}<strong>{p.price}</strong><span>{p.unit}</span></p>
-              </div>
-            ))}
-            <div className="stat">
-              <span className="stat-l">{copy.noSubs.label}</span>
-              <p className="stat-v"><strong className="hl">0</strong><span>{copy.noSubs.note}</span></p>
-            </div>
-          </div>
-        </div>
-
         {/* الأمن السيبراني صفحة مستقلة (/security)، ويُربط إليها من القائمة */}
 
         <section id="packages" className="sec">
@@ -120,7 +102,6 @@ export default async function HomePage({ lang }) {
             <div className="sec-head">
               <h2><Hl text={c.titles.packages} /></h2>
               <p className="sub">{c.titles.packagesSub}</p>
-              <StartsFromLinks lang={c.lang} />
             </div>
             <div className="pk-grid">
               {orderHomeCards(c.packages).map((p, i) => {
@@ -166,9 +147,6 @@ export default async function HomePage({ lang }) {
                         <a className="btn btn-sm" href={packagePath(slug, c.lang)}>
                           {c.lang === "en" ? "Package details" : "تفاصيل الباقة"}
                         </a>
-                        <a className="btn btn-ghost btn-sm" href={`${prefix(c.lang)}/packages#tiers-${packageBySlug(slug).cat}`}>
-                          {c.lang === "en" ? "All packages" : "عرض كل الباقات"}
-                        </a>
                         <a className="pk-wa" href={waLink(p.name)} target="_blank" rel="noopener" aria-label={t.orderPackage}>
                           <WaIcon size={20} />
                         </a>
@@ -197,17 +175,9 @@ export default async function HomePage({ lang }) {
         <section id="addons" className="sec">
           <div className="wrap narrow">
             {tag("addons")}
-            <h2><Hl text={c.titles.addons} /></h2>
-            {c.titles.addonsSub && <p className="sub">{c.titles.addonsSub}</p>}
-            {(c.packages || []).some(isBigStorePackage) && (
-              <p className="pk-included-note">
-                {c.lang === "en"
-                  ? "In every store package, starting from 8,500 SAR: payment gateway with Tabby and Tamara instalments, all shipping companies, domain and SSL, and a WhatsApp button your customers use to reach you. The store with two apps starts from 12,500 SAR."
-                  : "داخل كل باقات المتجر التي تبدأ من 8,500 ريال: بوابة الدفع مع تابي وتمارا، وربط جميع شركات الشحن، والدومين وشهادة SSL، وزر واتساب يتواصل به عملاؤك معك. والمتجر مع تطبيقين يبدأ من 12,500 ريال."}
-              </p>
-            )}
+            <h2><Hl text={c.lang === "en" ? "Included in every {store package}" : "مشمول في كل باقات {المتجر}"} /></h2>
             <div className="addons">
-              {c.addons.map((a, i) => (
+              {c.addons.slice(0, 3).map((a, i) => (
                 <div key={i} className="addon">
                   {a.icon && <span className="ic-ring"><Icon name={a.icon} size={24} /></span>}
                   <div className="addon-txt">
@@ -233,9 +203,6 @@ export default async function HomePage({ lang }) {
                   <div className="cta-row">
                     <a className="btn" href={DEMO_URL} target="_blank" rel="noopener">{copy.demo.open}</a>
                   </div>
-                  {post?.href && post?.title && (
-                    <a className="more-link" href={post.href}>{copy.demo.blog}: {post.title}</a>
-                  )}
                 </div>
                 <div className="demo-vis">
                   <Frame url={DEMO_URL}>
@@ -275,7 +242,6 @@ export default async function HomePage({ lang }) {
                   </li>
                 ))}
               </ol>
-              <CodeCard code={copy.code} />
             </div>
           </div>
         </section>
@@ -333,25 +299,6 @@ export default async function HomePage({ lang }) {
 
         {c.about?.show !== false && c.about?.name && <About a={c.about} t={t} tag={tag("about")} />}
 
-        {c.gallery.length > 0 && (
-          <section id="gallery" className="sec">
-            <div className="wrap">
-              {tag("gallery")}
-              <h2><Hl text={c.titles.gallery} /></h2>
-              <div className="gal">
-                {c.gallery.map((g, i) => (
-                  <figure key={i}>
-                    <a href={g.src} target="_blank" rel="noopener">
-                      <img src={g.src} alt={g.caption || ""} loading="lazy" />
-                    </a>
-                    {g.caption && <figcaption>{g.caption}</figcaption>}
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
         {c.video.url && (
           <section className="sec">
             <div className="wrap narrow">
@@ -385,7 +332,6 @@ export default async function HomePage({ lang }) {
                 </article>
               ))}
             </div>
-            <PriceAddendum lang={c.lang} />
           </div>
         </section>
 
@@ -438,6 +384,9 @@ export function Contact({ c, t, waLink, service, heading = "h2", title }) {
 
 export function About({ a, t, heading = "h2", title, tag }) {
   const lines = String(a.bio || "").split("\n").filter((l) => l.trim());
+  // رقم وثيقة العمل الحر يظهر مرة واحدة في بطاقة الوثيقة، فلا يتكرر في النقاط
+  const hasCert = !!(a.certImage || a.badgeImage);
+  const highlights = (a.highlights || []).filter((h) => !(hasCert && /عمل حر|freelance/i.test(String(h))));
   const H = heading;
   return (
     <section id="about" className="sec">
@@ -448,13 +397,6 @@ export function About({ a, t, heading = "h2", title, tag }) {
           {a.photo && (
             <div className="about-photo">
               <img src={a.photo} alt={a.name} loading="lazy" />
-              {a.certNumber && (
-                <p className="about-badge">
-                  <span>{a.certTitle}</span>
-                  <b dir="ltr">{a.certNumber}</b>
-                  {a.certExpiry && <span>{t.certExpiry} {a.certExpiry}</span>}
-                </p>
-              )}
             </div>
           )}
           <div className="about-txt">
@@ -463,9 +405,9 @@ export function About({ a, t, heading = "h2", title, tag }) {
             {lines.map((l, i) => (
               <p key={i} className="about-bio">{l}</p>
             ))}
-            {(a.highlights || []).length > 0 && (
+            {highlights.length > 0 && (
               <ul className="about-hl">
-                {a.highlights.map((h, i) => (
+                {highlights.map((h, i) => (
                   <li key={i}>{h}</li>
                 ))}
               </ul>

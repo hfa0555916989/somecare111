@@ -32,7 +32,9 @@ test("the home page keeps its sections and adds the code-themed ones", () => {
     assert.match(home, new RegExp(`id="${id}"`));
   }
   assert.match(home, /<Terminal lines=\{copy\.terminal\} \/>/);
-  assert.match(home, /<CodeCard code=\{copy\.code\} \/>/);
+  // صندوق الكود وشريط الأسعار أُزيلا من الرئيسية بطلب صاحب الموقع (تقليل الحشو)
+  assert.doesNotMatch(home, /<CodeCard /);
+  assert.doesNotMatch(home, /id="current-offer"|<PriceAddendum/);
   assert.match(home, /<WorkWall lang=\{c\.lang\} \/>/);
   assert.match(home, /copy\.proof\(PREVIOUS_WORK\.length\)/);
   const css = read("../app/globals.css");
