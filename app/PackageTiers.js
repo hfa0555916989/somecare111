@@ -1,4 +1,4 @@
-import { CATEGORIES, formatPrice, packageFeatures, packageNewFeatures, packagePath, packagesIn, packageSpecs, startsFrom } from "@/lib/service-packages";
+import { BUILD_CATEGORIES, CATEGORIES, SUPPORT_TERMS, formatPrice, priceUnit, packageFeatures, packageNewFeatures, packagePath, packagesIn, packageSpecs, startsFrom } from "@/lib/service-packages";
 import SIZES from "@/lib/compare-images.json";
 
 // الباقات التفصيلية بمستوياتها: كل بطاقة تفتح صفحة الباقة بمواصفاتها الكاملة
@@ -7,13 +7,13 @@ export function TierCard({ p, lang }) {
   const prev = p.level > 0;
   const fresh = packageNewFeatures(p, lang);
   const shown = prev ? fresh : packageFeatures(p, lang);
-  const delivery = packageSpecs(p, lang).find((r) => r[0] === (en ? "Delivery" : "مدة التسليم"));
+  const delivery = packageSpecs(p, lang).find((r) => r[0] === (en ? "Delivery" : "مدة التسليم") || r[0] === (en ? "Response time" : "سرعة الرد"));
   return (
     <a className={"tier" + (p.featured ? " tier-featured" : "")} href={packagePath(p, lang)}>
       {p.featured && <span className="tier-badge">{en ? "Recommended" : "الخيار المقترح"}</span>}
       <h3>{en ? p.en : p.ar}</h3>
       <p className="tier-price">
-        <strong>{formatPrice(p.price)}</strong> <span>{en ? "SAR one-time" : "ريال مرة واحدة"}</span>
+        <strong>{formatPrice(p.price)}</strong> <span>{priceUnit(p, lang)}</span>
       </p>
       {prev && <p className="tier-plus">{en ? "Everything in the previous package, plus:" : "كل ما في الباقة السابقة، وفوقها:"}</p>}
       <ul>
@@ -41,7 +41,7 @@ export function TierGroup({ cat, lang, heading = "h2" }) {
       <H className="sec-h3">
         {en ? c.en : c.ar}{" "}
         <small className="tier-from">
-          {en ? `starts from ${formatPrice(startsFrom(cat))} SAR` : `تبدأ من ${formatPrice(startsFrom(cat))} ريال`}
+          {en ? `starts from ${formatPrice(startsFrom(cat))} SAR${c.yearly ? " a year" : ""}` : `تبدأ من ${formatPrice(startsFrom(cat))} ريال${c.yearly ? " سنوياً" : ""}`}
         </small>
       </H>
       <p className="sub">{en ? c.leadEn : c.leadAr}</p>
@@ -56,7 +56,7 @@ export function TierGroup({ cat, lang, heading = "h2" }) {
 
 export default function PackageTiers({ lang, only, title, lead }) {
   const en = lang === "en";
-  const cats = only ? CATEGORIES.filter((c) => only.includes(c.id)) : CATEGORIES;
+  const cats = only ? CATEGORIES.filter((c) => only.includes(c.id)) : BUILD_CATEGORIES;
   return (
     <div className="tiers" id="tiers">
       <h2 className="sec-h3">{title || (en ? "Detailed packages" : "الباقات التفصيلية")}</h2>
@@ -130,6 +130,17 @@ export function ComparisonImages({ lang, cats = ["intro", "store", "service"], t
           );
         })}
       </div>
+    </div>
+  );
+}
+
+// باقات الدعم الفني السنوية للمتجر (من السنة الثانية)
+export function SupportTiers({ lang }) {
+  const en = lang === "en";
+  return (
+    <div className="tiers support-tiers" id="support">
+      <TierGroup cat="support" lang={lang} heading="h2" />
+      <p className="pkd-note">{en ? SUPPORT_TERMS.en : SUPPORT_TERMS.ar}</p>
     </div>
   );
 }

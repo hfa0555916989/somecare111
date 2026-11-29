@@ -2,7 +2,7 @@
 import * as P from "../lib/service-packages.js";
 const L = (lang) => (lang === "ar" ? 0 : 1);
 const out = [];
-for (const cat of P.CATEGORIES) {
+for (const cat of P.BUILD_CATEGORIES) {
   const tiers = P.packagesIn(cat.id);
   for (const lang of ["ar", "en"]) {
     const i = L(lang);

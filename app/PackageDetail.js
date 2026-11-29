@@ -2,7 +2,7 @@ import { getContent } from "@/lib/content";
 import { localize, prefix } from "@/lib/i18n";
 import { siteUrl } from "@/lib/defaults";
 import {
-  ALWAYS_INCLUDED, APP_REVIEW_NOTE, NOT_INCLUDED, REVISION_NOTE, categoryOf, formatPrice, packageBySlug, packageFeatures, packageImage,
+  APP_REVIEW_NOTE, REVISION_NOTE, SUPPORT_TERMS, categoryOf, isYearly, packageIncluded, packageNotIncluded, priceUnit, formatPrice, packageBySlug, packageFeatures, packageImage,
   packagePath, packageSpecs, packageTitle, packagesIn,
 } from "@/lib/service-packages";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
@@ -15,7 +15,11 @@ export function packageMeta(slug, lang) {
   const en = lang === "en";
   const title = `${packageTitle(p, lang)} ${en ? `for ${formatPrice(p.price)} SAR` : `بـ ${formatPrice(p.price)} ريال`} | ${en ? "Developer Hassan" : "المطور حسن"}`;
   const features = packageFeatures(p, lang);
-  const description = en
+  const description = isYearly(p)
+    ? en
+      ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR a year, from the second year (the first year of support is free with every store). ${features.join(", ")}. ${p.response[1]}.`
+      : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال سنوياً من السنة الثانية (السنة الأولى من الدعم مجانية مع كل متجر): ${features.join("، ")}. ${p.response[0]}.`
+    : en
     ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR one-time. ${features.slice(0, 4).join(", ")}. Domain, hosting and one year of support included. Delivery: ${p.delivery[1]}.`
     : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة: ${features.slice(0, 4).join("، ")}. يشمل الدومين والاستضافة والدعم الفني لسنة. مدة التسليم: ${p.delivery[0]}.`;
   const path = packagePath(p, lang);
@@ -86,7 +90,7 @@ export default async function PackageDetail({ slug, lang }) {
               <p className="pk-label">{en ? cat.en : cat.ar}</p>
               <h1>{title}</h1>
               <p className="pkd-price">
-                <strong>{formatPrice(p.price)}</strong> <span>{en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"}</span>
+                <strong>{formatPrice(p.price)}</strong> <span>{isYearly(p) ? (en ? "SAR a year, paid upfront" : "ريال سنوياً، تُدفع مقدّماً") : en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"}</span>
               </p>
               <p className="sub">{en ? cat.leadEn : cat.leadAr}</p>
               <dl className="pkd-specs">
@@ -97,7 +101,8 @@ export default async function PackageDetail({ slug, lang }) {
                   </div>
                 ))}
               </dl>
-              {p.revisions && <p className="pkd-note pkd-rev">{REVISION_NOTE[L]}</p>}
+              {(p.revisions || p.edits) && <p className="pkd-note pkd-rev">{REVISION_NOTE[L]}</p>}
+              {isYearly(p) && <p className="pkd-note">{SUPPORT_TERMS[L]}</p>}
               <div className="pkd-cta">
                 <a className="btn" href={wa(waText)} target="_blank" rel="noopener">
                   <WaIcon size={18} /> {en ? "Order this package on WhatsApp" : "اطلب هذه الباقة عبر واتساب"}
@@ -125,7 +130,7 @@ export default async function PackageDetail({ slug, lang }) {
             <section>
               <h2 className="sec-h3">{en ? "Included" : "مشمول في الباقة"}</h2>
               <ul className="pkd-list">
-                {ALWAYS_INCLUDED[L].map((f) => (
+                {packageIncluded(p, L).map((f) => (
                   <li key={f}>{f}</li>
                 ))}
               </ul>
@@ -133,7 +138,7 @@ export default async function PackageDetail({ slug, lang }) {
             <section>
               <h2 className="sec-h3">{en ? "Not included" : "غير مشمول"}</h2>
               <ul className="pkd-list pkd-no">
-                {NOT_INCLUDED[L].map((f) => (
+                {packageNotIncluded(p, L).map((f) => (
                   <li key={f}>{f}</li>
                 ))}
               </ul>
@@ -150,8 +155,8 @@ export default async function PackageDetail({ slug, lang }) {
 
           <p className="pkd-note">
             {en
-              ? "The quote and the contract for this package list these same specifications, the delivery time and the support."
-              : "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة التسليم والدعم."}
+              ? isYearly(p) ? "The quote and the contract for this package list these same specifications, the term and the payment terms." : "The quote and the contract for this package list these same specifications, the delivery time and the support."
+              : isYearly(p) ? "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة الباقة وشروط الدفع." : "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة التسليم والدعم."}
           </p>
 
           <h2 className="sec-h3">{en ? `All ${cat.en.toLowerCase()} packages` : `كل باقات ${cat.ar}`}</h2>
@@ -168,7 +173,7 @@ export default async function PackageDetail({ slug, lang }) {
           <div className="pkd-sticky">
             <p>
               <small>{en ? p.en : p.ar}</small>
-              <b>{formatPrice(p.price)}</b> <span>{en ? "SAR" : "ريال"}</span>
+              <b>{formatPrice(p.price)}</b> <span>{isYearly(p) ? priceUnit(p, L) : en ? "SAR" : "ريال"}</span>
             </p>
             <a className="btn" href={wa(waText)} target="_blank" rel="noopener">
               <WaIcon size={18} /> {en ? "Order now" : "اطلب الباقة"}

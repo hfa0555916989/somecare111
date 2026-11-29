@@ -8,6 +8,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public/images/packages"
 OUT.mkdir(parents=True, exist_ok=True)
 data = json.loads(subprocess.check_output(["node", "scripts/package-data.mjs"], cwd=ROOT, stderr=subprocess.DEVNULL))
+import os
+if os.environ.get("ONLY"):
+    data = [p for p in data if p["slug"].startswith(os.environ["ONLY"])]
 logo = (ROOT / "public/images/logo-horizontal-dark.svg").read_text()
 logo_uri = "data:image/svg+xml;base64," + __import__("base64").b64encode(logo.encode()).decode()
 extra = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
@@ -68,23 +71,26 @@ def page(p):
     css = CSS.replace("FSpx", f"{fs}px")
     if n > 8:
         css += ".cat{margin-top:26px}h1{font-size:66px}.price b{font-size:100px}.specs{margin-top:18px;gap:8px}.specs div{font-size:23px;padding:6px 14px}.plus{margin-top:18px}ul{gap:6px}"
-    specs = "".join(f"<div><em>{html.escape(k)}:</em>{html.escape(fix(v))}</div>" for k, v in p["specs"] if k != "الدعم")
+    specs = "".join(f"<div><em>{html.escape(k)}:</em>{html.escape(fix(v))}</div>" for k, v in p["specs"] if k not in ("الدعم", "مدة الباقة"))
     plus = '<p class="plus">المزايا <small>(الجديد في هذه الباقة بالذهبي)</small>:</p>' if lvl > 0 else '<p class="plus">تشمل:</p>'
     lis = "".join(f'<li class="{"new" if isnew or lvl == 0 else "old"}">{html.escape(fix(x))}</li>' for x, isnew in items)
     if tail:
         lis += f'<li class="old more">{html.escape(tail)}</li>'
-    chip = '<span class="chip">الخيار المقترح</span>' if p["featured"] else '<span class="chip">سعر ثابت مرة واحدة</span>'
+    yearly = p.get("yearly")
+    chip = '<span class="chip">الخيار المقترح</span>' if p["featured"] else ('<span class="chip">من السنة الثانية</span>' if yearly else '<span class="chip">سعر ثابت مرة واحدة</span>')
+    unit = "ريال · سنوياً" if yearly else "ريال · مرة واحدة"
+    inc = "السنة الأولى من الدعم مجانية مع كل متجر. الدفع مقدّم سنوياً" if yearly else "يشمل: دومين واستضافة ودعم فني لسنة، وضبط SEO، وتحديثات أمنية مستمرة"
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{css}</style></head><body>
 <div class="bg"></div><div class="frame"></div>
 <div class="wrap">
  <div class="top"><img src="{logo_uri}">{chip}</div>
  <p class="cat">{html.escape(p['cat'])}</p>
  <h1>{html.escape(fix(p['name']))}</h1>
- <div class="price"><b>{p['price']}</b><span>ريال · مرة واحدة</span></div>
+ <div class="price"><b>{p['price']}</b><span>{unit}</span></div>
  <div class="specs">{specs}</div>
  {plus}
  <ul>{lis}</ul>
- <div class="foot"><p class="inc">يشمل: دومين واستضافة ودعم فني لسنة، وضبط SEO، وتحديثات أمنية مستمرة</p><p class="dom">[hassandev.sa]</p></div>
+ <div class="foot"><p class="inc">{inc}</p><p class="dom">[hassandev.sa]</p></div>
 </div></body></html>"""
 
 with sync_playwright() as pw:

@@ -5,7 +5,7 @@ import { BIG_STORE_NAME, BIG_STORE_PRODUCT, STORE_PAGE_FREE } from "@/lib/big-st
 import { PackagePoints, StoreShowcase, packageShowcase } from "../PackagePoints";
 import PriceAddendum from "../PriceAddendum";
 import StoreCare from "../StoreCare";
-import PackageTiers, { ComparisonImages } from "../PackageTiers";
+import PackageTiers, { ComparisonImages, SupportTiers } from "../PackageTiers";
 import { packagePath } from "@/lib/service-packages";
 
 const PLAN_PAGES = { purchase: "store-no-apps", website: "intro-basic", service: "service-basic" };
@@ -212,6 +212,7 @@ export default async function AppStoreDevelopment() {
           <div className="wrap">
             <PackageTiers lang="ar" />
             <ComparisonImages lang="ar" cats={["store", "service"]} />
+            <SupportTiers lang="ar" />
           </div>
         </section>
 
