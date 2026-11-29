@@ -112,6 +112,13 @@ p{margin:0}
   .hero-in{padding-block:36px 48px}
   .term{flex-basis:100%}
 }
+/* ختم «متجر موثّق» ثابت أسفل اليسار (120×44 على بعد 18px): على الجوال نُبعد صندوق terminal عن مساحته،
+   ونترك فراغاً أسفل كل صفحة حتى لا يغطي الختم آخر سطر عند نهاية التمرير */
+@media(max-width:600px){
+  .term{flex:0 0 auto;width:calc(100% - 128px);margin-left:auto;font-size:.74rem}
+  .term-body{padding:14px 14px 16px}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}
 
 /* شريط الأسعار فوق حافة صورة الواجهة */
 .stat-wrap{position:relative;z-index:2;margin-top:-92px}
