@@ -14,7 +14,7 @@ import PriceAddendum from "./PriceAddendum";
 import { DemoGallery } from "./StoreShowcase";
 import PreviousWork from "./PreviousWork";
 import StoreCare from "./StoreCare";
-import PackageTiers, { StartsFromLinks } from "./PackageTiers";
+import PackageTiers, { ComparisonImages, StartsFromLinks } from "./PackageTiers";
 import { cardPackageSlug, packagePath, storeCardFeatures } from "@/lib/service-packages";
 
 const COPY = {
@@ -222,6 +222,7 @@ export default async function SitelinkPage({ id, lang }) {
                   })}
                 </div>
                 <PackageTiers lang={c.lang} />
+                <ComparisonImages lang={c.lang} />
               </>
             )}
             {id === "blog" && <BlogList lang={c.lang} />}

@@ -9,7 +9,7 @@ import AdvancedFeatures from "./AdvancedFeatures";
 import PreviousWork from "./PreviousWork";
 import { NOTE_AR, NOTE_EN, OFFER_DESC_AR, OFFER_DESC_EN, offerJsonLd } from "@/lib/platform-offer";
 import StoreCare from "./StoreCare";
-import PackageTiers from "./PackageTiers";
+import PackageTiers, { ComparisonImages } from "./PackageTiers";
 import { cardPackageSlug, packagePath, storeCardFeatures } from "@/lib/service-packages";
 import { STORE_CARE } from "@/lib/store-care";
 
@@ -157,6 +157,7 @@ export default async function StorePage({ lang }) {
         <section id="tiers-section" className="sec">
           <div className="wrap">
             <PackageTiers lang={c.lang} />
+            <ComparisonImages lang={c.lang} cats={["store", "service"]} />
           </div>
         </section>
 

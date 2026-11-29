@@ -11,7 +11,17 @@ import { homeSections } from "@/lib/home-sections";
 import { PREVIOUS_WORK, PREVIOUS_WORK_COPY } from "@/lib/previous-work";
 import { DEMO_URL } from "@/lib/demo-media";
 import PriceAddendum from "./PriceAddendum";
-import { StartsFromLinks } from "./PackageTiers";
+import { ComparisonImages, StartsFromLinks } from "./PackageTiers";
+
+// ترتيب بطاقات الرئيسية: الموقع التعريفي بجانب المتجر، ثم الموقع الخدمي، ثم البقية
+const HOME_CARD_ORDER = ["intro-basic", "store-no-apps", "service-basic"];
+function orderHomeCards(list = []) {
+  const rank = (p) => {
+    const i = HOME_CARD_ORDER.indexOf(cardPackageSlug(p));
+    return i < 0 ? HOME_CARD_ORDER.length : i;
+  };
+  return list.map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([p]) => p);
+}
 import { isBigStorePackage } from "@/lib/big-store";
 import { PackagePoints, packageShowcase } from "./PackagePoints";
 import { DemoCarousel } from "./StoreShowcase";
@@ -111,7 +121,7 @@ export default async function HomePage({ lang }) {
               <StartsFromLinks lang={c.lang} />
             </div>
             <div className="pk-grid">
-              {c.packages.map((p, i) => {
+              {orderHomeCards(c.packages).map((p, i) => {
                 const slug = cardPackageSlug(p);
                 return (
                 <article key={i} id={isBigStorePackage(p) ? "big-store" : undefined} className={"pk pk-shot" + (slug ? " pk-linked" : "")}>
@@ -178,6 +188,7 @@ export default async function HomePage({ lang }) {
                 {c.lang === "en" ? "Compare all packages and prices" : "قارن كل الباقات والأسعار"}
               </a>
             </p>
+            <ComparisonImages lang={c.lang} compact />
           </div>
         </section>
 

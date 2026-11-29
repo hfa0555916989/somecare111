@@ -1,4 +1,5 @@
 import { CATEGORIES, formatPrice, packageFeatures, packageNewFeatures, packagePath, packagesIn, packageSpecs, startsFrom } from "@/lib/service-packages";
+import SIZES from "@/lib/compare-images.json";
 
 // الباقات التفصيلية بمستوياتها: كل بطاقة تفتح صفحة الباقة بمواصفاتها الكاملة
 export function TierCard({ p, lang }) {
@@ -89,5 +90,46 @@ export function StartsFromLinks({ lang, cats = ["intro", "store", "service"] }) 
         </li>
       ))}
     </ul>
+  );
+}
+
+// صور مقارنة الباقات الأساسية بالباقات الأعلى (تُولَّد بـ scripts/render_compare_images.py)
+export function ComparisonImages({ lang, cats = ["intro", "store", "service"], title, compact = false }) {
+  const en = lang === "en";
+  const l = en ? "en" : "ar";
+  const base = en ? "/en/packages" : "/packages";
+  const names = { intro: en ? "Business website" : "الموقع التعريفي", store: en ? "Online stores" : "المتاجر الإلكترونية", service: en ? "Service websites with apps" : "المواقع الخدمية مع التطبيقات" };
+  return (
+    <div className={"cmp" + (compact ? " cmp-compact" : "")} id={compact ? undefined : "compare"}>
+      {!compact && <h2 className="sec-h3">{title || (en ? "Compare the basic package with the higher ones" : "قارن الباقة الأساسية بالباقات الأعلى")}</h2>}
+      {!compact && (
+        <p className="sub">
+          {en
+            ? "Each image shows what the basic package includes and what every higher package adds, with the prices. Tap an image to open it at full size."
+            : "كل صورة توضح ما تشمله الباقة الأساسية وما تضيفه كل باقة أعلى، مع الأسعار. اضغط على الصورة لفتحها بالحجم الكامل."}
+        </p>
+      )}
+      {compact && <p className="cmp-title">{en ? "See the comparison between the basic and higher packages" : "شاهد المقارنة بين الباقات الأساسية والأعلى"}</p>}
+      <div className="cmp-grid">
+        {cats.map((c) => {
+          const name = `compare-${c}-${l}`;
+          const href = compact ? `${base}#compare` : `/images/packages/${name}.png`;
+          return (
+            <figure key={c} className="cmp-item">
+              <a href={href} {...(compact ? {} : { target: "_blank", rel: "noopener" })}>
+                <picture>
+                  <source srcSet={`/images/packages/${name}.webp`} type="image/webp" />
+                  <img src={`/images/packages/${name}.png`} width={1080} height={SIZES[name] || 1400} loading="lazy" decoding="async"
+                    alt={en ? `${names[c]} package comparison with prices` : `مقارنة باقات ${names[c]} مع الأسعار`} />
+                </picture>
+              </a>
+              <figcaption>
+                {names[c]} · {en ? `from ${formatPrice(startsFrom(c))} SAR` : `تبدأ من ${formatPrice(startsFrom(c))} ريال`}
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </div>
   );
 }

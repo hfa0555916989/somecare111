@@ -5,7 +5,7 @@ import { BIG_STORE_NAME, BIG_STORE_PRODUCT, STORE_PAGE_FREE } from "@/lib/big-st
 import { PackagePoints, StoreShowcase, packageShowcase } from "../PackagePoints";
 import PriceAddendum from "../PriceAddendum";
 import StoreCare from "../StoreCare";
-import PackageTiers from "../PackageTiers";
+import PackageTiers, { ComparisonImages } from "../PackageTiers";
 import { packagePath } from "@/lib/service-packages";
 
 const PLAN_PAGES = { purchase: "store-no-apps", website: "intro-basic", service: "service-basic" };
@@ -14,7 +14,7 @@ import { STORE_CARE } from "@/lib/store-care";
 export const dynamic = "force-dynamic";
 
 const TITLE = "إنشاء متجر إلكتروني بـ 8,500 ريال شراء بدون اشتراكات | المطور حسن";
-const DESC = "متجر إلكتروني جاهز بـ 8,500 ريال مرة واحدة بدون اشتراكات: كل المزايا الحالية، وربط الدفع والشحن، واستضافة ودعم فني مجاناً لسنة، ودومين مجاني. والمواقع التعريفية بـ 2,300 ريال.";
+const DESC = "متجر إلكتروني جاهز يبدأ من 8,500 ريال مرة واحدة بدون اشتراكات: كل المزايا الحالية، وربط الدفع والشحن، واستضافة ودعم فني مجاناً لسنة، ودومين مجاني. والمواقع التعريفية تبدأ من 2,300 ريال.";
 
 export const metadata = {
   title: { absolute: TITLE },
@@ -211,6 +211,7 @@ export default async function AppStoreDevelopment() {
         <section id="tiers-section" className="sec">
           <div className="wrap">
             <PackageTiers lang="ar" />
+            <ComparisonImages lang="ar" cats={["store", "service"]} />
           </div>
         </section>
 
