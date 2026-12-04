@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAuthed } from "@/lib/auth";
 import { cleanDoc } from "@/lib/docs";
-import { pricingReference, PRICING_RULES } from "@/lib/pricing";
+import { pricingReference, pricingRules } from "@/lib/pricing";
 import { askJson, aiError, aiEnabled, obj, arr, S, N, oneOf } from "@/lib/ai";
 
 export const dynamic = "force-dynamic";
@@ -15,9 +15,9 @@ const SCHEMA = obj({
   notes: arr(S),
 });
 
-const SYSTEM = `You are the pricing advisor of a Saudi freelance web/app developer. You receive a draft quote/contract (its line items) and a pricing reference (website packages, add-ons, and past quotes/contracts). Suggest a fair price for each line item and for the total, in SAR.
+const systemPrompt = () => `You are the pricing advisor of a Saudi freelance web/app developer. You receive a draft quote/contract (its line items) and a pricing reference (website packages, add-ons, and past quotes/contracts). Suggest a fair price for each line item and for the total, in SAR.
 
-${PRICING_RULES}
+${pricingRules()}
 
 Output (Arabic text):
 - verdict: fair if the current prices are within the healthy range, low / high if mostly below / above, mixed otherwise.
@@ -35,7 +35,7 @@ export async function POST(req) {
   try {
     const ref = await pricingReference();
     const draft = { type: d.type, title: d.title, subtitle: d.subtitle, intro: d.intro, duration: d.duration, sections: d.sections.map((s, i) => ({ index: i, title: s.title, desc: s.desc, qty: s.qty, price: s.price, features: s.features })) };
-    const out = await askJson({ system: SYSTEM, content: `Pricing reference:\n${JSON.stringify(ref)}\n\nDraft:\n${JSON.stringify(draft)}`, schema: SCHEMA });
+    const out = await askJson({ system: systemPrompt(), content: `Pricing reference:\n${JSON.stringify(ref)}\n\nDraft:\n${JSON.stringify(draft)}`, schema: SCHEMA });
     return NextResponse.json({ advice: out });
   } catch (e) {
     const { msg, status } = aiError(e);

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { isAuthed } from "@/lib/auth";
 import { createDraftDoc } from "@/lib/pricing";
-import { SERVICE_PACKAGES, packageDocParts, packageTitle, formatPrice } from "@/lib/service-packages";
+import { SERVICE_PACKAGES, packageTitle, formatPrice } from "@/lib/service-packages";
+import { packageDocPartsForOffer, packageSellPrice } from "@/lib/december-offer";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   if (!(await isAuthed())) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   return NextResponse.json({
-    items: SERVICE_PACKAGES.map((p) => ({ slug: p.slug, cat: p.cat, title: packageTitle(p, "ar"), price: p.price, customFeatures: p.customFeatures || 0 })),
+    items: SERVICE_PACKAGES.map((p) => ({ slug: p.slug, cat: p.cat, title: packageTitle(p, "ar"), price: packageSellPrice(p), customFeatures: p.customFeatures || 0 })),
   });
 }
 
@@ -18,7 +19,7 @@ export async function GET() {
 export async function POST(req) {
   if (!(await isAuthed())) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const b = await req.json().catch(() => ({}));
-  const parts = packageDocParts(String(b.slug || ""), { customFeatures: b.customFeatures });
+  const parts = packageDocPartsForOffer(String(b.slug || ""), { customFeatures: b.customFeatures });
   if (!parts) return NextResponse.json({ error: "باقة غير معروفة" }, { status: 400 });
   const type = b.type === "contract" ? "contract" : "quote";
   try {

@@ -18,7 +18,8 @@ import Stores from "./Stores";
 import Subscriptions from "./Subscriptions";
 import QuickIssue, { convertQuote } from "./QuickIssue";
 import { DOC_TEMPLATES } from "@/lib/doc-templates";
-import { CATEGORIES, SERVICE_PACKAGES, packageBySlug, packageDocParts, packageTitle, formatPrice, packagePath } from "@/lib/service-packages";
+import { CATEGORIES, SERVICE_PACKAGES, packageBySlug, packageTitle, formatPrice, packagePath } from "@/lib/service-packages";
+import { packageDocPartsForOffer, packageSellPrice } from "@/lib/december-offer";
 
 // مسودة التعديلات على هذا الجهاز (تُحفظ تلقائياً حتى لا تضيع قبل الضغط على «حفظ التغييرات»)
 const DRAFT_KEY = "admin-draft";
@@ -938,7 +939,7 @@ function IdeaCard({ doc, setDoc, ai, packages, addons, siteFeatures }) {
 
 // بناء عرض سعر أو عقد من باقة تفصيلية: السعر والمواصفات الكاملة والمشمول وغير المشمول والتسليم والدعم من lib/service-packages.js
 function docFromServicePackage(base, slug, customFeatures) {
-  const parts = packageDocParts(slug, { customFeatures });
+  const parts = packageDocPartsForOffer(slug, { customFeatures });
   if (!parts) return base;
   const kind = base.type === "contract" ? "عقد" : "عرض سعر";
   const doc = {
@@ -959,7 +960,7 @@ function docFromServicePackage(base, slug, customFeatures) {
 function withCustomFeatures(doc, list) {
   const p = packageBySlug(doc.pkg);
   if (!p?.customFeatures) return doc;
-  const fresh = packageDocParts(p, { customFeatures: list });
+  const fresh = packageDocPartsForOffer(p, { customFeatures: list });
   const block = fresh.annex.find((a) => a.title.startsWith("الميزات البرمجية الخاصة"));
   const annex = (doc.annex || []).filter((a) => !String(a.title || "").startsWith("الميزات البرمجية الخاصة"));
   return { ...doc, customFeatures: list, annex: [...annex, block] };
@@ -989,7 +990,7 @@ function ServicePackagePicker({ k, onPick }) {
       </div>
       <div className="acc-chips small">
         {list.map((x) => (
-          <button key={x.slug} type="button" className={slug === x.slug ? "on" : ""} onClick={() => setSlug(x.slug)}>{x.ar} · {formatPrice(x.price)}</button>
+          <button key={x.slug} type="button" className={slug === x.slug ? "on" : ""} onClick={() => setSlug(x.slug)}>{x.ar} · {formatPrice(packageSellPrice(x))}</button>
         ))}
       </div>
       {p && (
@@ -1007,7 +1008,7 @@ function ServicePackagePicker({ k, onPick }) {
             </>
           )}
           <div className="note info">
-            {packageTitle(p, "ar")}: <b style={{ color: "#d4a84b" }}>{formatPrice(p.price)} ريال</b> · {p.delivery ? `التسليم ${p.delivery[0]}` : p.term?.[0]} ·{" "}
+            {packageTitle(p, "ar")}: <b style={{ color: "#d4a84b" }}>{formatPrice(packageSellPrice(p))} ريال</b> · {p.delivery ? `التسليم ${p.delivery[0]}` : p.term?.[0]} ·{" "}
             <a href={packagePath(p)} target="_blank" rel="noopener">صفحة الباقة</a>
           </div>
           <button

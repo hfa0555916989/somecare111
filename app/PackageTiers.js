@@ -1,4 +1,5 @@
-import { BUILD_CATEGORIES, CATEGORIES, SUPPORT_TERMS, formatPrice, priceUnit, packageFeatures, packageNewFeatures, packagePath, packagesIn, packageSpecs, startsFrom } from "@/lib/service-packages";
+import { BUILD_CATEGORIES, CATEGORIES, SUPPORT_TERMS, priceUnit, packageFeatures, packageNewFeatures, packagePath, packagesIn, packageSpecs } from "@/lib/service-packages";
+import { OfferPrice, StartsFromOffer } from "./DecemberOffer";
 import SIZES from "@/lib/compare-images.json";
 
 // الباقات التفصيلية بمستوياتها: كل بطاقة تفتح صفحة الباقة بمواصفاتها الكاملة
@@ -15,7 +16,7 @@ export function TierCard({ p, lang }) {
       {p.featured && <span className="tier-badge">{en ? "Recommended" : "الخيار المقترح"}</span>}
       <h3>{en ? p.en : p.ar}</h3>
       <p className="tier-price">
-        <strong>{formatPrice(p.price)}</strong> <span>{priceUnit(p, lang)}</span>
+        <OfferPrice slug={p.slug} regular={p.price} unit={priceUnit(p, lang)} lang={lang} />
       </p>
       {prev && <p className="tier-plus">{en ? "Everything in the previous package, plus:" : "كل ما في الباقة السابقة، وفوقها:"}</p>}
       <ul>
@@ -43,7 +44,7 @@ export function TierGroup({ cat, lang, heading = "h2" }) {
       <H className="sec-h3">
         {en ? c.en : c.ar}{" "}
         <small className="tier-from">
-          {en ? `starts from ${formatPrice(startsFrom(cat))} SAR${c.yearly ? " a year" : ""}` : `تبدأ من ${formatPrice(startsFrom(cat))} ريال${c.yearly ? " سنوياً" : ""}`}
+          <StartsFromOffer lang={lang} cat={cat} yearly={c.yearly} />
         </small>
       </H>
       {c.yearly && <p className="sub">{en ? c.leadEn : c.leadAr}</p>}
@@ -80,7 +81,17 @@ export function StartsFromLinks({ lang, cats = ["intro", "store", "service"] }) 
   const en = lang === "en";
   const base = en ? "/en/packages" : "/packages";
   const label = {
-    intro: en ? "Business website starts from 2,300 SAR" : "الموقع التعريفي يبدأ من 2,300 ريال",
+    intro: en ? (
+      <>
+        <span className="price-regular">Business website starts from 2,300 SAR</span>
+        <span className="price-sale">Business website starts from 230 SAR</span>
+      </>
+    ) : (
+      <>
+        <span className="price-regular">الموقع التعريفي يبدأ من 2,300 ريال</span>
+        <span className="price-sale">الموقع التعريفي يبدأ من 230 ريال</span>
+      </>
+    ),
     store: en ? "Online store starts from 8,500 SAR, with two apps from 12,500 SAR" : "المتجر الإلكتروني يبدأ من 8,500 ريال، ومع تطبيقين يبدأ من 12,500 ريال",
     service: en ? "Service website with apps starts from 11,300 SAR" : "الموقع الخدمي مع التطبيقات يبدأ من 11,300 ريال",
   };

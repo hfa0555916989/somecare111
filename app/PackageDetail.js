@@ -9,6 +9,8 @@ import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { makeWaLink, WaIcon } from "./HomePage";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 import { TierCard } from "./PackageTiers";
+import { OfferPrice } from "./DecemberOffer";
+import { packageSellPrice } from "@/lib/december-offer";
 
 export function packageMeta(slug, lang) {
   const p = packageBySlug(slug);
@@ -66,11 +68,12 @@ export default async function PackageDetail({ slug, lang }) {
         image: `${site}${packageImage(p)}`,
         description: features.join(en ? ", " : "، "),
         brand: { "@type": "Brand", name: en ? "Developer Hassan" : "المطور حسن" },
-        offers: { "@type": "Offer", price: String(p.price), priceCurrency: "SAR", availability: "https://schema.org/InStock", url },
+        offers: { "@type": "Offer", price: String(packageSellPrice(p)), priceCurrency: "SAR", availability: "https://schema.org/InStock", url },
       },
     ],
   };
-  const waText = en ? `${title} (${formatPrice(p.price)} SAR)` : `${title} (${formatPrice(p.price)} ريال)`;
+  const sell = packageSellPrice(p);
+  const waText = en ? `${title} (${formatPrice(sell)} SAR)` : `${title} (${formatPrice(sell)} ريال)`;
 
   return (
     <>
@@ -91,7 +94,7 @@ export default async function PackageDetail({ slug, lang }) {
               <p className="pk-label">{en ? cat.en : cat.ar}</p>
               <h1>{title}</h1>
               <p className="pkd-price">
-                <strong>{formatPrice(p.price)}</strong> <span>{isYearly(p) ? (en ? "SAR a year, paid upfront" : "ريال سنوياً، تُدفع مقدّماً") : en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"}</span>
+                <OfferPrice slug={p.slug} regular={p.price} unit={isYearly(p) ? (en ? "SAR a year, paid upfront" : "ريال سنوياً، تُدفع مقدّماً") : en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"} lang={L} />
               </p>
               <p className="sub">{en ? cat.leadEn : cat.leadAr}</p>
               <dl className="pkd-specs">
@@ -175,7 +178,7 @@ export default async function PackageDetail({ slug, lang }) {
           <div className="pkd-sticky">
             <p>
               <small>{en ? p.en : p.ar}</small>
-              <b>{formatPrice(p.price)}</b> <span>{isYearly(p) ? priceUnit(p, L) : en ? "SAR" : "ريال"}</span>
+              <OfferPrice slug={p.slug} regular={p.price} unit={isYearly(p) ? priceUnit(p, L) : en ? "SAR" : "ريال"} lang={L} note={false} />
             </p>
             <a className="btn" href={wa(waText)} target="_blank" rel="noopener">
               <WaIcon size={18} /> {en ? "Order now" : "اطلب الباقة"}

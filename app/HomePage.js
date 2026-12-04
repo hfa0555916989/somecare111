@@ -12,6 +12,7 @@ import { PREVIOUS_WORK, PREVIOUS_WORK_COPY } from "@/lib/previous-work";
 import { DEMO_URL } from "@/lib/demo-media";
 import { ComparisonImages } from "./PackageTiers";
 import SbcCertificateBadge from "./SbcCertificateBadge";
+import { DecemberOfferBanner, OfferPrice } from "./DecemberOffer";
 
 // ترتيب بطاقات الرئيسية: الموقع التعريفي بجانب المتجر، ثم الموقع الخدمي، ثم البقية
 const HOME_CARD_ORDER = ["intro-basic", "store-no-apps", "service-basic"];
@@ -65,6 +66,7 @@ export default async function HomePage({ lang }) {
   return (
     <>
       <SiteHeader c={c} icon={<WaIcon size={18} />} />
+      <DecemberOfferBanner lang={c.lang} contactHref={`${prefix(c.lang)}/contact`} />
 
       <main id="top">
         <section className="hero hero-code">
@@ -133,8 +135,7 @@ export default async function HomePage({ lang }) {
                     <div className="pk-foot">
                       <p className="pk-price">
                         {p.pricePrefix && <small>{p.pricePrefix}</small>}
-                        <strong>{p.price}</strong>
-                        <span>{p.unit}</span>
+                        <OfferPrice slug={slug} regular={p.price} unit={p.unit} lang={c.lang} />
                       </p>
                       {!slug && (
                         <a className="btn btn-sm" href={waLink(p.name)} target="_blank" rel="noopener">
