@@ -30,7 +30,13 @@ export function proxy(req) {
   }
 
   if (pathname === "/go" || pathname.startsWith("/go/")) {
-    const res = NextResponse.next();
+    const headers = new Headers(req.headers);
+    const forwarded = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim()
+      || req.headers.get("x-real-ip")
+      || req.headers.get("x-vercel-forwarded-for")
+      || "";
+    if (forwarded) headers.set("x-go-client-ip", forwarded);
+    const res = NextResponse.next({ request: { headers } });
     res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
     return res;
   }
