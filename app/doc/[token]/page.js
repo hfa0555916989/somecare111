@@ -1,3 +1,4 @@
+import { R } from "./Strike";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { getContent } from "@/lib/content";
@@ -108,9 +109,9 @@ export default async function DocPage({ params }) {
 
         {(doc.title || doc.subtitle) && (
           <section className="paper-title">
-            {doc.title && <h2>{doc.title}</h2>}
-            {doc.subtitle && <p className="sub2">{doc.subtitle}</p>}
-            {doc.intro && <p className="intro">{doc.intro}</p>}
+            {doc.title && <h2>{R(doc.title)}</h2>}
+            {doc.subtitle && <p className="sub2">{R(doc.subtitle)}</p>}
+            {doc.intro && <p className="intro">{R(doc.intro)}</p>}
           </section>
         )}
 
@@ -150,9 +151,9 @@ export default async function DocPage({ params }) {
                   <div className="item-head">
                     <span className="item-n">{i + 1}</span>
                     <div className="item-t">
-                      <h4>{s.title}</h4>
-                      {s.desc && <p>{s.desc}</p>}
-                      {s.note && <p className="note2">{s.note}</p>}
+                      <h4>{R(s.title)}</h4>
+                      {s.desc && <p>{R(s.desc)}</p>}
+                      {s.note && <p className="note2">{R(s.note)}</p>}
                     </div>
                     <div className="item-price">
                       <strong>{money(s.price * (s.qty || 1))}</strong>
@@ -160,10 +161,10 @@ export default async function DocPage({ params }) {
                     </div>
                   </div>
                   {s.tags?.length > 0 && (
-                    <div className="tags">{s.tags.map((x, j) => <span key={j}>{x}</span>)}</div>
+                    <div className="tags">{s.tags.map((x, j) => <span key={j}>{R(x)}</span>)}</div>
                   )}
                   {s.features?.length > 0 && (
-                    <ul className="feats">{s.features.map((f, j) => <li key={j}>{f}</li>)}</ul>
+                    <ul className="feats">{s.features.map((f, j) => <li key={j}>{R(f)}</li>)}</ul>
                   )}
                 </div>
               ))}
@@ -176,16 +177,28 @@ export default async function DocPage({ params }) {
             <table>
               <tbody>
                 {doc.sections.map((s, i) => (
-                  <tr key={i}><td>{s.title}</td><td dir="ltr">{money(s.price * (s.qty || 1))}</td></tr>
+                  <tr key={i}><td>{R(s.title)}</td><td dir="ltr">{money(s.price * (s.qty || 1))}</td></tr>
                 ))}
                 {(t.discount > 0 || t.vat > 0) && <tr className="sub"><td>المجموع</td><td dir="ltr">{money(t.subtotal)}</td></tr>}
                 {t.discount > 0 && <tr><td>الخصم{doc.discountType === "percent" ? ` (${doc.discount}%)` : ""}</td><td dir="ltr">- {money(t.discount)}</td></tr>}
                 {t.vat > 0 && <tr><td>ضريبة القيمة المضافة ({doc.vatRate}%)</td><td dir="ltr">{money(t.vat)}</td></tr>}
-                <tr className="total"><td>الإجمالي</td><td><span dir="ltr">{money(t.total)}</span> ريال</td></tr>
+                <tr className="total">
+                  <td>الإجمالي</td>
+                  <td>
+                    {t.discount > 0 ? (
+                      <span className="doc-stack">
+                        <del className="doc-old" dir="ltr">{money(Math.round(t.subtotal * (1 + (Number(doc.vatRate) || 0) / 100)))}</del>
+                        <span className="doc-now"><span dir="ltr">{money(t.total)}</span> ريال</span>
+                      </span>
+                    ) : (
+                      <><span dir="ltr">{money(t.total)}</span> ريال</>
+                    )}
+                  </td>
+                </tr>
               </tbody>
             </table>
             {doc.vatRate == 0 && <p className="muted small">الأسعار بالريال السعودي، ومقدّم الخدمة غير مسجّل في ضريبة القيمة المضافة.</p>}
-            {doc.recurring?.map((r, i) => <p key={i} className="recurring">{r}</p>)}
+            {doc.recurring?.map((r, i) => <p key={i} className="recurring">{R(r)}</p>)}
             {doc.duration && <p className="recurring">{/^support-/.test(doc.pkg || "") ? "مدة الباقة" : "مدة التنفيذ"}: {doc.duration}</p>}
           </section>
         )}
@@ -209,7 +222,7 @@ export default async function DocPage({ params }) {
         {doc.support?.length > 0 && (
           <section>
             <h3 className="paper-h">الدعم الفني</h3>
-            <ul className="feats">{doc.support.map((x, i) => <li key={i}>{x}</li>)}</ul>
+            <ul className="feats">{doc.support.map((x, i) => <li key={i}>{R(x)}</li>)}</ul>
           </section>
         )}
 
@@ -244,7 +257,7 @@ export default async function DocPage({ params }) {
               {terms.map((x, i) => {
                 // «عنوان البند: نصه» يظهر العنوان بخط عريض
                 const k = x.indexOf(":");
-                return <li key={i}>{k > 0 && k < 32 && !/\d/.test(x.slice(0, k)) ? <><b>{x.slice(0, k)}:</b>{x.slice(k + 1)}</> : x}</li>;
+                return <li key={i}>{k > 0 && k < 32 && !/\d/.test(x.slice(0, k)) ? <><b>{x.slice(0, k)}:</b>{R(x.slice(k + 1))}</> : R(x)}</li>;
               })}
               {payClause && (
                 <li>
@@ -274,12 +287,12 @@ export default async function DocPage({ params }) {
             {doc.annex.map((a, i) => (
               <div key={i} className="annex-sec">
                 <h4><span className="item-n">{i + 1}</span> {a.title}</h4>
-                {a.intro && <p>{a.intro}</p>}
+                {a.intro && <p>{R(a.intro)}</p>}
                 {a.points?.length > 0 && (
                   <ul className="feats">
                     {a.points.map((x, j) => {
                       const k = x.indexOf(":");
-                      return <li key={j}>{k > 0 && k < 60 ? <><b>{x.slice(0, k)}:</b>{x.slice(k + 1)}</> : x}</li>;
+                      return <li key={j}>{k > 0 && k < 60 ? <><b>{x.slice(0, k)}:</b>{R(x.slice(k + 1))}</> : R(x)}</li>;
                     })}
                   </ul>
                 )}

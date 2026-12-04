@@ -1411,3 +1411,10 @@ html.dec-offer .price-sale{display:contents}
 .disc-adm .disc-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;bottom:0;padding:10px 0;background:#0f1a31}
 .disc-adm .disc-actions .primary{min-height:46px;padding:0 22px}
 @media(max-width:520px){.disc-adm .disc-fields{grid-template-columns:1fr}}
+
+/* وثيقة العرض والعقد: سعر مشطوب بخط نظيف فوق الرقم كاملاً، والإجمالي تحته بالخط العريض (يطبع كما يظهر) */
+.paper del,.doc-del{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.sum tr.total td .doc-stack{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:1.25}
+.sum tr.total td .doc-old{font-size:.85rem;font-weight:600;color:#aab6d3;text-decoration:line-through;text-decoration-thickness:2px}
+.sum tr.total td .doc-now{font-size:1.35rem;font-weight:800;color:var(--gold-2,#f0c75e)}
+@media print{.sum tr.total td .doc-old{color:#cfd7ea}}
