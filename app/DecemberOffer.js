@@ -1,5 +1,4 @@
 import { formatPrice, packagePath, startsFrom } from "@/lib/service-packages";
-import { prefix } from "@/lib/i18n";
 import {
   DEC_OFFER_ORIGINAL,
   DEC_OFFER_PRICE,
@@ -10,10 +9,9 @@ import {
 // الشريط وأسعار العرض موجودة في HTML دائماً، وتظهر فقط عندما تكون الفئة dec-offer
 // على الصفحة (يضبطها سكربت في الرأس حسب الساعة في الرياض، وأيضاً الخادم وقت الطلب).
 
-export function DecemberOfferBanner({ lang = "ar", contactHref, className = "" }) {
+export function DecemberOfferBanner({ lang = "ar", orderHref, className = "" }) {
   const t = decemberOfferCopy(lang);
   const detailsHref = packagePath(DEC_OFFER_SLUG, lang);
-  const orderHref = contactHref || `${prefix(lang)}/contact`;
   return (
     <aside className={"dec-banner" + (className ? ` ${className}` : "")} aria-label={t.badge}>
       <div className="wrap dec-banner-in">
@@ -26,7 +24,7 @@ export function DecemberOfferBanner({ lang = "ar", contactHref, className = "" }
           <a className="btn btn-sm" href={detailsHref}>
             {t.details}
           </a>
-          <a className="btn btn-sm btn-ghost" href={orderHref}>
+          <a className="btn btn-sm btn-ghost" href={orderHref} target="_blank" rel="noopener">
             {t.order}
           </a>
         </div>

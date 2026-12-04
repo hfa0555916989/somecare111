@@ -13,6 +13,7 @@ import { DEMO_URL } from "@/lib/demo-media";
 import { ComparisonImages } from "./PackageTiers";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 import { DecemberOfferBanner, OfferPrice } from "./DecemberOffer";
+import { decemberOfferWaLink } from "@/lib/december-offer";
 
 // ترتيب بطاقات الرئيسية: الموقع التعريفي بجانب المتجر، ثم الموقع الخدمي، ثم البقية
 const HOME_CARD_ORDER = ["intro-basic", "store-no-apps", "service-basic"];
@@ -66,7 +67,7 @@ export default async function HomePage({ lang }) {
   return (
     <>
       <SiteHeader c={c} icon={<WaIcon size={18} />} />
-      <DecemberOfferBanner lang={c.lang} contactHref={`${prefix(c.lang)}/contact`} />
+      <DecemberOfferBanner lang={c.lang} orderHref={decemberOfferWaLink(c.contact.whatsapp)} />
 
       <main id="top">
         <section className="hero hero-code">
