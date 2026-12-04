@@ -11,10 +11,10 @@
     "push-doc": "node scripts/push-doc.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.13.0",
+    "@anthropic-ai/sdk": "^1.15.0",
     "@upstash/redis": "^1.41.1",
     "@vercel/blob": "^2.9.0",
-    "@vercel/oidc": "^4.0.9",
+    "@vercel/oidc": "^5.0.0",
     "next": "16.4.6",
     "qrcode": "^1.5.4",
     "react": "19.3.1",
