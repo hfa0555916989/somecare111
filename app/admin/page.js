@@ -16,6 +16,7 @@ import Ideas from "./Ideas";
 import Guide from "./Guide";
 import Stores from "./Stores";
 import Subscriptions from "./Subscriptions";
+import Discounts from "./Discounts";
 import QuickIssue, { convertQuote } from "./QuickIssue";
 import { DOC_TEMPLATES } from "@/lib/doc-templates";
 import { CATEGORIES, SERVICE_PACKAGES, packageBySlug, packageTitle, formatPrice, packagePath } from "@/lib/service-packages";
@@ -507,6 +508,7 @@ const GROUPS = [
     [
       ["hero", "الواجهة", "layout"],
       ["packages", "الباقات والأسعار", "box"],
+      ["discounts", "الخصومات", "star"],
       ["security", "الأمن السيبراني (الشراكة)", "shield"],
       ["addons", "الإضافات", "plusSq"],
       ["features", "المميزات", "star"],
@@ -938,14 +940,17 @@ function IdeaCard({ doc, setDoc, ai, packages, addons, siteFeatures }) {
 }
 
 // بناء عرض سعر أو عقد من باقة تفصيلية: السعر والمواصفات الكاملة والمشمول وغير المشمول والتسليم والدعم من lib/service-packages.js
-function docFromServicePackage(base, slug, customFeatures) {
-  const parts = packageDocPartsForOffer(slug, { customFeatures });
+function docFromServicePackage(base, slug, customFeatures, discounts) {
+  const parts = packageDocPartsForOffer(slug, { customFeatures }, Date.now(), discounts);
   if (!parts) return base;
   const kind = base.type === "contract" ? "عقد" : "عرض سعر";
   const doc = {
     ...base,
     title: parts.title,
-    intro: `${kind} لباقة ${parts.title} بسعر ${formatPrice(parts.sections[0].price)} ريال، بالمواصفات الكاملة في الملحق.`,
+    intro: parts.discount
+      ? `${kind} لباقة ${parts.title} بسعرها الأصلي ${formatPrice(parts.discount.list)} ريال مع ${parts.discount.label}، فيكون السعر بعد الخصم ${formatPrice(parts.discount.price)} ريال، بالمواصفات الكاملة في الملحق.`
+      : `${kind} لباقة ${parts.title} بسعر ${formatPrice(parts.sections[0].price)} ريال، بالمواصفات الكاملة في الملحق.`,
+    ...(parts.discount ? { discount: parts.discount.amount, discountType: "amount" } : {}),
     sections: parts.sections,
     duration: parts.duration,
     support: parts.support,
@@ -972,6 +977,10 @@ function ServicePackagePicker({ k, onPick }) {
   const [slug, setSlug] = useState("");
   const [client, setClient] = useState({ name: "", phone: "" });
   const [custom, setCustom] = useState(["", "", ""]);
+  const [discounts, setDiscounts] = useState(null);
+  useEffect(() => {
+    fetch("/api/discounts").then((r) => (r.ok ? r.json() : null)).then((j) => j && setDiscounts(j.discounts)).catch(() => {});
+  }, []);
   const p = packageBySlug(slug);
   const list = SERVICE_PACKAGES.filter((x) => x.cat === cat);
   return (
@@ -990,7 +999,7 @@ function ServicePackagePicker({ k, onPick }) {
       </div>
       <div className="acc-chips small">
         {list.map((x) => (
-          <button key={x.slug} type="button" className={slug === x.slug ? "on" : ""} onClick={() => setSlug(x.slug)}>{x.ar} · {formatPrice(packageSellPrice(x))}</button>
+          <button key={x.slug} type="button" className={slug === x.slug ? "on" : ""} onClick={() => setSlug(x.slug)}>{x.ar} · {formatPrice(packageSellPrice(x, Date.now(), discounts))}</button>
         ))}
       </div>
       {p && (
@@ -1008,7 +1017,7 @@ function ServicePackagePicker({ k, onPick }) {
             </>
           )}
           <div className="note info">
-            {packageTitle(p, "ar")}: <b style={{ color: "#d4a84b" }}>{formatPrice(packageSellPrice(p))} ريال</b> · {p.delivery ? `التسليم ${p.delivery[0]}` : p.term?.[0]} ·{" "}
+            {packageTitle(p, "ar")}: <b style={{ color: "#d4a84b" }}>{formatPrice(packageSellPrice(p, Date.now(), discounts))} ريال</b> · {p.delivery ? `التسليم ${p.delivery[0]}` : p.term?.[0]} ·{" "}
             <a href={packagePath(p)} target="_blank" rel="noopener">صفحة الباقة</a>
           </div>
           <button
@@ -1017,7 +1026,7 @@ function ServicePackagePicker({ k, onPick }) {
             style={{ justifySelf: "start" }}
             onClick={() => {
               const base = blankDoc(type, k);
-              const doc = docFromServicePackage({ ...base, client: { ...base.client, name: client.name.trim(), phone: client.phone.trim() } }, p.slug, custom);
+              const doc = docFromServicePackage({ ...base, client: { ...base.client, name: client.name.trim(), phone: client.phone.trim() } }, p.slug, custom, discounts);
               onPick(doc);
             }}
           >
@@ -2072,6 +2081,7 @@ export default function Admin() {
         {tab === "ideas" && <Ideas onNavigate={(k) => setTab(k)} />}
         {tab === "projects" && <Projects />}
         {tab === "stores" && <Stores />}
+        {tab === "discounts" && <Discounts />}
         {tab === "subs" && <Subscriptions onCount={setLateCount} />}
         {tab === "archive" && <Archive onRestore={restoreImage} />}
         {tab === "guide" && <Guide procedures={d.guide?.procedures || []} setProcedures={(v) => setData((x) => ({ ...x, guide: { ...x.guide, procedures: v } }))} />}

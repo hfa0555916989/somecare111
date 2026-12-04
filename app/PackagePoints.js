@@ -1,4 +1,6 @@
 import { BIG_STORE_SHOWCASE, isBigStorePackage } from "@/lib/big-store";
+import { cardPackageSlug } from "@/lib/service-packages";
+import { OfferPrice } from "./DecemberOffer";
 export { StoreShowcase } from "./StoreShowcase";
 
 const FREE_RE = /\s*[—–-]\s*(?:مجاناً|Free)\s*$/i;
@@ -15,15 +17,23 @@ export function splitPackageFeatures(features) {
   return { core, free };
 }
 
-export function PackagePrice({ p }) {
+const TIER_SLUG = { 8500: "store-no-apps", 12500: "store-basic" };
+
+export async function PackagePrice({ p }) {
   if (Array.isArray(p?.tiers) && p.tiers.length) {
     return (
       <div className="pk-tiers">
         {p.tiers.map((t) => (
           <p className="pk-price" key={t.label}>
             {t.label && <small>{t.label}</small>}
-            <strong>{t.price}</strong>
-            {t.unit && <span>{t.unit}</span>}
+            {TIER_SLUG[String(t.price).replace(/\D/g, "")] && /ريال|SAR/.test(t.unit || "") ? (
+              <OfferPrice slug={TIER_SLUG[String(t.price).replace(/\D/g, "")]} regular={t.price} unit={t.unit} lang={/SAR/.test(t.unit) ? "en" : "ar"} note={false} />
+            ) : (
+              <>
+                <strong>{t.price}</strong>
+                {t.unit && <span>{t.unit}</span>}
+              </>
+            )}
           </p>
         ))}
       </div>
@@ -32,8 +42,7 @@ export function PackagePrice({ p }) {
   return (
     <p className="pk-price">
       {p.pricePrefix && <small>{p.pricePrefix}</small>}
-      <strong>{p.price}</strong>
-      {p.unit && <span>{p.unit}</span>}
+      <OfferPrice slug={cardPackageSlug(p)} regular={p.price} unit={p.unit} lang={/SAR/.test(p.unit || "") ? "en" : "ar"} />
     </p>
   );
 }

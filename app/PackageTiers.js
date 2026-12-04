@@ -1,5 +1,5 @@
 import { BUILD_CATEGORIES, CATEGORIES, SUPPORT_TERMS, priceUnit, packageFeatures, packageNewFeatures, packagePath, packagesIn, packageSpecs } from "@/lib/service-packages";
-import { OfferPrice, StartsFromOffer } from "./DecemberOffer";
+import { OfferPrice, StartsFromOffer, StoreDiscountStrip } from "./DecemberOffer";
 import SIZES from "@/lib/compare-images.json";
 
 // الباقات التفصيلية بمستوياتها: كل بطاقة تفتح صفحة الباقة بمواصفاتها الكاملة
@@ -35,12 +35,13 @@ export function TierCard({ p, lang }) {
   );
 }
 
-export function TierGroup({ cat, lang, heading = "h2" }) {
+export function TierGroup({ cat, lang, heading = "h2", strip = true }) {
   const c = CATEGORIES.find((x) => x.id === cat);
   const en = lang === "en";
   const H = heading;
   return (
     <section className="tier-group" id={`tiers-${cat}`}>
+      {cat === "store" && strip && <StoreDiscountStrip lang={lang} />}
       <H className="sec-h3">
         {en ? c.en : c.ar}{" "}
         <small className="tier-from">
@@ -57,7 +58,7 @@ export function TierGroup({ cat, lang, heading = "h2" }) {
   );
 }
 
-export default function PackageTiers({ lang, only, title, lead }) {
+export default function PackageTiers({ lang, only, title, lead, strip = true }) {
   const en = lang === "en";
   const cats = only ? CATEGORIES.filter((c) => only.includes(c.id)) : BUILD_CATEGORIES;
   return (
@@ -70,7 +71,7 @@ export default function PackageTiers({ lang, only, title, lead }) {
             : "كل الباقات تشمل الدومين والاستضافة والدعم الفني لسنة، وضبط SEO، وتحديثات أمنية مستمرة. افتح أي باقة لترى مواصفاتها الكاملة.")}
       </p>
       {cats.map((c) => (
-        <TierGroup key={c.id} cat={c.id} lang={lang} heading="h3" />
+        <TierGroup key={c.id} cat={c.id} lang={lang} heading="h3" strip={strip} />
       ))}
     </div>
   );

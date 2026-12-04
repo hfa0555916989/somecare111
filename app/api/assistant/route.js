@@ -9,6 +9,7 @@ import { cleanEntry, KINDS, CATS, CHANNELS, riyadhToday } from "@/lib/finance";
 import { listProjects, PROJECT_STATUS } from "@/lib/projects";
 import { listFiles, FILE_CATS } from "@/lib/storage";
 import { listIdeas, saveIdea } from "@/lib/ideas";
+import { getDiscounts } from "@/lib/discounts-store";
 import { pricingReference, pricingRules, DOC_SCHEMA, createDraftDoc } from "@/lib/pricing";
 import { MODEL, FALLBACK, aiEnabled, aiError, ENTRY_SCHEMA, ENTRY_RULES, obj, arr, S, N, oneOf } from "@/lib/ai";
 
@@ -41,7 +42,7 @@ const TOOLS = [
 ];
 const WRITE = new Set(["add_entries", "update_entry", "delete_entry", "update_budget_plan", "reinvest_profit", "create_document_draft", "save_idea"]);
 
-const systemPrompt = () => `أنت «المساعد»، المساعد الشخصي والمستشار المالي للمطوّر حسن، ممارس عمل حر سعودي يبني مواقع وتطبيقات ومتاجر إلكترونية. تعمل داخل لوحة تحكم موقعه hassandev.sa ولك أدوات تقرأ وتنفّذ فيها.
+const systemPrompt = (discounts) => `أنت «المساعد»، المساعد الشخصي والمستشار المالي للمطوّر حسن، ممارس عمل حر سعودي يبني مواقع وتطبيقات ومتاجر إلكترونية. تعمل داخل لوحة تحكم موقعه hassandev.sa ولك أدوات تقرأ وتنفّذ فيها.
 
 أسلوبك:
 - تكلّم بالعربية بلهجة مهنية ودودة ومختصرة. افهم اللهجة السعودية والأخطاء الإملائية الناتجة عن تحويل الصوت لنص.
@@ -61,7 +62,7 @@ const systemPrompt = () => `أنت «المساعد»، المساعد الشخ�
 ${ENTRY_RULES}
 
 التسعير والوثائق:
-${pricingRules()}
+${pricingRules(Date.now(), discounts)}
 - قبل اقتراح أي سعر أو إنشاء عرض اقرأ get_pricing_reference.
 - create_document_draft ينشئ مسودة فقط؛ ذكّره أن يراجعها في «العقود وعروض الأسعار» ثم يرسل رابطها للعميل.
 - type: quote = عرض سعر، contract = عقد (ضع مدة العقد في period بتاريخ البداية والنهاية إذا ذُكرت)، proposal = مقترح مشروع أو وثيقة متطلبات بدون أسعار، invoice = فاتورة (المالك غير مسجّل في ضريبة القيمة المضافة؛ ضع رقم العقد الذي بُنيت عليه في ref، وتاريخ الاستحقاق في dueDate).
@@ -232,7 +233,7 @@ export async function POST(req) {
         model: MODEL,
         max_tokens: 16000,
         ...FALLBACK,
-        system: [{ type: "text", text: `${systemPrompt()}\n\nتاريخ اليوم: ${riyadhToday()} (توقيت الرياض).`, cache_control: { type: "ephemeral" } }],
+        system: [{ type: "text", text: `${systemPrompt(await getDiscounts())}\n\nتاريخ اليوم: ${riyadhToday()} (توقيت الرياض).`, cache_control: { type: "ephemeral" } }],
         tools: TOOLS,
         output_config: { effort: "medium" },
         messages,

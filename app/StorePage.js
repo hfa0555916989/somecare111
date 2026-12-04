@@ -9,6 +9,7 @@ import AdvancedFeatures from "./AdvancedFeatures";
 import PreviousWork from "./PreviousWork";
 import { NOTE_AR, NOTE_EN, OFFER_DESC_AR, OFFER_DESC_EN, offerJsonLd } from "@/lib/platform-offer";
 import StoreCare from "./StoreCare";
+import { StoreDiscountStrip } from "./DecemberOffer";
 import PackageTiers, { ComparisonImages, SupportTiers } from "./PackageTiers";
 import { cardPackageSlug, packagePath, storeCardFeatures } from "@/lib/service-packages";
 import { STORE_CARE } from "@/lib/store-care";
@@ -86,6 +87,7 @@ export default async function StorePage({ lang }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <SiteHeader c={c} icon={<WaIcon size={18} />} altPath="/app-store-development" />
       <main id="top">
+        <div className="wrap"><StoreDiscountStrip lang={c.lang} /></div>
         <section className="hero" style={{ padding: "56px 0 24px", textAlign: "center" }}>
           <div className="wrap">
             <p className="hero-badge">{copy.badge}</p>
@@ -156,7 +158,7 @@ export default async function StorePage({ lang }) {
 
         <section id="tiers-section" className="sec">
           <div className="wrap">
-            <PackageTiers lang={c.lang} />
+            <PackageTiers lang={c.lang} strip={false} />
             <ComparisonImages lang={c.lang} cats={["store", "service"]} />
             <SupportTiers lang={c.lang} />
           </div>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isAuthed } from "@/lib/auth";
 import { getContent } from "@/lib/content";
 import { listIdeas, saveIdea, deleteIdea, IDEA_STATUS } from "@/lib/ideas";
+import { getDiscounts } from "@/lib/discounts-store";
 import { pricingReference, pricingRules, DOC_SCHEMA, createDraftDoc } from "@/lib/pricing";
 import { askJson, aiError, aiEnabled } from "@/lib/ai";
 
@@ -17,9 +18,9 @@ const AS = {
   quote: "a priced quote (عرض سعر): type quote. Split the work into priced sections with features, following the pricing rules. Prefer the subscription ranges. Say that a bug fix is a defect in what was delivered and a new feature is quoted separately. Do not promise a fixed number of days for building the store; delivery is fast and depends on the client providing content on time. Payment gateways, shipping carriers, ZATCA e-invoice QR, and the iOS and Android apps are part of the platform, and push notifications are included with the apps. App publishing depends on store review, usually about one to two weeks. Do not claim an accounting system, AI banner generation, or AI import. Add an annex describing the features in detail.",
 };
 
-const systemPrompt = () => `You turn a client's project idea (written or dictated by a Saudi freelance web/app developer, possibly in Saudi dialect) into a professional Arabic business document that will be sent to the client.
+const systemPrompt = (discounts) => `You turn a client's project idea (written or dictated by a Saudi freelance web/app developer, possibly in Saudi dialect) into a professional Arabic business document that will be sent to the client.
 
-${pricingRules()}
+${pricingRules(Date.now(), discounts)}
 
 Rules:
 - Formal, clear Arabic for the client. Do not invent the client's personal details; use only what the idea text states (client fields empty otherwise).
@@ -51,7 +52,7 @@ export async function POST(req) {
     const c = await getContent();
     const ref = as === "quote" ? await pricingReference(c) : null;
     const out = await askJson({
-      system: systemPrompt(),
+      system: systemPrompt(await getDiscounts()),
       content: `${ref ? `Pricing reference:\n${JSON.stringify(ref)}\n\n` : ""}Write ${AS[as]}\n\nClient: ${idea.client || "(not stated)"}\nIdea title: ${idea.title}\nIdea:\n${idea.text}`,
       schema: DOC_SCHEMA,
       effort: as === "quote" ? "high" : "medium",

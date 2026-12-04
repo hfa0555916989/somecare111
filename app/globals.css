@@ -1363,3 +1363,51 @@ html.dec-offer .price-sale{display:contents}
 @media(max-width:380px){
   .dec-banner-cta .btn{flex:1 1 100%}
 }
+
+/* الخصومات: تخطيط موحّد للسعر المخفّض (القديم مشطوب في الأعلى، والحالي تحته بلون التمييز، ثم الشارة) */
+.price-stack{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25}
+.price-stack .price-old{font-size:1rem;font-weight:600;color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.price-stack .price-now{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.price-stack .price-now strong{font-family:var(--font-head);font-weight:800;color:var(--price)}
+.price-stack .price-now span{font-size:.85rem;color:var(--muted);font-weight:500}
+.price-stack .price-tag{display:inline-block;margin-top:2px;padding:1px 10px;border-radius:999px;background:var(--price);color:#0b1628;font-size:.76rem;font-weight:700;line-height:1.6}
+.price-stack .price-sale-note{margin-top:2px}
+.price-stack-sm .price-old{font-size:.8rem}
+.price-stack-sm .price-now strong{font-size:1.05rem}
+.pkd-price .price-stack .price-old{font-size:clamp(1.1rem,2.4vw,1.4rem)}
+.pkd-sticky .price-stack .price-old{font-size:.85rem;margin:0}
+.pkd-sticky .price-stack .price-now strong{font-size:1.25rem}
+.pkd-sticky .price-stack .price-tag{font-size:.68rem;margin:0}
+.tier-from .price-stack{vertical-align:middle}
+.pk-tiers .price-stack{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.price-sale .price-stack,.price-regular .price-stack{margin:0}
+
+/* شريط الخصومات في الرئيسية (فوق شريط ديسمبر) وفي صفحات المتاجر */
+.disc-banner{background:linear-gradient(90deg,color-mix(in srgb,var(--price) 85%,#000),var(--price));color:#0b1628;border-bottom:1px solid color-mix(in srgb,var(--price) 55%,#000)}
+.disc-banner-in{padding:10px 0;text-align:center}
+.disc-banner-text{margin:0;font-family:var(--font-head);font-weight:800;font-size:clamp(1rem,3.8vw,1.25rem);line-height:1.6}
+.disc-banner-cta{display:inline-block;margin-inline-start:6px;padding:3px 16px;border-radius:999px;background:#0b1628;color:#fff;text-decoration:none;font-size:.92em;white-space:nowrap}
+.disc-banner-cta:hover{filter:brightness(1.25)}
+.disc-strip{margin:12px 0 18px;padding:10px 16px;border-radius:12px;text-align:center;font-family:var(--font-head);font-weight:800;font-size:clamp(1rem,3.6vw,1.2rem);line-height:1.5;background:var(--price);color:#0b1628;border:1px solid color-mix(in srgb,var(--price) 55%,#000)}
+@media(max-width:600px){.disc-banner-cta{min-height:36px;line-height:30px;padding:0 16px}}
+
+/* لوحة التحكم: تبويب الخصومات */
+.disc-adm .disc-switch{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#ffffff0d;font-weight:700}
+.disc-adm .disc-switch input{width:22px;height:22px;flex:none}
+.disc-adm .disc-texts{display:grid;gap:10px}
+.disc-adm .disc-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.disc-adm .disc-bulk input{width:70px;min-height:40px}
+.disc-adm .disc-bulk button{min-height:40px;padding:0 14px}
+.disc-adm .disc-list{display:grid;gap:10px}
+.disc-adm .disc-row{display:grid;gap:8px;padding:12px;border-radius:12px;border:1px solid #ffffff1a;background:#ffffff08}
+.disc-adm .disc-row.on{border-color:#e6b84a88;background:#e6b84a12}
+.disc-adm .disc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer}
+.disc-adm .disc-head input{width:22px;height:22px;flex:none}
+.disc-adm .disc-code{font-size:.72rem;color:#8d99b8;margin-inline-start:auto}
+.disc-adm .disc-price{font-size:.92rem;color:#b6c0de}
+.disc-adm .disc-new{color:#e6b84a}
+.disc-adm .disc-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.disc-adm .disc-fields label{display:grid;gap:4px;font-size:.82rem}
+.disc-adm .disc-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;bottom:0;padding:10px 0;background:#0f1a31}
+.disc-adm .disc-actions .primary{min-height:46px;padding:0 22px}
+@media(max-width:520px){.disc-adm .disc-fields{grid-template-columns:1fr}}

@@ -1,6 +1,6 @@
 "use client";
 // الإصدار السريع: باقة ← نوع الوثيقة ← بيانات العميل ← «إصدار». كل البنود والمواصفات والدفعات والشروط من الباقة نفسها.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CATEGORIES, SERVICE_PACKAGES, formatPrice, isYearly, packageBySlug } from "@/lib/service-packages";
 import { buildPackageDoc, contractFromQuote, packageDocSummary } from "@/lib/package-docs";
 
@@ -83,6 +83,11 @@ export default function QuickIssue({ k = {}, site, onIssued }) {
   const [err, setErr] = useState("");
   const [issued, setIssued] = useState(null);
   const p = packageBySlug(slug);
+  // خصومات لوحة التحكم الفعّالة: تدخل في سعر الوثيقة الجديدة فقط
+  const [discounts, setDiscounts] = useState(null);
+  useEffect(() => {
+    fetch("/api/discounts").then((r) => (r.ok ? r.json() : null)).then((j) => j && setDiscounts(j.discounts)).catch(() => {});
+  }, []);
 
   const doc = useMemo(
     () =>
@@ -90,10 +95,10 @@ export default function QuickIssue({ k = {}, site, onIssued }) {
         ? buildPackageDoc({
             type, slug, client, notes, customFeatures: custom,
             discount: discount.value, discountType: discount.type,
-            validDays: Number(k.validDays) || 15, vatRate: Number(k.vatRate) || 0,
+            validDays: Number(k.validDays) || 15, vatRate: Number(k.vatRate) || 0, discounts,
           })
         : null,
-    [p, type, slug, client, notes, custom, discount, k.validDays, k.vatRate]
+    [p, type, slug, client, notes, custom, discount, k.validDays, k.vatRate, discounts]
   );
   const sum = doc ? packageDocSummary(doc) : null;
   const set = (key) => (e) => setClient({ ...client, [key]: e.target.value });

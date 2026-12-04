@@ -7,6 +7,7 @@ import PriceAddendum from "../PriceAddendum";
 import StoreCare from "../StoreCare";
 import PackageTiers, { ComparisonImages, SupportTiers } from "../PackageTiers";
 import { packagePath } from "@/lib/service-packages";
+import { OfferPrice, StoreDiscountStrip } from "../DecemberOffer";
 
 const PLAN_PAGES = { purchase: "store-no-apps", website: "intro-basic", service: "service-basic" };
 import { STORE_CARE } from "@/lib/store-care";
@@ -146,6 +147,7 @@ export default async function AppStoreDevelopment() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
       <SiteHeader c={c} altPath="/" />
       <main id="top">
+        <div className="wrap"><StoreDiscountStrip lang="ar" /></div>
         <section className="hero" style={{ padding: "56px 0 24px", textAlign: "center" }}>
           <div className="wrap">
             <p className="hero-badge">شراء بدون اشتراكات · استضافة ودعم فني سنة مجاناً</p>
@@ -171,8 +173,7 @@ export default async function AppStoreDevelopment() {
                 <article key={p.id} id={p.id} className={(i === 0 ? "pk pk-featured" : "pk") + (PLAN_PAGES[p.id] ? " pk-linked" : "")}>
                   <div className="pk-head"><div><h3>{PLAN_PAGES[p.id] ? <a className="pk-card-link" href={packagePath(PLAN_PAGES[p.id], "ar")}>{p.name}</a> : p.name}</h3></div></div>
                   <p className="pk-price">
-                    <strong>{p.price}</strong>
-                    <span>{p.unit}</span>
+                    <OfferPrice slug={PLAN_PAGES[p.id]} regular={p.price} unit={p.unit} lang="ar" />
                   </p>
                   <PackagePoints features={p.points} lang="ar" />
                   <a className="btn" href={p.wa} target="_blank" rel="noopener">{p.cta}</a>
@@ -210,7 +211,7 @@ export default async function AppStoreDevelopment() {
 
         <section id="tiers-section" className="sec">
           <div className="wrap">
-            <PackageTiers lang="ar" />
+            <PackageTiers lang="ar" strip={false} />
             <ComparisonImages lang="ar" cats={["store", "service"]} />
             <SupportTiers lang="ar" />
           </div>

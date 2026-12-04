@@ -8,6 +8,7 @@ import { DemoGallery } from "./StoreShowcase";
 import { makeWaLink, WaIcon } from "./HomePage";
 import PriceAddendum from "./PriceAddendum";
 import { StartsFromLinks } from "./PackageTiers";
+import { StoreDiscountStrip } from "./DecemberOffer";
 
 function Parts({ parts }) {
   return (
@@ -85,6 +86,7 @@ export default async function SeoArticle({ id }) {
       <SiteHeader c={c} icon={<WaIcon size={18} />} />
       <main className="article">
         <article className="wrap narrow">
+          {/matjar|online-store|salla/.test(page.id) && <StoreDiscountStrip lang="ar" />}
           <nav className="crumbs" aria-label="مسار التنقل">
             <a href="/">الرئيسية</a>
             {page.kind === "post" && (

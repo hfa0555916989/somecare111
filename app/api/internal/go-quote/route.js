@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { cleanDoc, createDoc, totals } from "@/lib/docs";
 import { buildPackageDoc } from "@/lib/package-docs";
+import { getDiscounts } from "@/lib/discounts-store";
 import { packageBySlug, formatPrice } from "@/lib/service-packages";
 import { getContent } from "@/lib/content";
 import { siteUrl } from "@/lib/defaults";
@@ -79,12 +80,16 @@ export async function POST(req) {
     notes: String(b.notes || "").trim(),
     validDays: Number(b.validDays) || 15,
     vatRate: Number(b.vatRate) || 0,
+    discounts: await getDiscounts(),
   });
   if (!doc) return NextResponse.json({ error: "تعذر بناء العرض" }, { status: 400 });
 
   if (b.agreedPrice != null && b.agreedPrice !== "" && doc.sections?.[0]) {
     const price = Math.max(0, Number(b.agreedPrice) || 0);
     doc.sections = [{ ...doc.sections[0], price }, ...doc.sections.slice(1)];
+    // السعر المتفق عليه يحل محل خصم الباقة (لا يُجمع الخصمان)
+    doc.discount = 0;
+    doc.discountType = "amount";
     const title = doc.sections[0].title || doc.title;
     doc.intro = `عرض سعر لباقة ${title} بسعر ${formatPrice(price)} ريال، بالمواصفات الكاملة في الملحق.`;
   }

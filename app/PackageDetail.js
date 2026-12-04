@@ -9,7 +9,8 @@ import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { makeWaLink, WaIcon } from "./HomePage";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 import { TierCard } from "./PackageTiers";
-import { OfferPrice } from "./DecemberOffer";
+import { OfferPrice, StoreDiscountStrip } from "./DecemberOffer";
+import { getDiscounts } from "@/lib/discounts-store";
 import { packageSellPrice } from "@/lib/december-offer";
 
 export function packageMeta(slug, lang) {
@@ -49,6 +50,7 @@ export default async function PackageDetail({ slug, lang }) {
   const features = packageFeatures(p, L);
   const specs = packageSpecs(p, L);
   const siblings = packagesIn(p.cat);
+  const discounts = await getDiscounts();
   const site = siteUrl(c);
   const url = `${site}${packagePath(p, L)}`;
   const ld = {
@@ -68,11 +70,11 @@ export default async function PackageDetail({ slug, lang }) {
         image: `${site}${packageImage(p)}`,
         description: features.join(en ? ", " : "، "),
         brand: { "@type": "Brand", name: en ? "Developer Hassan" : "المطور حسن" },
-        offers: { "@type": "Offer", price: String(packageSellPrice(p)), priceCurrency: "SAR", availability: "https://schema.org/InStock", url },
+        offers: { "@type": "Offer", price: String(packageSellPrice(p, Date.now(), discounts)), priceCurrency: "SAR", availability: "https://schema.org/InStock", url },
       },
     ],
   };
-  const sell = packageSellPrice(p);
+  const sell = packageSellPrice(p, Date.now(), discounts);
   const waText = en ? `${title} (${formatPrice(sell)} SAR)` : `${title} (${formatPrice(sell)} ريال)`;
 
   return (
@@ -80,6 +82,7 @@ export default async function PackageDetail({ slug, lang }) {
       <SiteHeader c={c} icon={<WaIcon size={18} />} altPath={`/packages/${p.slug}`} />
       <main className="page-main">
         <div className="wrap">
+          {p.cat === "store" && <StoreDiscountStrip lang={L} />}
           <nav className="crumbs" aria-label={en ? "Breadcrumb" : "مسار التنقل"}>
             <a href={home}>{en ? "Home" : "الرئيسية"}</a>
             <span aria-hidden="true">/</span>
