@@ -29,9 +29,15 @@ export function proxy(req) {
     return NextResponse.rewrite(url);
   }
 
+  if (pathname === "/go" || pathname.startsWith("/go/")) {
+    const res = NextResponse.next();
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+    return res;
+  }
+
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/admin552255", "/admin552255/:path*", "/en", "/en/:path*"],
+  matcher: ["/admin", "/admin/:path*", "/admin552255", "/admin552255/:path*", "/en", "/en/:path*", "/go", "/go/:path*"],
 };

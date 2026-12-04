@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export default async function robots() {
   const base = siteUrl(await getContent());
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/go"] }],
     sitemap: `${base}/sitemap.xml`,
     host: base,
   };
