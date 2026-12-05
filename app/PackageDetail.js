@@ -3,18 +3,18 @@ import { localize, prefix } from "@/lib/i18n";
 import { siteUrl } from "@/lib/defaults";
 import {
   APP_REVIEW_NOTE, REVISION_NOTE, SUPPORT_TERMS, categoryOf, isYearly, packageIncluded, packageNotIncluded, priceUnit, formatPrice, packageBySlug, packageFeatures, packageImage,
-  packagePath, packageSpecs, packageTitle, packagesIn,
+  packagePath, packageSpecs, packageTitle, packagesIn, resolvePackageRoute,
 } from "@/lib/service-packages";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { makeWaLink, WaIcon } from "./HomePage";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 import { TierCard } from "./PackageTiers";
-import { OfferPrice, StoreDiscountStrip } from "./DecemberOffer";
+import { OfferPrice, StoreDiscountStrip } from "./OfferPrice";
 import { getDiscounts } from "@/lib/discounts-store";
-import { packageSellPrice } from "@/lib/december-offer";
+import { packageSellPrice } from "@/lib/package-offers";
 
 export function packageMeta(slug, lang) {
-  const p = packageBySlug(slug);
+  const p = resolvePackageRoute(slug)?.pkg;
   if (!p) return {};
   const en = lang === "en";
   const title = `${packageTitle(p, lang)} ${en ? `for ${formatPrice(p.price)} SAR` : `بـ ${formatPrice(p.price)} ريال`} | ${en ? "Developer Hassan" : "المطور حسن"}`;
@@ -39,7 +39,8 @@ export function packageMeta(slug, lang) {
 }
 
 export default async function PackageDetail({ slug, lang }) {
-  const p = packageBySlug(slug);
+  // الرابط القديم لباقة متعددة المستويات يعرض الباقة الجديدة المطابقة له بنفس الرابط
+  const { pkg: p, from } = resolvePackageRoute(slug);
   const c = localize(await getContent(), lang);
   const en = c.lang === "en";
   const L = en ? "en" : "ar";
@@ -79,10 +80,16 @@ export default async function PackageDetail({ slug, lang }) {
 
   return (
     <>
-      <SiteHeader c={c} icon={<WaIcon size={18} />} altPath={`/packages/${p.slug}`} />
+      <SiteHeader c={c} icon={<WaIcon size={18} />} altPath={`/packages/${from || p.slug}`} />
       <main className="page-main">
         <div className="wrap">
           {p.cat === "store" && <StoreDiscountStrip lang={L} />}
+          {from && (
+            <p className="pkd-note pkd-moved" role="note">
+              {en ? "This package is now part of the package below, with the same one-time payment and a free domain, hosting and support for a year." : "هذه الباقة أصبحت ضمن الباقة التالية، بنفس الدفع لمرة واحدة، وبدومين واستضافة ودعم فني مجاناً لسنة."}{" "}
+              <a href={packagePath(p, L)}>{title}</a>
+            </p>
+          )}
           <nav className="crumbs" aria-label={en ? "Breadcrumb" : "مسار التنقل"}>
             <a href={home}>{en ? "Home" : "الرئيسية"}</a>
             <span aria-hidden="true">/</span>
@@ -167,12 +174,16 @@ export default async function PackageDetail({ slug, lang }) {
               : isYearly(p) ? "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة الباقة وشروط الدفع." : "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة التسليم والدعم."}
           </p>
 
-          <h2 className="sec-h3">{en ? `All ${cat.en.toLowerCase()} packages` : `كل باقات ${cat.ar}`}</h2>
-          <div className="tier-grid">
-            {siblings.map((s) => (
-              <TierCard key={s.slug} p={s} lang={L} />
-            ))}
-          </div>
+          {siblings.length > 1 && (
+            <>
+              <h2 className="sec-h3">{en ? `All ${cat.en.toLowerCase()} packages` : `كل باقات ${cat.ar}`}</h2>
+              <div className="tier-grid">
+                {siblings.map((s) => (
+                  <TierCard key={s.slug} p={s} lang={L} />
+                ))}
+              </div>
+            </>
+          )}
           <p className="page-cta">
             <a className="btn btn-ghost" href={`${prefix(c.lang)}/packages`}>
               {en ? "All packages and prices" : "كل الباقات والأسعار"}

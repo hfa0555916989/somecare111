@@ -1,6 +1,6 @@
 import { BIG_STORE_SHOWCASE, isBigStorePackage } from "@/lib/big-store";
 import { cardPackageSlug } from "@/lib/service-packages";
-import { OfferPrice } from "./DecemberOffer";
+import { OfferPrice } from "./OfferPrice";
 export { StoreShowcase } from "./StoreShowcase";
 
 const FREE_RE = /\s*[—–-]\s*(?:مجاناً|Free)\s*$/i;
@@ -17,7 +17,7 @@ export function splitPackageFeatures(features) {
   return { core, free };
 }
 
-const TIER_SLUG = { 8500: "store-no-apps", 12500: "store-basic" };
+const TIER_SLUG = { 850: "online-store" };
 
 export async function PackagePrice({ p }) {
   if (Array.isArray(p?.tiers) && p.tiers.length) {

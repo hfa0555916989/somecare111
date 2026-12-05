@@ -5,22 +5,22 @@ import { BIG_STORE_NAME, BIG_STORE_PRODUCT, STORE_PAGE_FREE } from "@/lib/big-st
 import { PackagePoints, StoreShowcase, packageShowcase } from "../PackagePoints";
 import PriceAddendum from "../PriceAddendum";
 import StoreCare from "../StoreCare";
-import PackageTiers, { ComparisonImages, SupportTiers } from "../PackageTiers";
+import PackageTiers, { SupportTiers } from "../PackageTiers";
 import { packagePath } from "@/lib/service-packages";
-import { OfferPrice, StoreDiscountStrip } from "../DecemberOffer";
+import { OfferPrice, StoreDiscountStrip } from "../OfferPrice";
 
 const PLAN_PAGES = { purchase: "store-no-apps", website: "intro-basic", service: "service-basic" };
 import { STORE_CARE } from "@/lib/store-care";
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "إنشاء متجر إلكتروني بـ 8,500 ريال شراء بدون اشتراكات | المطور حسن";
-const DESC = "متجر إلكتروني جاهز يبدأ من 8,500 ريال مرة واحدة بدون اشتراكات: كل المزايا الحالية، وربط الدفع والشحن، واستضافة ودعم فني مجاناً لسنة، ودومين مجاني. والمواقع التعريفية تبدأ من 2,300 ريال.";
+const TITLE = "إنشاء متجر إلكتروني بـ 850 ريال شراء بدون اشتراكات | المطور حسن";
+const DESC = "متجر إلكتروني جاهز بـ 850 ريال مرة واحدة بدون اشتراكات: كل المزايا الحالية، وربط الدفع والشحن، واستضافة ودعم فني مجاناً لسنة، ودومين مجاني. والمواقع التعريفية بـ 150 ريال.";
 
 export const metadata = {
   title: { absolute: TITLE },
   description: DESC,
-  keywords: "انشاء متجر الكتروني, انشاء متجر الكتروني في السعودية, متجر الكتروني مع تطبيق, تكلفة تطبيق متجر الكتروني, متجر 8500 ريال, المطور حسن",
+  keywords: "انشاء متجر الكتروني, انشاء متجر الكتروني في السعودية, متجر الكتروني مع تطبيق, تكلفة تطبيق متجر الكتروني, متجر 850 ريال, المطور حسن",
   alternates: { canonical: "/app-store-development" },
   robots: { index: true, follow: true },
   openGraph: { type: "website", locale: "ar_SA", url: "/app-store-development", title: TITLE, description: DESC, images: ["/images/brand-og.png"] },
@@ -28,14 +28,14 @@ export const metadata = {
 };
 
 const wa = (text) => "https://wa.me/966530779934?text=" + encodeURIComponent(text);
-const WA = wa("السلام عليكم، أبغى عرض المتجر بـ 8500 ريال");
+const WA = wa("السلام عليكم، أبغى عرض المتجر بـ 850 ريال");
 
 // شراء لمرة واحدة بدون اشتراكات
 const PLANS = [
   {
     id: "purchase",
     name: "المتجر الإلكتروني",
-    price: "8,500",
+    price: "850",
     unit: "ريال مرة واحدة",
     points: [
       "شراء بدون اشتراكات، بكل المزايا الحالية",
@@ -50,7 +50,7 @@ const PLANS = [
   {
     id: "website",
     name: "موقع تعريفي",
-    price: "2,300",
+    price: "150",
     unit: "ريال",
     points: [
       "موقع تعريفي احترافي لنشاطك",
@@ -60,25 +60,25 @@ const PLANS = [
       "سعر ثابت مرة واحدة",
     ],
     cta: "اطلب الموقع",
-    wa: wa("السلام عليكم، أبغى موقع تعريفي بـ 2,300 ريال"),
+    wa: wa("السلام عليكم، أبغى موقع تعريفي بـ 150 ريال"),
   },
   {
     id: "service",
-    name: "موقع خدمي + تطبيق",
-    price: "11,300",
+    name: "تطبيقات iOS وAndroid (متجر أو خدمات)",
+    price: "1,700",
     unit: "ريال مرة واحدة",
-    points: ["موقع خدمي لاستقبال الطلبات أو الحجوزات", "تطبيق iOS وAndroid للعملاء", "لوحة تحكم واحدة", "سعر ثابت بدون اشتراك"],
-    cta: "اطلب الموقع الخدمي",
-    wa: wa("السلام عليكم، أبغى موقع خدمي مع تطبيق بـ 11300 ريال"),
+    points: ["تطبيقان iOS وAndroid لمتجر أو لخدمات", "موقع إلكتروني مرتبط بالتطبيقين", "لوحة تحكم واحدة", "سعر ثابت بدون اشتراك"],
+    cta: "اطلب التطبيقات",
+    wa: wa("السلام عليكم، أبغى تطبيقات iOS وAndroid بـ 1,700 ريال"),
   },
   {
     id: "property",
     name: "نظام إدارة أملاك",
-    price: "7,200",
+    price: "1,700",
     unit: "ريال",
     points: ["نظام إدارة أملاك بلوحة تحكم", "استضافة لمدة سنة", "دعم فني لمدة سنة", "دومين لمدة سنة"],
     cta: "اطلب النظام",
-    wa: wa("السلام عليكم، أبغى نظام إدارة أملاك بـ 7200 ريال"),
+    wa: wa("السلام عليكم، أبغى نظام إدارة أملاك بـ 1,700 ريال"),
   },
   {
     id: "accountant",
@@ -91,16 +91,16 @@ const PLANS = [
   },
 ];
 
-// المتجر بـ 8,500 ريال بدون تطبيقات، والتطبيقان في المتجر مع تطبيقين من 12,500 ريال
+// المتجر بـ 850 ريال، والتطبيقات في باقة التطبيقات بـ 1,700 ريال
 const OFFER = {
   name: BIG_STORE_NAME,
-  items: BIG_STORE_PRODUCT.map((f) => (/تطبيق جوال iOS/.test(f) ? "تطبيق جوال iOS وAndroid للمتجر: في المتجر مع تطبيقين من 12,500 ريال" : f)),
+  items: BIG_STORE_PRODUCT.map((f) => (/تطبيق جوال iOS/.test(f) ? "تطبيقا iOS وAndroid للمتجر: في باقة التطبيقات بـ 1,700 ريال" : f)),
 };
 
 const FREE = STORE_PAGE_FREE;
 
 const FAQ = [
-  ["كم تكلفة إنشاء متجر إلكتروني؟", "8,500 ريال شراءً لمرة واحدة بدون اشتراكات، ويشمل كل المزايا الحالية وربط الدفع والشحن، واستضافة مجانية لسنة، ودعماً فنياً مجانياً لسنة، ودوميناً مجانياً. والموقع التعريفي بـ 2,300 ريال."],
+  ["كم تكلفة إنشاء متجر إلكتروني؟", "850 ريال شراءً لمرة واحدة بدون اشتراكات، ويشمل كل المزايا الحالية وربط الدفع والشحن، واستضافة مجانية لسنة، ودعماً فنياً مجانياً لسنة، ودوميناً مجانياً. والموقع التعريفي بـ 150 ريال."],
   ["هل فيه اشتراك شهري؟", "لا. تدفع مرة واحدة فقط، ويصير المتجر لك."],
   ["هل بوابة الدفع والشحن داخلة في السعر؟", "نعم، وليست فاتورة بعدها: بوابة الدفع مع التقسيط عبر تابي وتمارا، وربط جميع شركات الشحن، والدومين وشهادة SSL، وزر واتساب يتواصل به عملاؤك معك، وتنبيهات الطلب داخل لوحة التحكم، وتحليلات جوجل."],
   ["كم الدعم الفني؟", "الدعم الفني مجاني لمدة سنة كاملة، ومعه استضافة مجانية لسنة. إصلاح العطل خلل في ما تم تسليمه، والميزات الجديدة تتسعّر بشكل منفصل."],
@@ -127,10 +127,10 @@ const LD = {
       description: DESC,
       brand: { "@type": "Brand", name: "المطور حسن" },
       offers: [
-        { "@type": "Offer", name: "متجر إلكتروني (شراء لمرة واحدة)", price: "8500", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://www.hassandev.sa/app-store-development" },
-        { "@type": "Offer", name: "موقع تعريفي", price: "2300", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://www.hassandev.sa/app-store-development" },
-        { "@type": "Offer", name: "موقع خدمي + تطبيق iOS وAndroid", price: "11300", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://www.hassandev.sa/app-store-development" },
-        { "@type": "Offer", name: "نظام إدارة أملاك (شامل الاستضافة والدعم والدومين لسنة)", price: "7200", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://www.hassandev.sa/app-store-development" },
+        { "@type": "Offer", name: "متجر إلكتروني (شراء لمرة واحدة)", price: "850", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://www.hassandev.sa/app-store-development" },
+        { "@type": "Offer", name: "موقع تعريفي", price: "150", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://www.hassandev.sa/app-store-development" },
+        { "@type": "Offer", name: "تطبيقات iOS وAndroid (متجر أو خدمات)", price: "1700", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://www.hassandev.sa/app-store-development" },
+        { "@type": "Offer", name: "نظام إدارة أملاك (شامل الاستضافة والدعم والدومين لسنة)", price: "1700", priceCurrency: "SAR", availability: "https://schema.org/InStock", url: "https://www.hassandev.sa/app-store-development" },
       ],
     },
     {
@@ -152,10 +152,10 @@ export default async function AppStoreDevelopment() {
           <div className="wrap">
             <p className="hero-badge">شراء بدون اشتراكات · استضافة ودعم فني سنة مجاناً</p>
             <h1 style={{ maxWidth: 900, marginInline: "auto" }}>
-              إنشاء متجر إلكتروني <span className="hl">بـ 8,500 ريال فقط</span> مع المطور حسن
+              إنشاء متجر إلكتروني <span className="hl">بـ 850 ريال فقط</span> مع المطور حسن
             </h1>
             <p className="lead" style={{ maxWidth: 780, marginInline: "auto" }}>
-              أنا <strong>المطور حسن</strong>. أبني لك المتجر ولوحة التحكم بكل المزايا الحالية، مع ربط الدفع والشحن. تدفع 8,500 ريال مرة واحدة بدون اشتراكات، والاستضافة والدعم الفني مجاناً لسنة، والدومين مجاني.
+              أنا <strong>المطور حسن</strong>. أبني لك المتجر ولوحة التحكم بكل المزايا الحالية، مع ربط الدفع والشحن. تدفع 850 ريال مرة واحدة بدون اشتراكات، والاستضافة والدعم الفني مجاناً لسنة، والدومين مجاني.
             </p>
             <div className="cta-row" style={{ justifyContent: "center" }}>
               <a className="btn" href={WA} target="_blank" rel="noopener">اطلب متجرك على واتساب</a>
@@ -186,7 +186,7 @@ export default async function AppStoreDevelopment() {
         <section id="big-store" className="sec sec-alt">
           <div className="wrap narrow">
             <h2>ماذا يشمل المتجر</h2>
-            <p className="sub">كل المزايا الحالية ضمن سعر 8,500 ريال، والتطبيقان في المتجر مع تطبيقين الذي يبدأ من 12,500 ريال.</p>
+            <p className="sub">كل المزايا الحالية ضمن سعر 850 ريال، والتطبيقات في باقة التطبيقات بـ 1,700 ريال.</p>
             <PackagePoints features={OFFER.items} lang="ar" />
             <StoreShowcase data={packageShowcase(OFFER)} lang="ar" />
           </div>
@@ -212,7 +212,6 @@ export default async function AppStoreDevelopment() {
         <section id="tiers-section" className="sec">
           <div className="wrap">
             <PackageTiers lang="ar" strip={false} />
-            <ComparisonImages lang="ar" cats={["store", "service"]} />
             <SupportTiers lang="ar" />
           </div>
         </section>

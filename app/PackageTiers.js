@@ -1,6 +1,5 @@
 import { BUILD_CATEGORIES, CATEGORIES, SUPPORT_TERMS, priceUnit, packageFeatures, packageNewFeatures, packagePath, packagesIn, packageSpecs } from "@/lib/service-packages";
-import { OfferPrice, StartsFromOffer, StoreDiscountStrip } from "./DecemberOffer";
-import SIZES from "@/lib/compare-images.json";
+import { OfferPrice, StartsFromOffer, StoreDiscountStrip } from "./OfferPrice";
 
 // الباقات التفصيلية بمستوياتها: كل بطاقة تفتح صفحة الباقة بمواصفاتها الكاملة
 export function TierCard({ p, lang }) {
@@ -77,24 +76,15 @@ export default function PackageTiers({ lang, only, title, lead, strip = true }) 
   );
 }
 
-// سطر «يبدأ من» صغير يربط بالباقات التفصيلية من الصفحات الأخرى
-export function StartsFromLinks({ lang, cats = ["intro", "store", "service"] }) {
+// روابط الباقات الثلاث الحالية (والأملاك) من الصفحات الأخرى
+export function StartsFromLinks({ lang, cats = ["intro", "store", "service", "property"] }) {
   const en = lang === "en";
   const base = en ? "/en/packages" : "/packages";
   const label = {
-    intro: en ? (
-      <>
-        <span className="price-regular">Business website starts from 2,300 SAR</span>
-        <span className="price-sale">Business website starts from 230 SAR</span>
-      </>
-    ) : (
-      <>
-        <span className="price-regular">الموقع التعريفي يبدأ من 2,300 ريال</span>
-        <span className="price-sale">الموقع التعريفي يبدأ من 230 ريال</span>
-      </>
-    ),
-    store: en ? "Online store starts from 8,500 SAR, with two apps from 12,500 SAR" : "المتجر الإلكتروني يبدأ من 8,500 ريال، ومع تطبيقين يبدأ من 12,500 ريال",
-    service: en ? "Service website with apps starts from 11,300 SAR" : "الموقع الخدمي مع التطبيقات يبدأ من 11,300 ريال",
+    intro: en ? "Business website: 150 SAR" : "الموقع التعريفي: 150 ريال",
+    store: en ? "Online store, one package: 850 SAR" : "المتجر الإلكتروني، باقة واحدة: 850 ريال",
+    service: en ? "iOS and Android apps for a store or services: 1,700 SAR" : "تطبيقات iOS وAndroid لمتجر أو لخدمات: 1,700 ريال",
+    property: en ? "Property management system: 1,700 SAR" : "نظام إدارة الأملاك: 1,700 ريال",
   };
   return (
     <ul className="tier-links">
@@ -104,47 +94,6 @@ export function StartsFromLinks({ lang, cats = ["intro", "store", "service"] }) 
         </li>
       ))}
     </ul>
-  );
-}
-
-// صور مقارنة الباقات الأساسية بالباقات الأعلى (تُولَّد بـ scripts/render_compare_images.py)
-export function ComparisonImages({ lang, cats = ["intro", "store", "service"], title, compact = false }) {
-  const en = lang === "en";
-  const l = en ? "en" : "ar";
-  const base = en ? "/en/packages" : "/packages";
-  const names = { intro: en ? "Business website" : "الموقع التعريفي", store: en ? "Online stores" : "المتاجر الإلكترونية", service: en ? "Service websites with apps" : "المواقع الخدمية مع التطبيقات" };
-  return (
-    <div className={"cmp" + (compact ? " cmp-compact" : "")} id={compact ? undefined : "compare"}>
-      {!compact && <h2 className="sec-h3">{title || (en ? "Compare the basic package with the higher ones" : "قارن الباقة الأساسية بالباقات الأعلى")}</h2>}
-      {!compact && (
-        <p className="sub">
-          {en
-            ? "Each image shows what the basic package includes and what every higher package adds, with the prices. Tap an image to open it at full size."
-            : "كل صورة توضح ما تشمله الباقة الأساسية وما تضيفه كل باقة أعلى، مع الأسعار. اضغط على الصورة لفتحها بالحجم الكامل."}
-        </p>
-      )}
-      {compact && <p className="cmp-title">{en ? "See the comparison between the basic and higher packages" : "شاهد المقارنة بين الباقات الأساسية والأعلى"}</p>}
-      <div className="cmp-grid">
-        {cats.map((c) => {
-          const name = `compare-${c}-${l}`;
-          const href = compact ? `${base}#compare` : `/images/packages/${name}.png`;
-          return (
-            <figure key={c} className="cmp-item">
-              <a href={href} {...(compact ? {} : { target: "_blank", rel: "noopener" })}>
-                <picture>
-                  <source srcSet={`/images/packages/${name}.webp`} type="image/webp" />
-                  <img src={`/images/packages/${name}.png`} width={1080} height={SIZES[name] || 1400} loading="lazy" decoding="async"
-                    alt={en ? `${names[c]} package comparison with prices` : `مقارنة باقات ${names[c]} مع الأسعار`} />
-                </picture>
-              </a>
-              <figcaption>
-                {names[c]}
-              </figcaption>
-            </figure>
-          );
-        })}
-      </div>
-    </div>
   );
 }
 

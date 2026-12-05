@@ -19,8 +19,8 @@ import Subscriptions from "./Subscriptions";
 import Discounts from "./Discounts";
 import QuickIssue, { convertQuote } from "./QuickIssue";
 import { DOC_TEMPLATES } from "@/lib/doc-templates";
-import { CATEGORIES, SERVICE_PACKAGES, packageBySlug, packageTitle, formatPrice, packagePath } from "@/lib/service-packages";
-import { packageDocPartsForOffer, packageSellPrice } from "@/lib/december-offer";
+import { CATEGORIES, SERVICE_PACKAGES, packageBySlug, packageForDoc, packageTitle, formatPrice, packagePath } from "@/lib/service-packages";
+import { packageDocPartsForOffer, packageSellPrice } from "@/lib/package-offers";
 
 // مسودة التعديلات على هذا الجهاز (تُحفظ تلقائياً حتى لا تضيع قبل الضغط على «حفظ التغييرات»)
 const DRAFT_KEY = "admin-draft";
@@ -963,7 +963,7 @@ function docFromServicePackage(base, slug, customFeatures, discounts) {
 
 // يحدّث ملحق «الميزات الخاصة» في وثيقة الباقة المؤسسية بدون المساس ببقية البنود
 function withCustomFeatures(doc, list) {
-  const p = packageBySlug(doc.pkg);
+  const p = packageForDoc(doc.pkg);
   if (!p?.customFeatures) return doc;
   const fresh = packageDocPartsForOffer(p, { customFeatures: list });
   const block = fresh.annex.find((a) => a.title.startsWith("الميزات البرمجية الخاصة"));
@@ -1194,12 +1194,12 @@ function DocEditor({ doc, setDoc, k, items, ai, packages, addons, siteFeatures, 
         </label>
         <Text label="رقم الوثيقة (اتركه فارغاً للترقيم التلقائي)" ltr value={doc.number} onChange={(v) => set("number", v)} />
       </div>
-      {packageBySlug(doc.pkg) && (
+      {packageForDoc(doc.pkg) && (
         <div className="note info">
-          مبنية على باقة: <b>{packageTitle(packageBySlug(doc.pkg), "ar")}</b> ({formatPrice(packageBySlug(doc.pkg).price)} ريال)
-          {packageBySlug(doc.pkg).customFeatures > 0 && !(doc.status === "accepted") && (
+          مبنية على باقة: <b>{packageTitle(packageForDoc(doc.pkg), "ar")}</b> ({formatPrice(packageForDoc(doc.pkg).price)} ريال)
+          {packageForDoc(doc.pkg).customFeatures > 0 && !(doc.status === "accepted") && (
             <div style={{ display: "grid", gap: 6, marginTop: 8 }}>
-              {[0, 1, 2].slice(0, packageBySlug(doc.pkg).customFeatures).map((i) => (
+              {[0, 1, 2].slice(0, packageForDoc(doc.pkg).customFeatures).map((i) => (
                 <Text
                   key={i}
                   label={`الميزة الخاصة ${i + 1}`}

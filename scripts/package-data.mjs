@@ -4,7 +4,7 @@ const out = P.SERVICE_PACKAGES.map((p) => ({
   slug: p.slug,
   price: P.formatPrice(p.price),
   cat: P.categoryOf(p).ar,
-  name: /^(المتجر|الدعم)/.test(p.ar) ? p.ar : `الباقة ${p.ar}`,
+  name: P.packageTitle(p, "ar").replace(/^[^:]*: /, ""),
   yearly: P.isYearly(p),
   level: p.level,
   featured: !!p.featured,

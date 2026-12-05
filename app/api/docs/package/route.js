@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { isAuthed } from "@/lib/auth";
 import { createDraftDoc } from "@/lib/pricing";
 import { SERVICE_PACKAGES, packageTitle, formatPrice } from "@/lib/service-packages";
-import { packageDocPartsForOffer, packageSellPrice } from "@/lib/december-offer";
+import { packageDocPartsForOffer, packageSellPrice } from "@/lib/package-offers";
 import { getDiscounts } from "@/lib/discounts-store";
 
 export const dynamic = "force-dynamic";

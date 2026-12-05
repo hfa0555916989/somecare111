@@ -8,7 +8,7 @@ import { DemoGallery } from "./StoreShowcase";
 import { makeWaLink, WaIcon } from "./HomePage";
 import PriceAddendum from "./PriceAddendum";
 import { StartsFromLinks } from "./PackageTiers";
-import { StoreDiscountStrip } from "./DecemberOffer";
+import { StoreDiscountStrip } from "./OfferPrice";
 
 function Parts({ parts }) {
   return (
@@ -124,7 +124,7 @@ export default async function SeoArticle({ id }) {
           </div>
           <p>
             <a className="btn" href={wa} target="_blank" rel="noopener">
-              <WaIcon /> اطلب المتجر بـ 8,500 ريال
+              <WaIcon /> اطلب المتجر بـ 850 ريال
             </a>
           </p>
           <section className="related">

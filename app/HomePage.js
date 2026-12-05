@@ -10,10 +10,9 @@ import { HOME_LANDING } from "@/lib/home-landing";
 import { homeSections } from "@/lib/home-sections";
 import { PREVIOUS_WORK, PREVIOUS_WORK_COPY } from "@/lib/previous-work";
 import { DEMO_URL } from "@/lib/demo-media";
-import { ComparisonImages } from "./PackageTiers";
 import SbcCertificateBadge from "./SbcCertificateBadge";
-import { DecemberOfferBanner, DiscountBanner, OfferPrice } from "./DecemberOffer";
-import { decemberOfferWaLink } from "@/lib/december-offer";
+import { DiscountBanner, OfferPrice } from "./OfferPrice";
+import CampaignBanner from "./CampaignBanner";
 
 // ترتيب بطاقات الرئيسية: الموقع التعريفي بجانب المتجر، ثم الموقع الخدمي، ثم البقية
 const HOME_CARD_ORDER = ["intro-basic", "store-no-apps", "service-basic"];
@@ -68,7 +67,7 @@ export default async function HomePage({ lang }) {
     <>
       <SiteHeader c={c} icon={<WaIcon size={18} />} />
       <DiscountBanner lang={c.lang} orderHref={waLink(c.lang === "en" ? "Discounts" : "الخصومات")} />
-      <DecemberOfferBanner lang={c.lang} orderHref={decemberOfferWaLink(c.contact.whatsapp)} />
+      <CampaignBanner lang={c.lang} />
 
       <main id="top">
         <section className="hero hero-code">
@@ -129,11 +128,6 @@ export default async function HomePage({ lang }) {
                     ) : (
                       <PackagePoints features={p.features} lang={c.lang} />
                     )}
-                    {slug === "store-no-apps" && (
-                      <a className="pk-upsell" href={packagePath("store-basic", c.lang)}>
-                        {c.lang === "en" ? "With two iOS and Android apps: from 12,500 SAR" : "مع تطبيقين iOS وAndroid: يبدأ من 12,500 ريال"}
-                      </a>
-                    )}
                     <div className="pk-foot">
                       <p className="pk-price">
                         {p.pricePrefix && <small>{p.pricePrefix}</small>}
@@ -171,7 +165,6 @@ export default async function HomePage({ lang }) {
                 {c.lang === "en" ? "Compare all packages and prices" : "قارن كل الباقات والأسعار"}
               </a>
             </p>
-            <ComparisonImages lang={c.lang} compact />
           </div>
         </section>
 

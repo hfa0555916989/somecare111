@@ -10,7 +10,8 @@ import PriceAddendum from "./PriceAddendum";
 import { DemoGallery } from "./StoreShowcase";
 import PreviousWork from "./PreviousWork";
 import StoreCare from "./StoreCare";
-import PackageTiers, { ComparisonImages, StartsFromLinks, SupportTiers } from "./PackageTiers";
+import CampaignBanner from "./CampaignBanner";
+import PackageTiers, { StartsFromLinks, SupportTiers } from "./PackageTiers";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 
 const COPY = {
@@ -18,7 +19,7 @@ const COPY = {
     servicesLead: "أبني من الرياض أربعة مسارات واضحة: موقع يعرّف بنشاطك، تطبيق جوال، متجر إلكتروني مع تطبيق، وخدمات أمن سيبراني للشركات.",
     worksLead: "هذه نماذج حقيقية من المتجر التجريبي ولوحة التحكم، لترى الواجهة والطلب والإدارة قبل أن تطلب التنفيذ.",
     packagesLead: "اختر الباقة المناسبة، والدفع مرة واحدة بدون اشتراكات.",
-    blogLead: "مقالات عن انشاء المتاجر والمواقع وأسعارها. المتجر الإلكتروني بـ 8,500 ريال بدون اشتراكات، والموقع التعريفي بـ 2,300 ريال.",
+    blogLead: "مقالات عن انشاء المتاجر والمواقع وأسعارها. المتجر الإلكتروني بـ 850 ريال بدون اشتراكات، والموقع التعريفي بـ 150 ريال.",
     guides: "صفحات الشرح",
     posts: "المقالات",
     demoLogin: "دخول لوحة التحكم التجريبية",
@@ -28,9 +29,9 @@ const COPY = {
     openAdmin: "لوحة التحكم",
     ask: "اطلب هذه الخدمة",
     services: [
-      { href: "/packages", title: "مواقع تعريفية", text: "موقع يعرض خدمتك ورقم التواصل ونموذج الطلب يبدأ من 2,300 ريال، مناسب إن لم تكن تبيع منتجات بسلة شراء." },
-      { href: "/app-design-saudi", title: "تطبيقات الجوال", text: "موقع خدمي مع تطبيق iOS وAndroid ولوحة تحكم يبدأ من 11,300 ريال مرة واحدة." },
-      { href: "/create-online-store", title: "متجر إلكتروني مع تطبيق", text: "منتجات غير محدودة، سلة، ولوحة تحكم. المتجر بدون تطبيقات يبدأ من 8,500 ريال مرة واحدة بدون اشتراكات، والمتجر مع تطبيقين iOS وAndroid يبدأ من 12,500 ريال، مع ربط الدفع والشحن، واستضافة ودعم فني لسنة ودومين مجاناً." },
+      { href: "/packages", title: "مواقع تعريفية", text: "موقع يعرض خدمتك ورقم التواصل ونموذج الطلب بـ 150 ريال، مناسب إن لم تكن تبيع منتجات بسلة شراء." },
+      { href: "/app-design-saudi", title: "تطبيقات الجوال", text: "تطبيقا iOS وAndroid لمتجر أو لخدمات مع الموقع ولوحة التحكم بـ 1,700 ريال مرة واحدة." },
+      { href: "/create-online-store", title: "متجر إلكتروني مع تطبيق", text: "منتجات غير محدودة، سلة، ولوحة تحكم. المتجر بـ 850 ريال مرة واحدة بدون اشتراكات، والتطبيقات بـ 1,700 ريال، مع ربط الدفع والشحن، واستضافة ودعم فني لسنة ودومين مجاناً." },
       { href: "/security", title: "الأمن السيبراني", text: "خدمات الأمن للشركات بالشراكة مع فريق متخصص، في صفحة مستقلة بتفاصيلها وعرضها." },
     ],
   },
@@ -38,7 +39,7 @@ const COPY = {
     servicesLead: "Four clear paths from Riyadh: a business website, a mobile app, an online store with an app, and enterprise cybersecurity.",
     worksLead: "Real screenshots of the demo store and its admin panel, so you can see the shop, the cart and the dashboard before you order.",
     packagesLead: "Pick the package that fits you. Pay once, no subscriptions.",
-    blogLead: "The articles are written in Arabic. The online store is 8,500 SAR with no subscriptions, and a business website is 2,300 SAR.",
+    blogLead: "The articles are written in Arabic. The online store is 850 SAR with no subscriptions, and a business website is 150 SAR.",
     guides: "Guides",
     posts: "Articles",
     demoLogin: "Demo admin login",
@@ -48,9 +49,9 @@ const COPY = {
     openAdmin: "Admin panel",
     ask: "Ask about this service",
     services: [
-      { href: "/en/packages", title: "Business websites", text: "A site from 2,300 SAR that presents your service, phone number and inquiry form when you are not selling through a cart." },
-      { href: "/app-design-saudi", title: "Mobile apps", text: "A service website with an iOS and Android app and a dashboard, starting from 11,300 SAR once." },
-      { href: "/create-online-store", title: "Online store with an app", text: "Unlimited products, cart and admin panel. A store without apps starts from 8,500 SAR once with no subscriptions, and a store with two iOS and Android apps starts from 12,500 SAR, with payment and shipping integration, a free year of hosting and support, and a free domain." },
+      { href: "/en/packages", title: "Business websites", text: "A site for 150 SAR that presents your service, phone number and inquiry form when you are not selling through a cart." },
+      { href: "/app-design-saudi", title: "Mobile apps", text: "iOS and Android apps for a store or for services, with the website and the dashboard, for 1,700 SAR once." },
+      { href: "/create-online-store", title: "Online store with an app", text: "Unlimited products, cart and admin panel. The store is 850 SAR once with no subscriptions, and the apps are 1,700 SAR, with payment and shipping integration, a free year of hosting and support, and a free domain." },
       { href: "/en/security", title: "Cybersecurity", text: "Enterprise security services with a specialist partner, on their own page with the offer details." },
     ],
   },
@@ -135,6 +136,7 @@ export default async function SitelinkPage({ id, lang }) {
     <>
       <SiteHeader c={c} icon={<WaIcon size={18} />} altPath={page.path} />
       <main className="page-main">
+        {id === "packages" && <CampaignBanner lang={c.lang} />}
         <div className="wrap narrow">
           <Crumbs lang={c.lang} page={page} />
         </div>
@@ -191,7 +193,6 @@ export default async function SitelinkPage({ id, lang }) {
                 <p className="sub">{copy.packagesLead}</p>
                 <SbcCertificateBadge lang={c.lang} compact variant="page" />
                 <PackageTiers lang={c.lang} />
-                <ComparisonImages lang={c.lang} />
                 <SupportTiers lang={c.lang} />
               </>
             )}

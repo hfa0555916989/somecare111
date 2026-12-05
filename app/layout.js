@@ -7,7 +7,6 @@ import { socialLinks, xHandle, plain } from "./Icons";
 import Tracking from "./Tracking";
 import SbcSeal from "./SbcSeal";
 import { SITE_NAV, navHref } from "@/lib/sitelinks";
-import { DEC_OFFER_BOOT, isDecemberOfferActive } from "@/lib/december-offer";
 
 export const dynamic = "force-dynamic";
 
@@ -137,10 +136,9 @@ export default async function RootLayout({ children }) {
     ],
   };
   return (
-    <html lang={L.htmlLang} dir={L.dir} className={isDecemberOfferActive() ? "dec-offer" : undefined} suppressHydrationWarning>
+    <html lang={L.htmlLang} dir={L.dir} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: initScript(t.mode || "auto") }} />
-        <script dangerouslySetInnerHTML={{ __html: DEC_OFFER_BOOT }} />
         <style dangerouslySetInnerHTML={{ __html: css }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
