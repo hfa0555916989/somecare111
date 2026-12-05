@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ANNUAL_AR, PLANS, POLICY_AR, STATUS, isYearlyPlan, riyadhToday } from "@/lib/subscription-plans";
 
 const money = (n) => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 0 });
-const blank = () => ({ storeName: "", phone: "", plan: "support-basic", customAmount: "", cycle: "annual", startDate: riyadhToday() });
+const blank = () => ({ storeName: "", phone: "", plan: "support-annual", customAmount: "", cycle: "annual", startDate: riyadhToday() });
 
 async function api(method, body, query = "") {
   const r = await fetch("/api/subscriptions" + query, {
@@ -128,7 +128,7 @@ export default function Subscriptions({ onCount }) {
 
   return (
     <div className="sub-board">
-      <p className="adm-hint">{POLICY_AR} باقات الدعم السنوية: الدعم الأساسي 1,800، والمتقدم 3,500، والشامل 6,000 ريال سنوياً، وتبدأ من السنة الثانية لأن السنة الأولى مجانية مع المتجر. الاشتراكات القديمة الشهرية تبقى كما هي ({ANNUAL_AR})</p>
+      <p className="adm-hint">{POLICY_AR} باقة الدعم الفني السنوي: 300 ريال سنوياً بكل المزايا، وتبدأ من السنة الثانية لأن السنة الأولى مجانية مع المتجر. الاشتراكات القديمة الشهرية تبقى كما هي ({ANNUAL_AR})</p>
       {storage === "file" && <p className="adm-hint">الحفظ على هذا الجهاز في الملف المحلي <span dir="ltr">.data/subscriptions.json</span>. على Vercel تُحفظ الاشتراكات في Upstash Redis نفسه المستخدم لبقية اللوحة.</p>}
       {err && <p className="err">{err}</p>}
 
