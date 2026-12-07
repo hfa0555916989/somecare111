@@ -8,7 +8,7 @@ import {
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { makeWaLink, WaIcon } from "./HomePage";
 import SbcCertificateBadge from "./SbcCertificateBadge";
-import { TierCard } from "./PackageTiers";
+import PackageCompare from "./PackageCompare";
 import { OfferPrice, StoreDiscountStrip } from "./OfferPrice";
 import { getDiscounts } from "@/lib/discounts-store";
 import { packageSellPrice } from "@/lib/package-offers";
@@ -174,16 +174,7 @@ export default async function PackageDetail({ slug, lang }) {
               : isYearly(p) ? "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة الباقة وشروط الدفع." : "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة التسليم والدعم."}
           </p>
 
-          {siblings.length > 1 && (
-            <>
-              <h2 className="sec-h3">{en ? `All ${cat.en.toLowerCase()} packages` : `كل باقات ${cat.ar}`}</h2>
-              <div className="tier-grid">
-                {siblings.map((s) => (
-                  <TierCard key={s.slug} p={s} lang={L} />
-                ))}
-              </div>
-            </>
-          )}
+          {siblings.length > 1 && <PackageCompare cat={p.cat} lang={L} current={p.slug} />}
           <p className="page-cta">
             <a className="btn btn-ghost" href={`${prefix(c.lang)}/packages`}>
               {en ? "All packages and prices" : "كل الباقات والأسعار"}

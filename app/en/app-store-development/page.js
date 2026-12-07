@@ -2,8 +2,8 @@ import StorePage from "../../StorePage";
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Create an online store for 850 SAR, no subscriptions | Hassan Developer";
-const DESC = "A ready online store for 850 SAR, a one-time purchase with no subscriptions: every current feature, payment and shipping integration, a free year of hosting and support, and a free domain. Business websites are 150 SAR.";
+const TITLE = "Create an online store from 4,900 SAR, no subscriptions | Hassan Developer";
+const DESC = "An online store in three packages from 4,900 SAR, a one-time purchase with no subscriptions: payment and shipping integration, a free year of hosting and support, and a free domain. Business websites start from 1,500 SAR.";
 
 export const metadata = {
   title: { absolute: TITLE },
