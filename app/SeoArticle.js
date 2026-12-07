@@ -124,7 +124,7 @@ export default async function SeoArticle({ id }) {
           </div>
           <p>
             <a className="btn" href={wa} target="_blank" rel="noopener">
-              <WaIcon /> اطلب المتجر بـ 850 ريال
+              <WaIcon /> اطلب المتجر (يبدأ من 4,900 ريال)
             </a>
           </p>
           <section className="related">

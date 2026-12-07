@@ -15,7 +15,7 @@ import { DiscountBanner, OfferPrice } from "./OfferPrice";
 import CampaignBanner from "./CampaignBanner";
 
 // ترتيب بطاقات الرئيسية: الموقع التعريفي بجانب المتجر، ثم الموقع الخدمي، ثم البقية
-const HOME_CARD_ORDER = ["intro-basic", "store-no-apps", "service-basic"];
+const HOME_CARD_ORDER = ["website-basic", "store-starter", "service-app-basic"];
 function orderHomeCards(list = []) {
   const rank = (p) => {
     const i = HOME_CARD_ORDER.indexOf(cardPackageSlug(p));

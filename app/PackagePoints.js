@@ -17,7 +17,7 @@ export function splitPackageFeatures(features) {
   return { core, free };
 }
 
-const TIER_SLUG = { 850: "online-store" };
+const TIER_SLUG = { 4900: "store-starter" };
 
 export async function PackagePrice({ p }) {
   if (Array.isArray(p?.tiers) && p.tiers.length) {

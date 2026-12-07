@@ -1,5 +1,31 @@
 import { BUILD_CATEGORIES, CATEGORIES, SUPPORT_TERMS, priceUnit, packageFeatures, packageNewFeatures, packagePath, packagesIn, packageSpecs } from "@/lib/service-packages";
 import { OfferPrice, StartsFromOffer, StoreDiscountStrip } from "./OfferPrice";
+import PackageCompare from "./PackageCompare";
+import { getContent } from "@/lib/content";
+import { localize } from "@/lib/i18n";
+import { makeWaLink } from "./HomePage";
+
+// بطاقة «المتكاملة حسب المتطلبات»: ليست باقة بسعر ثابت، فتفتح واتساب لطلب عرض سعر
+async function CustomTierCard({ c, lang }) {
+  const en = lang === "en";
+  const wa = makeWaLink(localize(await getContent(), en ? "en" : "ar"));
+  const fresh = c.features.filter((f) => f[0] === c.custom.level).map((f) => f[en ? 2 : 1]);
+  return (
+    <a className="tier tier-custom" href={wa(en ? `${c.en}: ${c.custom.en} package (quote)` : `${c.ar}: الباقة ${c.custom.ar} (عرض سعر)`)} target="_blank" rel="noopener">
+      <h3>{en ? c.custom.en : c.custom.ar}</h3>
+      <p className="tier-price">
+        <strong>{en ? c.custom.priceEn : c.custom.priceAr}</strong>
+      </p>
+      <p className="tier-plus">{en ? "Everything in the previous package, plus:" : "كل ما في الباقة السابقة، وفوقها:"}</p>
+      <ul>
+        {fresh.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+      <span className="tier-more">{en ? "Request a quote on WhatsApp →" : "اطلب عرض سعر عبر واتساب ←"}</span>
+    </a>
+  );
+}
 
 // الباقات التفصيلية بمستوياتها: كل بطاقة تفتح صفحة الباقة بمواصفاتها الكاملة
 export function TierCard({ p, lang }) {
@@ -12,7 +38,7 @@ export function TierCard({ p, lang }) {
   const delivery = packageSpecs(p, lang).find((r) => r[0] === (en ? "Delivery" : "مدة التسليم") || r[0] === (en ? "Response time" : "سرعة الرد"));
   return (
     <a className={"tier" + (p.featured ? " tier-featured" : "")} href={packagePath(p, lang)}>
-      {p.featured && <span className="tier-badge">{en ? "Recommended" : "الخيار المقترح"}</span>}
+      {p.featured && <span className="tier-badge">{p.cat === "support" ? (en ? "Recommended" : "الخيار المقترح") : en ? "Most requested" : "الأكثر طلباً"}</span>}
       <h3>{en ? p.en : p.ar}</h3>
       <p className="tier-price">
         <OfferPrice slug={p.slug} regular={p.price} unit={priceUnit(p, lang)} lang={lang} />
@@ -52,7 +78,9 @@ export function TierGroup({ cat, lang, heading = "h2", strip = true }) {
         {packagesIn(cat).map((p) => (
           <TierCard key={p.slug} p={p} lang={lang} />
         ))}
+        {c.custom && <CustomTierCard c={c} lang={lang} />}
       </div>
+      {!c.yearly && <PackageCompare cat={cat} lang={lang} />}
     </section>
   );
 }
@@ -81,9 +109,9 @@ export function StartsFromLinks({ lang, cats = ["intro", "store", "service", "pr
   const en = lang === "en";
   const base = en ? "/en/packages" : "/packages";
   const label = {
-    intro: en ? "Business website: 150 SAR" : "الموقع التعريفي: 150 ريال",
-    store: en ? "Online store, one package: 850 SAR" : "المتجر الإلكتروني، باقة واحدة: 850 ريال",
-    service: en ? "iOS and Android apps for a store or services: 1,700 SAR" : "تطبيقات iOS وAndroid لمتجر أو لخدمات: 1,700 ريال",
+    intro: en ? "Business website: from 1,500 SAR" : "الموقع التعريفي: يبدأ من 1,500 ريال",
+    store: en ? "Online store: from 4,900 SAR" : "المتجر الإلكتروني: يبدأ من 4,900 ريال",
+    service: en ? "Service website with iOS and Android apps: from 7,900 SAR" : "الموقع الخدمي مع تطبيقي iOS وAndroid: يبدأ من 7,900 ريال",
     property: en ? "Property management system: 1,700 SAR" : "نظام إدارة الأملاك: 1,700 ريال",
   };
   return (

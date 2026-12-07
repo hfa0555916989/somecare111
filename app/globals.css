@@ -1400,3 +1400,32 @@ main>.sec:last-child{padding-bottom:var(--gap-sec)}
 .sum tr.total td .doc-old{font-size:.85rem;font-weight:600;color:#aab6d3;text-decoration:line-through;text-decoration-thickness:2px}
 .sum tr.total td .doc-now{font-size:1.35rem;font-weight:800;color:var(--gold-2,#f0c75e)}
 @media print{.sum tr.total td .doc-old{color:#cfd7ea}}
+
+/* جدول مقارنة الباقات */
+.cmp{margin-top:28px}
+.cmp-title{font-size:1.15rem;margin:0 0 12px}
+.cmp-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);-webkit-overflow-scrolling:touch}
+.cmp-scroll:focus-visible{outline:2px solid var(--price);outline-offset:2px}
+.cmp-table{width:100%;min-width:560px;border-collapse:collapse;font-size:.92rem}
+.cmp-table th,.cmp-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;line-height:1.55}
+.cmp-table tbody th,.cmp-table tfoot th,.cmp-feat-h{text-align:start;font-weight:500;color:var(--text);min-width:180px;position:sticky;inset-inline-start:0;background:var(--surface);z-index:1}
+.cmp-feat-h{font-weight:700;color:var(--muted)}
+.cmp-table thead th{vertical-align:bottom;padding-top:22px}
+.cmp-name{display:block;font-family:var(--font-head);font-weight:800;font-size:1.05rem}
+.cmp-price{display:block;margin-top:4px;color:var(--muted);font-size:.82rem}
+.cmp-price strong{font-family:var(--font-head);font-size:1.35rem;color:var(--text);margin-inline-end:4px}
+.cmp-price .price-stack{align-items:center}
+.cmp-badge{display:inline-block;margin-bottom:6px;padding:1px 10px;border-radius:999px;background:var(--price);color:#0b1628;font-size:.72rem;font-weight:700}
+.cmp-spec td{font-size:.86rem;color:var(--text)}
+.cmp-spec th{color:var(--muted)}
+.cmp-featured{background:color-mix(in srgb,var(--price) 8%,transparent)}
+.cmp-current{background:color-mix(in srgb,var(--price) 14%,transparent)}
+.cmp-yes{color:var(--price);font-weight:800;font-size:1.1rem}
+.cmp-no{color:var(--muted);opacity:.6}
+.cmp-table tfoot td,.cmp-table tfoot th{border-bottom:0}
+.cmp-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 14px;border:1px solid var(--price);border-radius:999px;color:var(--price);font-weight:700;text-decoration:none;font-size:.85rem;white-space:nowrap}
+.cmp-link:hover{background:var(--price);color:#0b1628}
+.cmp-here{color:var(--muted);font-size:.85rem;font-weight:600}
+.cmp-note{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+.tier-custom{border-style:dashed}
+@media(max-width:600px){.cmp-table{font-size:.84rem}.cmp-table th,.cmp-table td{padding:10px 8px}.cmp-table tbody th,.cmp-table tfoot th,.cmp-feat-h{min-width:132px}}

@@ -1,17 +1,17 @@
-// بطاقة السعر الحالي: المتجر 850 ريال (باقة واحدة)، والتطبيقات 1,700، والموقع التعريفي 150، ونظام إدارة الأملاك 1,700، والمحاسب المحترف 39 ريال شهرياً أو 390 سنوياً.
+// بطاقة السعر الحالي: ثلاث باقات لكل خدمة (الموقع التعريفي من 1,500، والمتجر من 4,900، والموقع الخدمي مع التطبيق من 7,900)، ونظام إدارة الأملاك 1,700، والمحاسب المحترف 39 ريال شهرياً أو 390 سنوياً.
 import { CARE_LINE_AR, CARE_LINE_EN } from "@/lib/store-care";
 
 const ROWS = {
   ar: [
     {
       label: "المتجر الإلكتروني",
-      price: "850 ريال مرة واحدة",
-      note: "باقة واحدة فقط بكل المزايا، بدون اشتراكات، مع ربط بوابات الدفع وشركات الشحن.",
+      price: "4,900 / 6,900 / 8,500 ريال",
+      note: "ثلاث باقات بدون اشتراكات، كلها مع ربط بوابات الدفع وشركات الشحن، وكل باقة أعلى تشمل ما قبلها.",
     },
     {
-      label: "التطبيقات (متجر أو خدمات)",
-      price: "1,700 ريال مرة واحدة",
-      note: "تطبيقا iOS وAndroid مع الموقع ولوحة التحكم، لمتجر أو لخدمات.",
+      label: "الموقع الخدمي مع التطبيق",
+      price: "7,900 / 11,300 ريال",
+      note: "موقع لاستقبال الطلبات أو الحجوزات مع تطبيقي iOS وAndroid ولوحة تحكم، والباقة المتكاملة حسب المتطلبات.",
     },
     {
       label: "مجاناً مع كل باقة",
@@ -20,8 +20,8 @@ const ROWS = {
     },
     {
       label: "الموقع التعريفي",
-      price: "150 ريال",
-      note: "موقع تعريفي احترافي بسعر ثابت مرة واحدة، يشمل لوحة تحكم مع إحصائيات الزوار، واستضافة ودعم فني لسنة، ودومين مجاني.",
+      price: "1,500 / 2,300 / 3,900 ريال",
+      note: "ثلاث باقات بسعر ثابت مرة واحدة، كلها بلوحة تحكم مع إحصائيات الزوار، واستضافة ودعم فني لسنة، ودومين مجاني.",
     },
     {
       label: "نظام إدارة أملاك",
@@ -37,13 +37,13 @@ const ROWS = {
   en: [
     {
       label: "Online store",
-      price: "850 SAR one-time",
-      note: "One single package with every feature, no subscriptions, with payment and shipping integration.",
+      price: "4,900 / 6,900 / 8,500 SAR",
+      note: "Three packages with no subscriptions, all with payment and shipping integration; each higher package includes the one before.",
     },
     {
-      label: "Apps (store or services)",
-      price: "1,700 SAR one-time",
-      note: "iOS and Android apps with the website and the control dashboard, for a store or for services.",
+      label: "Service website with apps",
+      price: "7,900 / 11,300 SAR",
+      note: "A website for orders or bookings with iOS and Android apps and a dashboard; the complete package is priced on requirements.",
     },
     {
       label: "Free with every package",
@@ -52,8 +52,8 @@ const ROWS = {
     },
     {
       label: "Business website",
-      price: "150 SAR",
-      note: "A professional business website at a fixed one-time price, including a control panel with visitor statistics, a year of hosting and support, and a free domain.",
+      price: "1,500 / 2,300 / 3,900 SAR",
+      note: "Three packages at a fixed one-time price, all with a control panel with visitor statistics, a year of hosting and support, and a free domain.",
     },
     {
       label: "Property management system",
