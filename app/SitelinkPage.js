@@ -10,7 +10,6 @@ import PriceAddendum from "./PriceAddendum";
 import { DemoGallery } from "./StoreShowcase";
 import PreviousWork from "./PreviousWork";
 import StoreCare from "./StoreCare";
-import CampaignBanner from "./CampaignBanner";
 import PackageTiers, { StartsFromLinks, SupportTiers } from "./PackageTiers";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 
@@ -136,7 +135,6 @@ export default async function SitelinkPage({ id, lang }) {
     <>
       <SiteHeader c={c} icon={<WaIcon size={18} />} altPath={page.path} />
       <main className="page-main">
-        {id === "packages" && <CampaignBanner lang={c.lang} />}
         <div className="wrap narrow">
           <Crumbs lang={c.lang} page={page} />
         </div>

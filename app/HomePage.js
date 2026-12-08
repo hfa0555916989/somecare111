@@ -12,7 +12,6 @@ import { PREVIOUS_WORK, PREVIOUS_WORK_COPY } from "@/lib/previous-work";
 import { DEMO_URL } from "@/lib/demo-media";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 import { DiscountBanner, OfferPrice } from "./OfferPrice";
-import CampaignBanner from "./CampaignBanner";
 
 // ترتيب بطاقات الرئيسية: الموقع التعريفي بجانب المتجر، ثم الموقع الخدمي، ثم البقية
 const HOME_CARD_ORDER = ["website-basic", "store-starter", "service-app-basic"];
@@ -67,7 +66,6 @@ export default async function HomePage({ lang }) {
     <>
       <SiteHeader c={c} icon={<WaIcon size={18} />} />
       <DiscountBanner lang={c.lang} orderHref={waLink(c.lang === "en" ? "Discounts" : "الخصومات")} />
-      <CampaignBanner lang={c.lang} />
 
       <main id="top">
         <section className="hero hero-code">

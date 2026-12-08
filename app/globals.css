@@ -1337,13 +1337,6 @@ main>.sec:last-child{padding-bottom:var(--gap-sec)}
 .pkd-cta + .sbc-hero-badge{margin-top:16px;margin-bottom:0}
 
 
-/* شعار الحملة: حرب تكسير الأسعار والجودة المثلى */
-.campaign{background:linear-gradient(90deg,#b8860b,var(--price) 45%,#e8c35a);color:#0b1628;border-bottom:1px solid rgba(0,0,0,.18)}
-.campaign-in{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 0}
-.campaign-ic{font-size:1.5rem;line-height:1}
-.campaign-line{margin:0;font-family:var(--font-head);font-weight:800;font-size:clamp(1.15rem,4.6vw,1.9rem);line-height:1.35;text-align:center}
-.campaign-compact .campaign-in{padding:10px 0}
-.campaign-compact .campaign-line{font-size:clamp(1.05rem,3.8vw,1.45rem)}
 .pkd-sticky strong{font-family:var(--font-head);font-size:1.35rem;color:var(--price)}
 
 /* الخصومات: تخطيط موحّد للسعر المخفّض (القديم مشطوب في الأعلى، والحالي تحته بلون التمييز، ثم الشارة) */
