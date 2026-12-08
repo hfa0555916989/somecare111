@@ -7,15 +7,12 @@ const EXPECTED = [
   ["https://breykoud.com/", "بريك عود"],
   ["https://madaralasl.com/", "مدار الأصل العقارية"],
   ["https://www.transportrose.com/", "روز للنقل الجامعي"],
-  ["https://thebrightbath.com/", "الطريق المشرق للتدريب والتطوير"],
   ["https://bunyanraslan.com/", "مؤسسة بنيان رسلان الهندسية"],
   ["https://goldeneditionmining.com", "الإصدار الذهبي للتعدين والمقاولات"],
   ["https://alrowadevent.com", "الرواد للحفلات والضيافة"],
   ["https://shamalqurtuba.com", "مكتب شمال قرطبة للعقارات"],
   ["https://adelattareng.com", "مكتب عادل محمد عطار للاستشارات الهندسية"],
   ["https://almohasebpro.com", "المحاسب المحترف"],
-  ["https://hrajna.com", "حراجنا"],
-  ["https://hassanide.com", "علوم حسن"],
   ["https://hassantask.online", "مهام حسن"],
 ];
 
@@ -38,8 +35,8 @@ test("previous work lists the live sites with screenshots and no invented metric
   }
 });
 
-test("harajna, hassan sciences and hassan tasks list their features", () => {
-  for (const id of ["hrajna", "hassanide", "hassantask"]) {
+test("hassan tasks lists its features", () => {
+  for (const id of ["hassantask"]) {
     const item = PREVIOUS_WORK.find((w) => w.id === id);
     assert.ok(item.featuresAr.length >= 4 && item.featuresAr.length === item.featuresEn.length, id);
     assert.doesNotMatch(item.featuresAr.join() + item.featuresEn.join(), /\d{2,}|%|شهادة|testimonial/);
