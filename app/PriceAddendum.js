@@ -1,4 +1,4 @@
-// بطاقة السعر الحالي: ثلاث باقات لكل خدمة (الموقع التعريفي من 1,500، والمتجر من 4,900، والموقع الخدمي مع التطبيق من 7,900)، ونظام إدارة الأملاك 1,700، والمحاسب المحترف 39 ريال شهرياً أو 390 سنوياً.
+// بطاقة السعر الحالي: الموقع التعريفي في أربع باقات من 1,500، والمتجر في ثلاث باقات من 4,900، والموقع الخدمي مع التطبيق من 7,900، ونظام إدارة الأملاك 1,700، والمحاسب المحترف 39 ريال شهرياً أو 390 سنوياً.
 import { CARE_LINE_AR, CARE_LINE_EN } from "@/lib/store-care";
 
 const ROWS = {
@@ -20,8 +20,8 @@ const ROWS = {
     },
     {
       label: "الموقع التعريفي",
-      price: "1,500 / 2,300 / 3,900 ريال",
-      note: "ثلاث باقات بسعر ثابت مرة واحدة، كلها بلوحة تحكم مع إحصائيات الزوار، واستضافة ودعم فني لسنة، ودومين مجاني.",
+      price: "1,500 / 2,300 / 3,900 / 4,800 ريال",
+      note: "أربع باقات بسعر ثابت مرة واحدة، كلها بلوحة تحكم مع إحصائيات الزوار، واستضافة ودعم فني لسنة، ودومين مجاني. والمتقدمة تضيف بريد الشركة وحسابات الموظفين وتتبع الإعلانات.",
     },
     {
       label: "نظام إدارة أملاك",
@@ -52,8 +52,8 @@ const ROWS = {
     },
     {
       label: "Business website",
-      price: "1,500 / 2,300 / 3,900 SAR",
-      note: "Three packages at a fixed one-time price, all with a control panel with visitor statistics, a year of hosting and support, and a free domain.",
+      price: "1,500 / 2,300 / 3,900 / 4,800 SAR",
+      note: "Four packages at a fixed one-time price, all with a control panel with visitor statistics, a year of hosting and support, and a free domain. Advanced adds company email, staff accounts and ad tracking.",
     },
     {
       label: "Property management system",

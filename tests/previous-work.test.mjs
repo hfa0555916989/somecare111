@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { PREVIOUS_WORK, PREVIOUS_WORK_COPY } from "../lib/previous-work.js";
 
 const EXPECTED = [
-  ["https://falahrealestate.com", "مكتب واجهة الفلاح للعقارات"],
+  ["https://breykoud.com/", "بريك عود"],
+  ["https://madaralasl.com/", "مدار الأصل العقارية"],
   ["https://www.transportrose.com/", "روز للنقل الجامعي"],
   ["https://thebrightbath.com/", "الطريق المشرق للتدريب والتطوير"],
   ["https://bunyanraslan.com/", "مؤسسة بنيان رسلان الهندسية"],
