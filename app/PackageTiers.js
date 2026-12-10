@@ -105,14 +105,14 @@ export default function PackageTiers({ lang, only, title, lead, strip = true }) 
 }
 
 // روابط الباقات الثلاث الحالية (والأملاك) من الصفحات الأخرى
-export function StartsFromLinks({ lang, cats = ["intro", "store", "service", "property"] }) {
+export function StartsFromLinks({ lang, cats = ["intro", "store", "service", "systems"] }) {
   const en = lang === "en";
   const base = en ? "/en/packages" : "/packages";
   const label = {
-    intro: en ? "Business website: from 1,500 SAR" : "الموقع التعريفي: يبدأ من 1,500 ريال",
-    store: en ? "Online store: from 4,900 SAR" : "المتجر الإلكتروني: يبدأ من 4,900 ريال",
-    service: en ? "Service website with iOS and Android apps: from 7,900 SAR" : "الموقع الخدمي مع تطبيقي iOS وAndroid: يبدأ من 7,900 ريال",
-    property: en ? "Property management system: 1,700 SAR" : "نظام إدارة الأملاك: 1,700 ريال",
+    intro: en ? "Business website: from 3,900 SAR" : "الموقع التعريفي: يبدأ من 3,900 ريال",
+    store: en ? "Online store: from 8,500 SAR" : "المتجر الإلكتروني: يبدأ من 8,500 ريال",
+    service: en ? "Service website with iOS and Android apps: from 10,900 SAR" : "الموقع الخدمي مع تطبيقي iOS وAndroid: يبدأ من 10,900 ريال",
+    systems: en ? "Law office and property systems: from 7,900 SAR" : "أنظمة إدارة المحاماة والأملاك: تبدأ من 7,900 ريال",
   };
   return (
     <ul className="tier-links">
