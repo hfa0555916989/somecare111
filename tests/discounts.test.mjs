@@ -39,12 +39,12 @@ test("expired discount is off, end date is inclusive in Riyadh time", () => {
 });
 
 test("regular prices apply with no discounts, and there is no December price", () => {
-  assert.equal(packageSellPrice("website-basic", NOW), 3900);
+  assert.equal(packageSellPrice("website-basic", NOW), 4900);
   assert.equal(packageSellPrice("store-starter", NOW), 8500);
   assert.equal(packageSellPrice("service-app-basic", NOW), 10900);
   assert.equal(packageSellPrice("systems-basic", NOW), 7900);
   assert.equal(priceStates("website-basic", null, NOW).sale, null);
-  assert.equal(priceStates("website-basic", null, NOW).regular.price, 3900);
+  assert.equal(priceStates("website-basic", null, NOW).regular.price, 4900);
 });
 
 test("support packages are never discounted, others follow the admin switch", () => {

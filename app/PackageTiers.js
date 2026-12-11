@@ -109,7 +109,7 @@ export function StartsFromLinks({ lang, cats = ["intro", "store", "service", "sy
   const en = lang === "en";
   const base = en ? "/en/packages" : "/packages";
   const label = {
-    intro: en ? "Business website: from 3,900 SAR" : "الموقع التعريفي: يبدأ من 3,900 ريال",
+    intro: en ? "Business website: from 4,900 SAR" : "الموقع التعريفي: يبدأ من 4,900 ريال",
     store: en ? "Online store: from 8,500 SAR" : "المتجر الإلكتروني: يبدأ من 8,500 ريال",
     service: en ? "Service website with iOS and Android apps: from 10,900 SAR" : "الموقع الخدمي مع تطبيقي iOS وAndroid: يبدأ من 10,900 ريال",
     systems: en ? "Law office and property systems: from 7,900 SAR" : "أنظمة إدارة المحاماة والأملاك: تبدأ من 7,900 ريال",
