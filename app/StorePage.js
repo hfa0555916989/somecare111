@@ -16,7 +16,7 @@ import { STORE_CARE } from "@/lib/store-care";
 
 const FAQ = {
   ar: [
-    ["كم تكلفة إنشاء المتجر؟", "ثلاث باقات تُشترى مرة واحدة بدون اشتراكات: 8,500 و16,500 و22,500 ريال، وكلها تشمل ربط بوابات الدفع وشركات الشحن، واستضافة مجانية لمدة سنة، ودعماً فنياً مجانياً لمدة سنة، ودوميناً مجانياً. والفرق بينها في جدول المقارنة بصفحة الباقات. والموقع التعريفي يبدأ من 3,900 ريال."],
+    ["كم تكلفة إنشاء المتجر؟", "ثلاث باقات تُشترى مرة واحدة بدون اشتراكات: 8,500 و16,500 و22,500 ريال، وكلها تشمل ربط بوابات الدفع وشركات الشحن، واستضافة مجانية لمدة سنة، ودعماً فنياً مجانياً لمدة سنة، ودوميناً مجانياً. والفرق بينها في جدول المقارنة بصفحة الباقات. والموقع التعريفي يبدأ من 4,900 ريال."],
     ["هل فيه اشتراك شهري؟", "لا. تدفع سعر الباقة مرة واحدة فقط، والاستضافة والدعم الفني مجاناً لمدة سنة كاملة، والدومين مجاني."],
     ["هل بوابات الدفع والشحن متاحة؟", "نعم. ميسر وتابي وتمارا والراجحي والدفع عند الاستلام، وأرامكس وسمسا وأوتو وطرود والبريد السعودي، جزء من المنصة وربطها داخل السعر. فاتورة زاتكا مع رمز QR كذلك."],
     ["ما الفرق بين إصلاح العطل والميزة الجديدة؟", "إصلاح العطل خلل في ما تم تسليمه، ويشمله الدعم الفني المجاني لمدة سنة. الميزات الجديدة تتسعّر بشكل منفصل."],
@@ -24,7 +24,7 @@ const FAQ = {
     [STORE_CARE.ar.faqQ, STORE_CARE.ar.faqA],
   ],
   en: [
-    ["What does the store cost?", "Three packages bought once with no subscriptions: 8,500, 16,500 and 22,500 SAR, all with payment gateway and shipping carrier integration, free hosting for one year, free technical support for one year, and a free domain. The comparison table on the packages page shows the differences. A business website starts from 3,900 SAR."],
+    ["What does the store cost?", "Three packages bought once with no subscriptions: 8,500, 16,500 and 22,500 SAR, all with payment gateway and shipping carrier integration, free hosting for one year, free technical support for one year, and a free domain. The comparison table on the packages page shows the differences. A business website starts from 4,900 SAR."],
     ["Is there a monthly fee?", "No. You pay the package price once. Hosting and technical support are free for a full year, and the domain is free."],
     ["Are payment and shipping available?", "Yes. Moyasar, Tabby, Tamara, Al Rajhi and cash on delivery, and Aramex, SMSA, OTO, Torod and Saudi Post, are part of the platform and connected within the price. The ZATCA QR invoice is included too."],
     ["What is a bug fix versus a new feature?", "A bug fix is a defect in what was delivered, and it is covered by the free year of technical support. A new feature is quoted separately."],
