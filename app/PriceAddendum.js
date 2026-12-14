@@ -24,6 +24,11 @@ const ROWS = {
       note: "ثلاث باقات بسعر ثابت مرة واحدة، كلها بلوحة تحكم مع إحصائيات الزوار، واستضافة ودعم فني لسنة، ودومين مجاني. والمتقدمة تضيف بريد الشركة وحسابات الموظفين وتتبع الإعلانات.",
     },
     {
+      label: "باقة الشركات",
+      price: "32,000 ريال سنوياً",
+      note: "دفع سنوي فقط بلا خيار شهري. تصميم وبناء الموقع بكل مميزات الباقة المتقدمة، ودعم بأولوية، و3 تعديلات شهرياً، وتقرير شهري. الاستضافة المحلية والبريد الرسمي إضافة بـ 4,500 ريال سنوياً.",
+    },
+    {
       label: "أنظمة إدارة الأعمال (محاماة وأملاك)",
       price: "7,900 / 12,500 / 17,300 ريال",
       note: "نظام لإدارة مكتب محاماة أو أملاك بلوحة تحكم، مع دومين واستضافة ودعم فني لسنة.",
@@ -53,7 +58,12 @@ const ROWS = {
     {
       label: "Business website",
       price: "4,900 / 7,900 / 10,900 SAR",
-      note: "Four packages at a fixed one-time price, all with a control panel with visitor statistics, a year of hosting and support, and a free domain. Advanced adds company email, staff accounts and ad tracking.",
+      note: "Three packages at a fixed one-time price, all with a control panel with visitor statistics, a year of hosting and support, and a free domain. Advanced adds company email, staff accounts and ad tracking.",
+    },
+    {
+      label: "Company package",
+      price: "32,000 SAR a year",
+      note: "Annual payment only, with no monthly option. Design and build with every Advanced-package feature, priority support, 3 revisions a month, and a monthly report. Local hosting and official email are an add-on at 4,500 SAR a year.",
     },
     {
       label: "Property management system",

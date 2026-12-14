@@ -2,7 +2,7 @@ import { getContent } from "@/lib/content";
 import { localize, prefix } from "@/lib/i18n";
 import { siteUrl } from "@/lib/defaults";
 import {
-  APP_REVIEW_NOTE, REVISION_NOTE, SUPPORT_TERMS, categoryOf, isYearly, packageIncluded, packageNotIncluded, priceUnit, formatPrice, packageBySlug, packageFeatures, packageImage,
+  APP_REVIEW_NOTE, REVISION_NOTE, SUPPORT_TERMS, categoryOf, isAnnualPlan, isYearly, packageIncluded, packageNotIncluded, priceUnit, formatPrice, packageBySlug, packageFeatures, packageImage,
   packagePath, packageSpecs, packageTitle, packagesIn, resolvePackageRoute,
 } from "@/lib/service-packages";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
@@ -18,8 +18,12 @@ export function packageMeta(slug, lang) {
   if (!p) return {};
   const en = lang === "en";
   const title = `${packageTitle(p, lang)} ${en ? `for ${formatPrice(p.price)} SAR` : `بـ ${formatPrice(p.price)} ريال`} | ${en ? "Developer Hassan" : "المطور حسن"}`;
-  const features = packageFeatures(p, lang);
-  const description = isYearly(p)
+  const features = p.cardFeatures ? p.cardFeatures[en ? "en" : "ar"] : packageFeatures(p, lang);
+  const description = isAnnualPlan(p)
+    ? en
+      ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR a year, paid upfront, with no monthly option. ${features.join(", ")}.`
+      : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال سنوياً تُدفع مقدّماً، بلا خيار شهري: ${features.join("، ")}.`
+    : isYearly(p)
     ? en
       ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR a year, from the second year (the first year of support is free with every store). ${features.join(", ")}. ${p.response[1]}.`
       : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال سنوياً من السنة الثانية (السنة الأولى من الدعم مجانية مع كل متجر): ${features.join("، ")}. ${p.response[0]}.`
@@ -49,6 +53,8 @@ export default async function PackageDetail({ slug, lang }) {
   const home = prefix(c.lang) || "/";
   const title = packageTitle(p, L);
   const features = packageFeatures(p, L);
+  const highlights = p.cardFeatures ? p.cardFeatures[L] : null;
+  const inherited = highlights ? features.filter((f) => !highlights.includes(f)) : [];
   const specs = packageSpecs(p, L);
   const siblings = packagesIn(p.cat);
   const discounts = await getDiscounts();
@@ -104,7 +110,7 @@ export default async function PackageDetail({ slug, lang }) {
               <p className="pk-label">{en ? cat.en : cat.ar}</p>
               <h1>{title}</h1>
               <p className="pkd-price">
-                <OfferPrice slug={p.slug} regular={p.price} unit={isYearly(p) ? (en ? "SAR a year, paid upfront" : "ريال سنوياً، تُدفع مقدّماً") : en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"} lang={L} />
+                <OfferPrice slug={p.slug} regular={p.price} unit={isAnnualPlan(p) ? (en ? "SAR a year, paid upfront, no monthly option" : "ريال سنوياً، تُدفع مقدّماً، بلا خيار شهري") : isYearly(p) ? (en ? "SAR a year, paid upfront" : "ريال سنوياً، تُدفع مقدّماً") : en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"} lang={L} />
               </p>
               <p className="sub">{en ? cat.leadEn : cat.leadAr}</p>
               <dl className="pkd-specs">
@@ -116,7 +122,8 @@ export default async function PackageDetail({ slug, lang }) {
                 ))}
               </dl>
               {(p.revisions || p.edits) && <p className="pkd-note pkd-rev">{REVISION_NOTE[L]}</p>}
-              {isYearly(p) && <p className="pkd-note">{SUPPORT_TERMS[L]}</p>}
+              {isYearly(p) && !isAnnualPlan(p) && <p className="pkd-note">{SUPPORT_TERMS[L]}</p>}
+              {p.extraNote && <p className="pkd-note">{p.extraNote[L]}</p>}
               <div className="pkd-cta">
                 <a className="btn" href={wa(waText)} target="_blank" rel="noopener">
                   <WaIcon size={18} /> {en ? "Order this package on WhatsApp" : "اطلب هذه الباقة عبر واتساب"}
@@ -136,10 +143,20 @@ export default async function PackageDetail({ slug, lang }) {
 
           <h2 className="sec-h3">{en ? "Full specifications" : "المواصفات الكاملة"}</h2>
           <ul className="pkd-list">
-            {features.map((f) => (
+            {(highlights || features).map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
+          {inherited.length > 0 && (
+            <>
+              <h2 className="sec-h3">{en ? "Advanced package features included" : "مميزات الباقة المتقدمة المشمولة"}</h2>
+              <ul className="pkd-list">
+                {inherited.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <div className="pkd-cols">
             <section>

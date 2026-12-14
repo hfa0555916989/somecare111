@@ -6,11 +6,12 @@ const out = P.SERVICE_PACKAGES.map((p) => ({
   cat: P.categoryOf(p).ar,
   name: P.packageTitle(p, "ar").replace(/^[^:]*: /, ""),
   yearly: P.isYearly(p),
-  level: p.level,
   featured: !!p.featured,
   specs: P.packageSpecs(p, "ar"),
-  features: P.packageFeatures(p, "ar"),
-  fresh: P.packageNewFeatures(p, "ar"),
+  features: p.cardFeatures ? p.cardFeatures.ar : P.packageFeatures(p, "ar"),
+  fresh: p.cardFeatures ? [] : P.packageNewFeatures(p, "ar"),
+  level: p.cardFeatures ? 0 : p.level,
+  annualPlan: p.plan === "annual",
   included: P.packageIncluded(p, "ar"),
 }));
 console.log(JSON.stringify(out));

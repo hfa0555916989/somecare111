@@ -1081,7 +1081,13 @@ main>.sec:last-child{padding-bottom:var(--gap-sec)}
 .tier{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
 .tier:hover{border-color:var(--price);transform:translateY(-2px)}
 .tier-featured{border-color:color-mix(in srgb,var(--price) 60%,transparent)}
+.tier-premium{border-color:color-mix(in srgb,var(--price) 78%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--price) 14%,var(--surface)),var(--surface) 46%);box-shadow:0 12px 28px color-mix(in srgb,var(--price) 14%,transparent)}
 .tier-badge{position:absolute;top:-11px;inset-inline-start:18px;padding:1px 10px;border-radius:999px;background:var(--price);color:#0b1628;font-size:.74rem;font-weight:700}
+.tier-badge-premium{background:#0b1628;color:var(--price);border:1px solid var(--price)}
+.tier-footnote{margin:0;color:var(--muted);font-size:.8rem;line-height:1.55}
+.tier-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.tier-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tier-grid-4{grid-template-columns:1fr}}
 .tier h3{font-size:1.2rem;margin:0}
 .tier-price{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .tier-price strong{font-family:var(--font-head);font-size:1.9rem;font-weight:800;line-height:1.2}
@@ -1400,6 +1406,7 @@ main>.sec:last-child{padding-bottom:var(--gap-sec)}
 .cmp-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);-webkit-overflow-scrolling:touch}
 .cmp-scroll:focus-visible{outline:2px solid var(--price);outline-offset:2px}
 .cmp-table{width:100%;min-width:560px;border-collapse:collapse;font-size:.92rem}
+.cmp-table.cmp-wide{min-width:920px}
 .cmp-table th,.cmp-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;line-height:1.55}
 .cmp-table tbody th,.cmp-table tfoot th,.cmp-feat-h{text-align:start;font-weight:500;color:var(--text);min-width:180px;position:sticky;inset-inline-start:0;background:var(--surface);z-index:1}
 .cmp-feat-h{font-weight:700;color:var(--muted)}

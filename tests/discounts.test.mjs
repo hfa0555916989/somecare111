@@ -50,7 +50,7 @@ test("regular prices apply with no discounts, and there is no December price", (
 test("support packages are never discounted, others follow the admin switch", () => {
   const d = all80();
   for (const p of SERVICE_PACKAGES) {
-    if (p.cat === "support") {
+    if (p.cat === "support" || p.plan === "annual") {
       assert.equal(d.items[p.slug], undefined);
       assert.equal(packageSellPrice(p, NOW, d), p.price);
     } else {

@@ -5,6 +5,7 @@ import { uniqueName } from "./upload";
 import { defaultContent, BRAND_THEME, BRAND_ASSETS, FONTS, LATIN_FONTS, isFont, fontsHref, SITE_URL, SIZE_FIELDS, RATIOS, RATIO_FIELDS, DEFAULT_SIZES, sizeVars, docTotals, validIban, siteUrl, latinDigits, normalizeIban } from "@/lib/defaults";
 import { sourceLabel, fromGoogleAds } from "@/lib/attribution";
 import { packageOptions, quoteFromPackage, supportPoints, maintenanceTier, paymentPlan, withPaymentTerm } from "@/lib/quote-defaults";
+import { buildPackageDoc } from "@/lib/package-docs";
 import { ICONS, SOCIALS, Icon } from "../Icons";
 import { BrandLogo, BrandText, FooterBrand } from "../SiteChrome";
 import { AIcon } from "./AdminIcons";
@@ -19,7 +20,7 @@ import Subscriptions from "./Subscriptions";
 import Discounts from "./Discounts";
 import QuickIssue, { convertQuote } from "./QuickIssue";
 import { DOC_TEMPLATES } from "@/lib/doc-templates";
-import { CATEGORIES, SERVICE_PACKAGES, packageBySlug, packageForDoc, packageTitle, formatPrice, packagePath } from "@/lib/service-packages";
+import { CATEGORIES, LOCAL_HOSTING_ADDON, SERVICE_PACKAGES, formatPrice, isAnnualPlan, isYearly, localHostingSection, packageBySlug, packageForDoc, packagePath, packageTitle } from "@/lib/service-packages";
 import { packageDocPartsForOffer, packageSellPrice } from "@/lib/package-offers";
 
 // مسودة التعديلات على هذا الجهاز (تُحفظ تلقائياً حتى لا تضيع قبل الضغط على «حفظ التغييرات»)
@@ -940,7 +941,21 @@ function IdeaCard({ doc, setDoc, ai, packages, addons, siteFeatures }) {
 }
 
 // بناء عرض سعر أو عقد من باقة تفصيلية: السعر والمواصفات الكاملة والمشمول وغير المشمول والتسليم والدعم من lib/service-packages.js
-function docFromServicePackage(base, slug, customFeatures, discounts) {
+function docFromServicePackage(base, slug, customFeatures, discounts, addon) {
+  const picked = packageForDoc(slug);
+  if (picked && isAnnualPlan(picked)) {
+    const built = buildPackageDoc({
+      type: base.type === "contract" ? "contract" : "quote",
+      slug,
+      client: base.client,
+      customFeatures,
+      discounts,
+      addon: !!addon,
+      validDays: base.validDays,
+      vatRate: base.vatRate,
+    });
+    return built ? { ...base, ...built } : base;
+  }
   const parts = packageDocPartsForOffer(slug, { customFeatures }, Date.now(), discounts);
   if (!parts) return base;
   const kind = base.type === "contract" ? "عقد" : "عرض سعر";
@@ -977,6 +992,7 @@ function ServicePackagePicker({ k, onPick }) {
   const [slug, setSlug] = useState("");
   const [client, setClient] = useState({ name: "", phone: "" });
   const [custom, setCustom] = useState(["", "", ""]);
+  const [addon, setAddon] = useState(false);
   const [discounts, setDiscounts] = useState(null);
   useEffect(() => {
     fetch("/api/discounts").then((r) => (r.ok ? r.json() : null)).then((j) => j && setDiscounts(j.discounts)).catch(() => {});
@@ -994,12 +1010,12 @@ function ServicePackagePicker({ k, onPick }) {
       </div>
       <div className="acc-chips small">
         {CATEGORIES.map((c) => (
-          <button key={c.id} type="button" className={cat === c.id ? "on" : ""} onClick={() => { setCat(c.id); setSlug(""); }}>{c.ar}</button>
+          <button key={c.id} type="button" className={cat === c.id ? "on" : ""} onClick={() => { setCat(c.id); setSlug(""); setAddon(false); }}>{c.ar}</button>
         ))}
       </div>
       <div className="acc-chips small">
         {list.map((x) => (
-          <button key={x.slug} type="button" className={slug === x.slug ? "on" : ""} onClick={() => setSlug(x.slug)}>{x.ar} · {formatPrice(packageSellPrice(x, Date.now(), discounts))}</button>
+          <button key={x.slug} type="button" className={slug === x.slug ? "on" : ""} onClick={() => { setSlug(x.slug); setAddon(false); }}>{x.ar} · {formatPrice(packageSellPrice(x, Date.now(), discounts))}{isYearly(x) ? " سنوياً" : ""}</button>
         ))}
       </div>
       {p && (
@@ -1008,6 +1024,11 @@ function ServicePackagePicker({ k, onPick }) {
             <Text label="اسم العميل (اختياري)" value={client.name} onChange={(v) => setClient({ ...client, name: v })} />
             <Text label="الجوال (اختياري)" ltr value={client.phone} onChange={(v) => setClient({ ...client, phone: v })} />
           </div>
+          {isAnnualPlan(p) && (
+            <label>
+              <input type="checkbox" checked={addon} onChange={(e) => setAddon(e.target.checked)} /> {LOCAL_HOSTING_ADDON.ar} — {formatPrice(LOCAL_HOSTING_ADDON.price)} ريال سنوياً
+            </label>
+          )}
           {p.customFeatures > 0 && (
             <>
               <span className="acc-lbl">الميزات البرمجية الخاصة (حتى {p.customFeatures})، تُكتب بالاسم في الوثيقة</span>
@@ -1017,7 +1038,8 @@ function ServicePackagePicker({ k, onPick }) {
             </>
           )}
           <div className="note info">
-            {packageTitle(p, "ar")}: <b style={{ color: "#d4a84b" }}>{formatPrice(packageSellPrice(p, Date.now(), discounts))} ريال</b> · {p.delivery ? `التسليم ${p.delivery[0]}` : p.term?.[0]} ·{" "}
+            {packageTitle(p, "ar")}: <b style={{ color: "#d4a84b" }}>{formatPrice(packageSellPrice(p, Date.now(), discounts))} ريال{isAnnualPlan(p) ? " سنوياً" : ""}</b>
+            {addon ? ` + ${LOCAL_HOSTING_ADDON.ar} ${formatPrice(LOCAL_HOSTING_ADDON.price)} ريال سنوياً` : ""} · {isAnnualPlan(p) ? p.term[0] : p.delivery ? `التسليم ${p.delivery[0]}` : p.term?.[0]} ·{" "}
             <a href={packagePath(p)} target="_blank" rel="noopener">صفحة الباقة</a>
           </div>
           <button
@@ -1026,7 +1048,7 @@ function ServicePackagePicker({ k, onPick }) {
             style={{ justifySelf: "start" }}
             onClick={() => {
               const base = blankDoc(type, k);
-              const doc = docFromServicePackage({ ...base, client: { ...base.client, name: client.name.trim(), phone: client.phone.trim() } }, p.slug, custom, discounts);
+              const doc = docFromServicePackage({ ...base, client: { ...base.client, name: client.name.trim(), phone: client.phone.trim() } }, p.slug, custom, discounts, addon);
               onPick(doc);
             }}
           >
@@ -1286,6 +1308,19 @@ function DocEditor({ doc, setDoc, k, items, ai, packages, addons, siteFeatures, 
 
       {doc.type === "quote" && <IdeaCard doc={doc} setDoc={setDoc} ai={ai} packages={packages} addons={addons} siteFeatures={siteFeatures} />}
       <b>البنود والأسعار</b>
+      {!(doc.sections || []).some((s) => (s.tags || []).includes(LOCAL_HOSTING_ADDON.id)) && (
+        <button
+          type="button"
+          className="mini"
+          onClick={() => {
+            const sections = [...(doc.sections || []), localHostingSection()];
+            const next = { ...doc, sections };
+            setDoc(sections.every((s) => (s.tags || []).includes("annual-upfront")) ? { ...next, payments: paymentPlan(next) } : next);
+          }}
+        >
+          أضف {LOCAL_HOSTING_ADDON.ar} ({formatPrice(LOCAL_HOSTING_ADDON.price)} ريال سنوياً)
+        </button>
+      )}
       <List
         items={doc.sections}
         onChange={(v) => set("sections", v)}

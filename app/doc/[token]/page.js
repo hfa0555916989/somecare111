@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { getContent } from "@/lib/content";
 import { getDocByToken, liveProvider, totals, expiresAt, isExpired, fingerprint, TYPES } from "@/lib/docs";
+import { durationHeading } from "@/lib/package-docs";
 import { PrintButton, CopyButton, AcceptForm } from "./DocActions";
 
 export const dynamic = "force-dynamic";
@@ -199,7 +200,7 @@ export default async function DocPage({ params }) {
             </table>
             {doc.vatRate == 0 && <p className="muted small">الأسعار بالريال السعودي، ومقدّم الخدمة غير مسجّل في ضريبة القيمة المضافة.</p>}
             {doc.recurring?.map((r, i) => <p key={i} className="recurring">{R(r)}</p>)}
-            {doc.duration && <p className="recurring">{/^support-/.test(doc.pkg || "") ? "مدة الباقة" : "مدة التنفيذ"}: {doc.duration}</p>}
+            {doc.duration && <p className="recurring">{durationHeading(doc)}: {doc.duration}</p>}
           </section>
         )}
 

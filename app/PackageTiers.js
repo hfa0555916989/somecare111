@@ -30,16 +30,19 @@ async function CustomTierCard({ c, lang }) {
 // الباقات التفصيلية بمستوياتها: كل بطاقة تفتح صفحة الباقة بمواصفاتها الكاملة
 export function TierCard({ p, lang }) {
   const en = lang === "en";
-  const prev = p.level > 0;
+  const highlights = p.cardFeatures ? p.cardFeatures[en ? "en" : "ar"] : null;
+  const prev = p.level > 0 && !highlights;
   const fresh = packageNewFeatures(p, lang);
   const base = prev ? fresh : packageFeatures(p, lang);
   // باقات الدعم: التعديلات الصغيرة الشهرية تظهر في البطاقة مع المزايا
-  const shown = p.edits ? [p.edits[en ? 1 : 0], ...base] : base;
+  const shown = highlights || (p.edits ? [p.edits[en ? 1 : 0], ...base] : base);
   const delivery = packageSpecs(p, lang).find((r) => r[0] === (en ? "Delivery" : "مدة التسليم") || r[0] === (en ? "Response time" : "سرعة الرد"));
+  const term = p.plan === "annual" ? packageSpecs(p, lang).find((r) => r[0] === (en ? "Term" : "مدة الباقة")) : null;
   return (
-    <a className={"tier" + (p.featured ? " tier-featured" : "")} href={packagePath(p, lang)}>
+    <a className={"tier" + (p.featured ? " tier-featured" : "") + (p.premium ? " tier-premium" : "")} href={packagePath(p, lang)}>
       {p.featured && <span className="tier-badge">{p.cat === "support" ? (en ? "Recommended" : "الخيار المقترح") : en ? "Most requested" : "الأكثر طلباً"}</span>}
-      <h3>{en ? p.en : p.ar}</h3>
+      {p.premium && <span className="tier-badge tier-badge-premium">{en ? "Annual" : "سنوية"}</span>}
+      <h3>{p.title ? p.title[en ? 1 : 0] : en ? p.en : p.ar}</h3>
       <p className="tier-price">
         <OfferPrice slug={p.slug} regular={p.price} unit={priceUnit(p, lang)} lang={lang} />
       </p>
@@ -50,7 +53,13 @@ export function TierCard({ p, lang }) {
         ))}
         {shown.length > 6 && <li>{en ? `and ${shown.length - 6} more` : shown.length - 6 === 1 ? "وميزة أخرى" : shown.length - 6 === 2 ? "وميزتان أخريان" : `و${shown.length - 6} مزايا أخرى`}</li>}
       </ul>
-      {delivery && (
+      {p.extraNote && <p className="tier-footnote">{p.extraNote[en ? "en" : "ar"]}</p>}
+      {term && (
+        <p className="tier-meta">
+          {term[0]}: {term[1]}
+        </p>
+      )}
+      {delivery && !term && (
         <p className="tier-meta">
           {delivery[0]}: {delivery[1]}
         </p>
@@ -74,7 +83,7 @@ export function TierGroup({ cat, lang, heading = "h2", strip = true }) {
         </small>
       </H>
       {c.yearly && <p className="sub">{en ? c.leadEn : c.leadAr}</p>}
-      <div className="tier-grid">
+      <div className={"tier-grid" + (packagesIn(cat).length >= 4 ? " tier-grid-4" : "")}>
         {packagesIn(cat).map((p) => (
           <TierCard key={p.slug} p={p} lang={lang} />
         ))}
