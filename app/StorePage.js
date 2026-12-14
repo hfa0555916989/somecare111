@@ -12,6 +12,7 @@ import StoreCare from "./StoreCare";
 import { StoreDiscountStrip } from "./OfferPrice";
 import PackageTiers, { SupportTiers } from "./PackageTiers";
 import { cardPackageSlug, packagePath } from "@/lib/service-packages";
+import AllPackagesButton from "./AllPackagesButton";
 import { STORE_CARE } from "@/lib/store-care";
 
 const FAQ = {
@@ -122,6 +123,7 @@ export default async function StorePage({ lang }) {
                 </article>
               ))}
             </div>
+            <AllPackagesButton lang={c.lang} />
           </div>
         </section>
 
@@ -158,8 +160,8 @@ export default async function StorePage({ lang }) {
 
         <section id="tiers-section" className="sec">
           <div className="wrap">
-            <PackageTiers lang={c.lang} strip={false} />
-            <SupportTiers lang={c.lang} />
+            <PackageTiers lang={c.lang} strip={false} allLink />
+            <SupportTiers lang={c.lang} allLink />
           </div>
         </section>
 

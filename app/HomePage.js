@@ -27,6 +27,7 @@ import { PackagePoints, packageShowcase } from "./PackagePoints";
 import { DemoCarousel } from "./StoreShowcase";
 import { SecTag, Terminal, Frame, PackageVisual } from "./CodeParts";
 import { cardPackageSlug, homeCardPoints, packagePath } from "@/lib/service-packages";
+import AllPackagesButton from "./AllPackagesButton";
 
 // روابط النسختين لجوجل (hreflang)
 export const homeAlternates = (lang) => ({
@@ -158,11 +159,7 @@ export default async function HomePage({ lang }) {
                 );
               })}
             </div>
-            <p className="pk-all">
-              <a className="btn btn-ghost" href={`${prefix(c.lang)}/packages`}>
-                {c.lang === "en" ? "Compare all packages and prices" : "قارن كل الباقات والأسعار"}
-              </a>
-            </p>
+            <AllPackagesButton lang={c.lang} />
           </div>
         </section>
 

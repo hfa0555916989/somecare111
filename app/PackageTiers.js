@@ -1,6 +1,7 @@
 import { BUILD_CATEGORIES, CATEGORIES, SUPPORT_TERMS, priceUnit, packageFeatures, packageNewFeatures, packagePath, packagesIn, packageSpecs } from "@/lib/service-packages";
 import { OfferPrice, StartsFromOffer, StoreDiscountStrip } from "./OfferPrice";
 import PackageCompare from "./PackageCompare";
+import AllPackagesButton from "./AllPackagesButton";
 import { getContent } from "@/lib/content";
 import { localize } from "@/lib/i18n";
 import { makeWaLink } from "./HomePage";
@@ -69,7 +70,7 @@ export function TierCard({ p, lang }) {
   );
 }
 
-export function TierGroup({ cat, lang, heading = "h2", strip = true }) {
+export function TierGroup({ cat, lang, heading = "h2", strip = true, allLink = false }) {
   const c = CATEGORIES.find((x) => x.id === cat);
   const en = lang === "en";
   const H = heading;
@@ -90,11 +91,12 @@ export function TierGroup({ cat, lang, heading = "h2", strip = true }) {
         {c.custom && <CustomTierCard c={c} lang={lang} />}
       </div>
       {!c.yearly && <PackageCompare cat={cat} lang={lang} />}
+      {allLink && <AllPackagesButton lang={lang} />}
     </section>
   );
 }
 
-export default function PackageTiers({ lang, only, title, lead, strip = true }) {
+export default function PackageTiers({ lang, only, title, lead, strip = true, allLink = false }) {
   const en = lang === "en";
   const cats = only ? CATEGORIES.filter((c) => only.includes(c.id)) : BUILD_CATEGORIES;
   return (
@@ -107,7 +109,7 @@ export default function PackageTiers({ lang, only, title, lead, strip = true }) 
             : "كل الباقات تشمل الدومين والاستضافة والدعم الفني لسنة، وضبط SEO، وتحديثات أمنية مستمرة. افتح أي باقة لترى مواصفاتها الكاملة.")}
       </p>
       {cats.map((c) => (
-        <TierGroup key={c.id} cat={c.id} lang={lang} heading="h3" strip={strip} />
+        <TierGroup key={c.id} cat={c.id} lang={lang} heading="h3" strip={strip} allLink={allLink} />
       ))}
     </div>
   );
@@ -135,11 +137,11 @@ export function StartsFromLinks({ lang, cats = ["intro", "store", "service", "sy
 }
 
 // باقات الدعم الفني السنوية للمتجر (من السنة الثانية)
-export function SupportTiers({ lang }) {
+export function SupportTiers({ lang, allLink = false }) {
   const en = lang === "en";
   return (
     <div className="tiers support-tiers" id="support">
-      <TierGroup cat="support" lang={lang} heading="h2" />
+      <TierGroup cat="support" lang={lang} heading="h2" allLink={allLink} />
       <p className="pkd-note">{en ? SUPPORT_TERMS.en : SUPPORT_TERMS.ar}</p>
     </div>
   );

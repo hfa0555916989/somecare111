@@ -6,6 +6,7 @@ import { makeWaLink } from "./HomePage";
 
 // جدول مقارنة باقات خدمة واحدة: السعر، والمواصفات، وكل ميزة ✓ أو —.
 // كل باقة أعلى تشمل ما قبلها. «المتكاملة حسب المتطلبات» (إن وُجدت) عمود أخير بلا سعر ثابت.
+// على الجوال تُعرض البطاقات بدل الجدول، لأن أعمدة الباقات تخرج عن الشاشة في الاتجاه من اليمين لليسار.
 export default async function PackageCompare({ cat, lang, current = "" }) {
   const c = CATEGORIES.find((x) => x.id === cat);
   const list = packagesIn(cat);
@@ -32,6 +33,33 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
   const no = <span className="cmp-no" aria-label={en ? "Not included" : "غير مشمول"}>—</span>;
   const cls = (col) => [col.featured && "cmp-featured", col.key === current && "cmp-current"].filter(Boolean).join(" ") || undefined;
   const title = en ? `Compare ${c.en.toLowerCase()} packages` : `مقارنة باقات ${c.ar}`;
+  const domainLabel = en ? "Domain, hosting and one year of support" : "دومين واستضافة ودعم فني لسنة";
+  const price = (col) => (
+    <span className="cmp-price">
+      {col.custom ? (
+        <strong>{en ? custom.priceEn : custom.priceAr}</strong>
+      ) : (
+        <OfferPrice slug={col.p.slug} regular={col.p.price} unit={isYearly(col.p) ? (en ? "SAR a year" : "ريال سنوياً") : en ? "SAR" : "ريال"} lang={L} />
+      )}
+    </span>
+  );
+  const included = (col, level) => (col.level >= level ? yes : no);
+  const domain = (col) => (col.p && isAnnualPlan(col.p) ? no : yes);
+  const action = (col) =>
+    col.custom ? (
+      <a className="cmp-link" href={wa(en ? `${c.en}: ${custom.en} package (quote)` : `${c.ar}: الباقة ${custom.ar} (عرض سعر)`)} target="_blank" rel="noopener">
+        {en ? "Request a quote" : "اطلب عرض سعر"}
+      </a>
+    ) : col.key === current ? (
+      <span className="cmp-here">{en ? "This package" : "هذه الباقة"}</span>
+    ) : (
+      <a className="cmp-link" href={packagePath(col.p, L)}>{en ? "Details" : "التفاصيل"}</a>
+    );
+  const rows = [
+    ...specKeys.map((k) => ({ key: k, label: k, value: (col) => spec(col, k) })),
+    ...c.features.map((f) => ({ key: f[i], label: f[i], value: (col) => included(col, f[0]) })),
+    { key: "domain", label: domainLabel, value: domain },
+  ];
 
   return (
     <section className="cmp" id={`compare-${cat}`} aria-label={title}>
@@ -45,9 +73,7 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
                 <th scope="col" key={col.key} className={cls(col)}>
                   {col.featured && <span className="cmp-badge">{en ? "Most requested" : "الأكثر طلباً"}</span>}
                   <span className="cmp-name">{col.name}</span>
-                  <span className="cmp-price">
-                    {col.custom ? <strong>{en ? custom.priceEn : custom.priceAr}</strong> : <OfferPrice slug={col.p.slug} regular={col.p.price} unit={isYearly(col.p) ? (en ? "SAR a year" : "ريال سنوياً") : en ? "SAR" : "ريال"} lang={L} />}
-                  </span>
+                  {price(col)}
                 </th>
               ))}
             </tr>
@@ -65,14 +91,14 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
               <tr key={f[i]}>
                 <th scope="row">{f[i]}</th>
                 {cols.map((col) => (
-                  <td key={col.key} className={cls(col)}>{col.level >= f[0] ? yes : no}</td>
+                  <td key={col.key} className={cls(col)}>{included(col, f[0])}</td>
                 ))}
               </tr>
             ))}
             <tr>
-              <th scope="row">{en ? "Domain, hosting and one year of support" : "دومين واستضافة ودعم فني لسنة"}</th>
+              <th scope="row">{domainLabel}</th>
               {cols.map((col) => (
-                <td key={col.key} className={cls(col)}>{col.p && isAnnualPlan(col.p) ? no : yes}</td>
+                <td key={col.key} className={cls(col)}>{domain(col)}</td>
               ))}
             </tr>
           </tbody>
@@ -80,21 +106,31 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
             <tr>
               <th scope="row"><span className="sr-only">{en ? "Details" : "التفاصيل"}</span></th>
               {cols.map((col) => (
-                <td key={col.key} className={cls(col)}>
-                  {col.custom ? (
-                    <a className="cmp-link" href={wa(en ? `${c.en}: ${custom.en} package (quote)` : `${c.ar}: الباقة ${custom.ar} (عرض سعر)`)} target="_blank" rel="noopener">
-                      {en ? "Request a quote" : "اطلب عرض سعر"}
-                    </a>
-                  ) : col.key === current ? (
-                    <span className="cmp-here">{en ? "This package" : "هذه الباقة"}</span>
-                  ) : (
-                    <a className="cmp-link" href={packagePath(col.p, L)}>{en ? "Details" : "التفاصيل"}</a>
-                  )}
-                </td>
+                <td key={col.key} className={cls(col)}>{action(col)}</td>
               ))}
             </tr>
           </tfoot>
         </table>
+      </div>
+      <div className="cmp-cards">
+        {cols.map((col) => (
+          <article key={col.key} className={["cmp-card", cls(col)].filter(Boolean).join(" ")}>
+            <header className="cmp-card-head">
+              {col.featured && <span className="cmp-badge">{en ? "Most requested" : "الأكثر طلباً"}</span>}
+              <h4 className="cmp-name">{col.name}</h4>
+              {price(col)}
+            </header>
+            <dl className="cmp-card-rows">
+              {rows.map((row) => (
+                <div className="cmp-row" key={row.key}>
+                  <dt>{row.label}</dt>
+                  <dd>{row.value(col)}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="cmp-card-foot">{action(col)}</div>
+          </article>
+        ))}
       </div>
       <p className="cmp-note">{en ? "Each package includes everything in the one before it." : "كل باقة تشمل كل ما في الباقة التي قبلها."}</p>
     </section>
