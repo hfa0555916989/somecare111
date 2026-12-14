@@ -1,6 +1,6 @@
 import { getContent } from "@/lib/content";
 import { localize } from "@/lib/i18n";
-import { CATEGORIES, isYearly, packagePath, packagesIn, packageSpecs } from "@/lib/service-packages";
+import { CATEGORIES, isAnnualPlan, isYearly, packagePath, packagesIn, packageSpecs } from "@/lib/service-packages";
 import { OfferPrice } from "./OfferPrice";
 import { makeWaLink } from "./HomePage";
 
@@ -72,7 +72,7 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
             <tr>
               <th scope="row">{en ? "Domain, hosting and one year of support" : "دومين واستضافة ودعم فني لسنة"}</th>
               {cols.map((col) => (
-                <td key={col.key} className={cls(col)}>{yes}</td>
+                <td key={col.key} className={cls(col)}>{col.p && isAnnualPlan(col.p) ? no : yes}</td>
               ))}
             </tr>
           </tbody>

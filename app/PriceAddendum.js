@@ -26,7 +26,7 @@ const ROWS = {
     {
       label: "باقة الشركات",
       price: "32,000 ريال سنوياً",
-      note: "دفع سنوي فقط بلا خيار شهري. تصميم وبناء الموقع بكل مميزات الباقة المتقدمة، ودعم بأولوية، و3 تعديلات شهرياً، وتقرير شهري. الاستضافة المحلية والبريد الرسمي إضافة بـ 4,500 ريال سنوياً.",
+      note: "دفع سنوي فقط بلا خيار شهري. لا يشمل الدومين ولا الاستضافة. الدومين والاستضافة المحلية والبريد الرسمي إضافة بـ 4,500 ريال سنوياً.",
     },
     {
       label: "أنظمة إدارة الأعمال (محاماة وأملاك)",
@@ -63,7 +63,7 @@ const ROWS = {
     {
       label: "Company package",
       price: "32,000 SAR a year",
-      note: "Annual payment only, with no monthly option. Design and build with every Advanced-package feature, priority support, 3 revisions a month, and a monthly report. Local hosting and official email are an add-on at 4,500 SAR a year.",
+      note: "Annual payment only, with no monthly option. The domain and hosting are not included. Domain, local hosting and official email are an add-on at 4,500 SAR a year.",
     },
     {
       label: "Property management system",
