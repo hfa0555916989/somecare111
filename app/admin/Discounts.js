@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { percentPrice, validateDiscountItem } from "@/lib/discounts";
+import { isDiscountable, percentPrice, validateDiscountItem } from "@/lib/discounts";
 
 const money = (n) => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 0 });
 const blankItem = () => ({ on: false, mode: "percent", price: 0, percent: 80, endDate: "", label: "" });
@@ -26,8 +26,8 @@ export default function Discounts() {
       .catch(() => setErr("تعذر التحميل"));
   }, []);
 
-  const sellable = useMemo(() => pkgs.filter((p) => !/^support-/.test(p.slug)), [pkgs]);
-  const support = useMemo(() => pkgs.filter((p) => /^support-/.test(p.slug)), [pkgs]);
+  const sellable = useMemo(() => pkgs.filter((p) => isDiscountable(p.slug)), [pkgs]);
+  const support = useMemo(() => pkgs.filter((p) => !isDiscountable(p.slug)), [pkgs]);
 
   if (err && !data) return <div className="adm-card"><b>الخصومات</b><div className="note warn">{err}</div></div>;
   if (!data) return <div className="adm-card"><b>الخصومات</b><span className="adm-hint">جاري التحميل…</span></div>;
@@ -55,7 +55,7 @@ export default function Discounts() {
     const items = { ...data.items };
     for (const p of sellable) items[p.slug] = { ...blankItem(), ...(items[p.slug] || {}), on: true, mode: "percent", percent: pc, label: `خصم ${pc}%` };
     setData((d) => ({ ...d, items }));
-    setMsg(`تم تحديد نسبة ${pc}% لكل الباقات (بدون باقات الدعم). اضغط «حفظ» لتطبيقها.`);
+    setMsg(`تم تحديد نسبة ${pc}% لكل الباقات القابلة للخصم (بدون الدعم الفني وباقة الشركات). اضغط «حفظ» لتطبيقها.`);
   }
 
   async function save() {
@@ -170,7 +170,7 @@ export default function Discounts() {
 
       {support.length > 0 && (
         <div className="note info">
-          باقات الدعم الفني مستثناة من الخصومات دائماً: {support.map((p) => `${p.title} (${money(p.price)})`).join("، ")}.
+          باقات بلا خصم (سعرها ثابت): {support.map((p) => `${p.title} (${money(p.price)})`).join("، ")}.
         </div>
       )}
 

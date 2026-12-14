@@ -28,7 +28,7 @@ const COPY = {
     openAdmin: "لوحة التحكم",
     ask: "اطلب هذه الخدمة",
     services: [
-      { href: "/packages", title: "مواقع تعريفية", text: "موقع يعرض خدمتك ورقم التواصل ونموذج الطلب، في ثلاث باقات تبدأ من 4,900 ريال، مناسب إن لم تكن تبيع منتجات بسلة شراء." },
+      { href: "/packages", title: "مواقع تعريفية", text: "موقع يعرض خدمتك ورقم التواصل ونموذج الطلب، في ثلاث باقات تبدأ من 4,900 ريال، وباقة الشركات بـ 32,000 ريال سنوياً، مناسب إن لم تكن تبيع منتجات بسلة شراء." },
       { href: "/app-design-saudi", title: "تطبيقات الجوال", text: "موقع خدمي مع تطبيقي iOS وAndroid ولوحة تحكم، يبدأ من 10,900 ريال مرة واحدة." },
       { href: "/create-online-store", title: "متجر إلكتروني مع تطبيق", text: "منتجات غير محدودة، سلة، ولوحة تحكم. المتجر في ثلاث باقات تبدأ من 8,500 ريال مرة واحدة بدون اشتراكات، مع ربط الدفع والشحن، واستضافة ودعم فني لسنة ودومين مجاناً." },
       { href: "/security", title: "الأمن السيبراني", text: "خدمات الأمن للشركات بالشراكة مع فريق متخصص، في صفحة مستقلة بتفاصيلها وعرضها." },
@@ -48,7 +48,7 @@ const COPY = {
     openAdmin: "Admin panel",
     ask: "Ask about this service",
     services: [
-      { href: "/en/packages", title: "Business websites", text: "A site from 4,900 SAR that presents your service, phone number and inquiry form when you are not selling through a cart." },
+      { href: "/en/packages", title: "Business websites", text: "A site from 4,900 SAR that presents your service, phone number and inquiry form when you are not selling through a cart. The Company package is 32,000 SAR a year." },
       { href: "/app-design-saudi", title: "Mobile apps", text: "A service website with iOS and Android apps and a dashboard, from 10,900 SAR once." },
       { href: "/create-online-store", title: "Online store with an app", text: "Unlimited products, cart and admin panel. The store comes in three packages from 8,500 SAR once with no subscriptions, with payment and shipping integration, a free year of hosting and support, and a free domain." },
       { href: "/en/security", title: "Cybersecurity", text: "Enterprise security services with a specialist partner, on their own page with the offer details." },

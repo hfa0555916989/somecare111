@@ -1,6 +1,6 @@
 import { getContent } from "@/lib/content";
 import { localize } from "@/lib/i18n";
-import { CATEGORIES, packagePath, packagesIn, packageSpecs } from "@/lib/service-packages";
+import { CATEGORIES, isAnnualPlan, isYearly, packagePath, packagesIn, packageSpecs } from "@/lib/service-packages";
 import { OfferPrice } from "./OfferPrice";
 import { makeWaLink } from "./HomePage";
 
@@ -37,7 +37,7 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
     <section className="cmp" id={`compare-${cat}`} aria-label={title}>
       <h3 className="cmp-title">{title}</h3>
       <div className="cmp-scroll" tabIndex={0} role="region" aria-label={title}>
-        <table className="cmp-table">
+        <table className={"cmp-table" + (cols.length >= 4 ? " cmp-wide" : "")}>
           <thead>
             <tr>
               <th scope="col" className="cmp-feat-h">{en ? "Package" : "الباقة"}</th>
@@ -46,7 +46,7 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
                   {col.featured && <span className="cmp-badge">{en ? "Most requested" : "الأكثر طلباً"}</span>}
                   <span className="cmp-name">{col.name}</span>
                   <span className="cmp-price">
-                    {col.custom ? <strong>{en ? custom.priceEn : custom.priceAr}</strong> : <OfferPrice slug={col.p.slug} regular={col.p.price} unit={en ? "SAR" : "ريال"} lang={L} />}
+                    {col.custom ? <strong>{en ? custom.priceEn : custom.priceAr}</strong> : <OfferPrice slug={col.p.slug} regular={col.p.price} unit={isYearly(col.p) ? (en ? "SAR a year" : "ريال سنوياً") : en ? "SAR" : "ريال"} lang={L} />}
                   </span>
                 </th>
               ))}
@@ -72,7 +72,7 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
             <tr>
               <th scope="row">{en ? "Domain, hosting and one year of support" : "دومين واستضافة ودعم فني لسنة"}</th>
               {cols.map((col) => (
-                <td key={col.key} className={cls(col)}>{yes}</td>
+                <td key={col.key} className={cls(col)}>{col.p && isAnnualPlan(col.p) ? no : yes}</td>
               ))}
             </tr>
           </tbody>

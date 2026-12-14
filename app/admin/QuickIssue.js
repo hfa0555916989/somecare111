@@ -1,7 +1,7 @@
 "use client";
 // الإصدار السريع: باقة ← نوع الوثيقة ← بيانات العميل ← «إصدار». كل البنود والمواصفات والدفعات والشروط من الباقة نفسها.
 import { useEffect, useMemo, useState } from "react";
-import { CATEGORIES, SERVICE_PACKAGES, formatPrice, isYearly, packageBySlug } from "@/lib/service-packages";
+import { CATEGORIES, LOCAL_HOSTING_ADDON, SERVICE_PACKAGES, formatPrice, isAnnualPlan, isYearly, packageBySlug } from "@/lib/service-packages";
 import { buildPackageDoc, contractFromQuote, packageDocSummary } from "@/lib/package-docs";
 
 const EMPTY = { name: "", company: "", phone: "", email: "", city: "", address: "", idNumber: "", project: "" };
@@ -79,6 +79,7 @@ export default function QuickIssue({ k = {}, site, onIssued }) {
   const [discount, setDiscount] = useState({ value: "", type: "amount" });
   const [notes, setNotes] = useState("");
   const [custom, setCustom] = useState(["", "", ""]);
+  const [addon, setAddon] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [issued, setIssued] = useState(null);
@@ -93,12 +94,12 @@ export default function QuickIssue({ k = {}, site, onIssued }) {
     () =>
       p
         ? buildPackageDoc({
-            type, slug, client, notes, customFeatures: custom,
+            type, slug, client, notes, customFeatures: custom, addon,
             discount: discount.value, discountType: discount.type,
             validDays: Number(k.validDays) || 15, vatRate: Number(k.vatRate) || 0, discounts,
           })
         : null,
-    [p, type, slug, client, notes, custom, discount, k.validDays, k.vatRate, discounts]
+    [p, type, slug, client, notes, custom, addon, discount, k.validDays, k.vatRate, discounts]
   );
   const sum = doc ? packageDocSummary(doc) : null;
   const set = (key) => (e) => setClient({ ...client, [key]: e.target.value });
@@ -134,6 +135,7 @@ export default function QuickIssue({ k = {}, site, onIssued }) {
             setNotes("");
             setDiscount({ value: "", type: "amount" });
             setCustom(["", "", ""]);
+            setAddon(false);
           }}
         />
       </div>
@@ -153,7 +155,7 @@ export default function QuickIssue({ k = {}, site, onIssued }) {
             <span className="qi-cat">{c.ar}</span>
             <div className="qi-pkgs">
               {SERVICE_PACKAGES.filter((x) => x.cat === c.id).map((x) => (
-                <button key={x.slug} type="button" className={"qi-pkg" + (slug === x.slug ? " on" : "")} onClick={() => setSlug(x.slug)}>
+                <button key={x.slug} type="button" className={"qi-pkg" + (slug === x.slug ? " on" : "")} onClick={() => { setSlug(x.slug); setAddon(false); }}>
                   <b>{x.ar}</b>
                   <span className="qi-price">{formatPrice(x.price)} <small>{isYearly(x) ? "ريال سنوياً" : "ريال"}</small></span>
                   <small>{isYearly(x) ? x.response[0] : `التسليم: ${x.delivery[0]}`}</small>
@@ -186,7 +188,12 @@ export default function QuickIssue({ k = {}, site, onIssued }) {
                 <label>المدينة<input value={client.city} onChange={set("city")} /></label>
                 <label>العنوان<input value={client.address} onChange={set("address")} /></label>
                 <label>رقم الهوية أو السجل (اختياري)<input dir="ltr" value={client.idNumber} onChange={set("idNumber")} /></label>
-                <label>{p.cat === "store" || isYearly(p) ? "اسم المتجر" : "اسم المشروع"}<input value={client.project} onChange={set("project")} /></label>
+                <label>{p.cat === "store" || (isYearly(p) && !isAnnualPlan(p)) ? "اسم المتجر" : "اسم المشروع"}<input value={client.project} onChange={set("project")} /></label>
+                {isAnnualPlan(p) && (
+                  <label className="qi-wide">
+                    <input type="checkbox" checked={addon} onChange={(e) => setAddon(e.target.checked)} /> {LOCAL_HOSTING_ADDON.ar} — {formatPrice(LOCAL_HOSTING_ADDON.price)} ريال سنوياً
+                  </label>
+                )}
                 <label>
                   خصم (اختياري)
                   <span className="qi-disc">
@@ -213,8 +220,12 @@ export default function QuickIssue({ k = {}, site, onIssued }) {
                 <h4>معاينة {type === "contract" ? "العقد" : "عرض السعر"}</h4>
                 <p className="qi-title">{sum.title}</p>
                 <dl>
-                  <div><dt>السعر</dt><dd>{money(sum.price)} ريال{sum.yearly ? " سنوياً" : ""}</dd></div>
-                  {sum.total !== sum.price && <div><dt>بعد الخصم</dt><dd>{money(sum.total)} ريال</dd></div>}
+                  <div><dt>السعر</dt><dd>{money(sum.price)} ريال{sum.yearly ? " سنوياً" : ""}{isAnnualPlan(p) ? "، بلا خيار شهري" : ""}</dd></div>
+                  {doc.sections.filter((s) => (s.tags || []).includes(LOCAL_HOSTING_ADDON.id)).map((s) => (
+                    <div key={s.title}><dt>إضافة</dt><dd>{s.title}: {money(s.price)} ريال سنوياً</dd></div>
+                  ))}
+                  {Number(doc.discount) > 0 && sum.total !== sum.price && <div><dt>بعد الخصم</dt><dd>{money(sum.total)} ريال</dd></div>}
+                  {doc.sections.length > 1 && !(Number(doc.discount) > 0) && <div><dt>الإجمالي</dt><dd>{money(sum.total)} ريال{sum.yearly ? " سنوياً" : ""}</dd></div>}
                   <div><dt>{sum.yearly ? "مدة الباقة" : "مدة التنفيذ"}</dt><dd>{sum.delivery}</dd></div>
                   {sum.response && <div><dt>سرعة الرد</dt><dd>{sum.response}</dd></div>}
                   {sum.revisions && <div><dt>التعديلات</dt><dd>{sum.revisions}</dd></div>}
