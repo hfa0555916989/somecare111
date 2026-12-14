@@ -1,5 +1,6 @@
 // بطاقة السعر الحالي: الموقع التعريفي في ثلاث باقات من 4,900، والمتجر في ثلاث باقات من 8,500، والموقع الخدمي مع التطبيق من 10,900، ونظام إدارة الأملاك 1,700، والمحاسب المحترف 39 ريال شهرياً أو 390 سنوياً.
 import { CARE_LINE_AR, CARE_LINE_EN } from "@/lib/store-care";
+import AllPackagesButton from "./AllPackagesButton";
 
 const ROWS = {
   ar: [
@@ -96,6 +97,7 @@ export default function PriceAddendum({ lang = "ar" }) {
           ))}
         </ul>
         <p className="offer-policy">{en ? CARE_LINE_EN : CARE_LINE_AR}</p>
+        <AllPackagesButton lang={en ? "en" : "ar"} />
       </div>
     </section>
   );

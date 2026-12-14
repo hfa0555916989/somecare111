@@ -7,6 +7,7 @@ import PriceAddendum from "../PriceAddendum";
 import StoreCare from "../StoreCare";
 import PackageTiers, { SupportTiers } from "../PackageTiers";
 import { packagePath } from "@/lib/service-packages";
+import AllPackagesButton from "../AllPackagesButton";
 import { OfferPrice, StoreDiscountStrip } from "../OfferPrice";
 
 const PLAN_PAGES = { purchase: "store-starter", website: "website-basic", service: "service-app-basic" };
@@ -181,6 +182,7 @@ export default async function AppStoreDevelopment() {
                 </article>
               ))}
             </div>
+            <AllPackagesButton lang="ar" />
           </div>
         </section>
 
@@ -212,8 +214,8 @@ export default async function AppStoreDevelopment() {
 
         <section id="tiers-section" className="sec">
           <div className="wrap">
-            <PackageTiers lang="ar" strip={false} />
-            <SupportTiers lang="ar" />
+            <PackageTiers lang="ar" strip={false} allLink />
+            <SupportTiers lang="ar" allLink />
           </div>
         </section>
 

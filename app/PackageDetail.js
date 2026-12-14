@@ -9,6 +9,7 @@ import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { makeWaLink, WaIcon } from "./HomePage";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 import PackageCompare from "./PackageCompare";
+import AllPackagesButton from "./AllPackagesButton";
 import { OfferPrice, StoreDiscountStrip } from "./OfferPrice";
 import { getDiscounts } from "@/lib/discounts-store";
 import { packageSellPrice } from "@/lib/package-offers";
@@ -132,6 +133,7 @@ export default async function PackageDetail({ slug, lang }) {
                   {en ? "Contact us" : "تواصل معنا"}
                 </a>
               </div>
+              <AllPackagesButton lang={L} />
               <SbcCertificateBadge lang={c.lang} compact variant="page" />
             </div>
             <figure className="pkd-img">
@@ -192,11 +194,7 @@ export default async function PackageDetail({ slug, lang }) {
           </p>
 
           {siblings.length > 1 && <PackageCompare cat={p.cat} lang={L} current={p.slug} />}
-          <p className="page-cta">
-            <a className="btn btn-ghost" href={`${prefix(c.lang)}/packages`}>
-              {en ? "All packages and prices" : "كل الباقات والأسعار"}
-            </a>
-          </p>
+          <AllPackagesButton lang={L} />
           <div className="pkd-sticky">
             <p>
               <small>{en ? p.en : p.ar}</small>
