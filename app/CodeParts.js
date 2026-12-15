@@ -1,4 +1,4 @@
-import { DEMO_SHOTS, DEMO_URL } from "@/lib/demo-media";
+import { DEMO_FRAME_LABEL, DEMO_SHOTS } from "@/lib/demo-media";
 import { PREVIOUS_WORK } from "@/lib/previous-work";
 import { isBigStorePackage } from "@/lib/big-store";
 
@@ -75,10 +75,11 @@ export function CodeCard({ code }) {
 }
 
 // إطار متصفح حول صورة أو معرض
-export function Frame({ url, children }) {
+export function Frame({ url, label, children }) {
+  const caption = label || (url ? host(url) : DEMO_FRAME_LABEL);
   return (
     <div className="frame">
-      <div className="frame-bar"><Dots /><span>{host(url)}</span></div>
+      <div className="frame-bar"><Dots /><span>{caption}</span></div>
       {children}
     </div>
   );
@@ -104,7 +105,7 @@ export function PackageVisual({ p, lang }) {
     const shot = DEMO_SHOTS[0];
     return (
       <div className="pk-vis">
-        <Frame url={DEMO_URL}>
+        <Frame label={DEMO_FRAME_LABEL}>
           <img src={shot.src} srcSet={shot.srcSet} sizes="(max-width: 700px) 90vw, 380px" alt={en ? shot.altEn : shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
         </Frame>
       </div>
