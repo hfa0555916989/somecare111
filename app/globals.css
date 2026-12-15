@@ -242,7 +242,7 @@ main>.sec:last-child{padding-bottom:var(--gap-sec)}
 .demo{display:flex;flex-wrap:wrap;align-items:center;gap:40px 64px}
 .demo-txt{flex:1 1 380px;display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0}
 .demo-txt h2,.demo-txt .sub,.demo-txt .cta-row{margin:0}
-.demo-vis{flex:1.35 1 480px;min-width:0}
+.demo-vis{flex:1.35 1 480px;min-width:0;display:grid;gap:16px}
 .demo-vis .frame{box-shadow:0 30px 70px rgba(0,0,0,.35)}
 .demo-vis .demo-carousel img{border:0;border-radius:0}
 .demo-vis .demo-cap,.demo-vis .demo-nav{margin:0;padding:8px 14px;color:#aab1be}
@@ -1037,8 +1037,6 @@ main>.sec:last-child{padding-bottom:var(--gap-sec)}
 .demo-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;flex:1}
 .demo-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:color-mix(in srgb,var(--text) 28%,transparent);cursor:pointer}
 .demo-dots button[aria-current="true"]{background:var(--price)}
-.demo-live{margin:8px 0 0}
-.demo-live a{color:var(--price);font-weight:700}
 .pk-featured .pk-post{grid-column:1/-1}
 .article .pk-showcase{grid-template-columns:1fr}
 
@@ -1056,8 +1054,6 @@ main>.sec:last-child{padding-bottom:var(--gap-sec)}
 .price-table{width:100%;border-collapse:collapse;margin:8px 0}
 .price-table th,.price-table td{text-align:start;padding:10px 12px;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
 .price-table td{color:var(--price);font-weight:700}
-.demo-login{margin-top:14px;padding:16px 18px;border-radius:16px;border:1px solid color-mix(in srgb,var(--price) 35%,transparent);background:color-mix(in srgb,var(--price) 8%,var(--surface));display:grid;gap:4px}
-.demo-login a{color:var(--price);font-weight:700}
 .related{margin-top:28px}
 .related ul,.link-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
 .link-list a,.related a{color:var(--price);font-weight:700;text-decoration:none}
@@ -1210,10 +1206,12 @@ main>.sec:last-child{padding-bottom:var(--gap-sec)}
 @media(max-width:900px){.cmp-grid{grid-template-columns:1fr}.cmp-compact .cmp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cmp-compact .cmp-item figcaption{font-size:11.5px;padding:8px 6px;line-height:1.4}}
 /* بطاقات الباقات الأساسية في الرئيسية: عمودان */
 #packages .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#packages .pk-grid>.pk:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 11px)}
+#packages .pk-grid>.pk:last-child:nth-child(odd),
+#packages .pk-grid>.pk-featured ~ .pk:last-child:nth-child(even){grid-column:1/-1;justify-self:center;width:calc(50% - 11px)}
 @media(max-width:600px){
   #packages .pk-grid{gap:10px;margin-top:24px}
-  #packages .pk-grid>.pk:last-child:nth-child(odd){width:100%}
+  #packages .pk-grid>.pk:last-child:nth-child(odd),
+  #packages .pk-grid>.pk-featured ~ .pk:last-child:nth-child(even){width:100%}
   #packages .pk{border-radius:16px}
   #packages .pk-vis{height:118px;gap:6px}
   #packages .pk-vis .frame{margin:14px 10px 0;border-radius:8px 8px 0 0}

@@ -2,7 +2,6 @@ import { getContent } from "@/lib/content";
 import { localize, prefix, ui } from "@/lib/i18n";
 import { siteUrl } from "@/lib/defaults";
 import { SEO_PAGES } from "@/lib/seo-pages";
-import { DEMO_ADMIN_URL, DEMO_EMAIL, DEMO_PASSWORD, DEMO_URL } from "@/lib/demo-media";
 import { breadcrumbJsonLd, navItem } from "@/lib/sitelinks";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { About, Contact, makeWaLink, WaIcon } from "./HomePage";
@@ -21,11 +20,6 @@ const COPY = {
     blogLead: "مقالات عن انشاء المتاجر والمواقع وأسعارها. المتجر الإلكتروني يبدأ من 8,500 ريال بدون اشتراكات، والموقع التعريفي يبدأ من 4,900 ريال.",
     guides: "صفحات الشرح",
     posts: "المقالات",
-    demoLogin: "دخول لوحة التحكم التجريبية",
-    email: "البريد",
-    password: "كلمة المرور",
-    openDemo: "افتح المتجر التجريبي",
-    openAdmin: "لوحة التحكم",
     ask: "اطلب هذه الخدمة",
     services: [
       { href: "/packages", title: "مواقع تعريفية", text: "موقع يعرض خدمتك ورقم التواصل ونموذج الطلب، في ثلاث باقات تبدأ من 4,900 ريال، وباقة الشركات بـ 32,000 ريال سنوياً، مناسب إن لم تكن تبيع منتجات بسلة شراء." },
@@ -41,11 +35,6 @@ const COPY = {
     blogLead: "The articles are written in Arabic. The online store starts from 8,500 SAR with no subscriptions, and a business website from 4,900 SAR.",
     guides: "Guides",
     posts: "Articles",
-    demoLogin: "Demo admin login",
-    email: "Email",
-    password: "Password",
-    openDemo: "Open the live demo store",
-    openAdmin: "Admin panel",
     ask: "Ask about this service",
     services: [
       { href: "/en/packages", title: "Business websites", text: "A site from 4,900 SAR that presents your service, phone number and inquiry form when you are not selling through a cart. The Company package is 32,000 SAR a year." },
@@ -65,28 +54,6 @@ function Crumbs({ lang, page }) {
       <span aria-hidden="true">/</span>
       <span aria-current="page">{en ? page.en : page.ar}</span>
     </nav>
-  );
-}
-
-function DemoAccess({ lang }) {
-  const t = COPY[lang] || COPY.ar;
-  return (
-    <aside className="demo-login">
-      <p>{t.demoLogin}</p>
-      <p>
-        {t.email}: <b dir="ltr">{DEMO_EMAIL}</b>
-      </p>
-      <p>
-        {t.password}: <b dir="ltr">{DEMO_PASSWORD}</b>
-      </p>
-      <a href={DEMO_URL} target="_blank" rel="noopener">
-        {t.openDemo}
-      </a>
-      {" · "}
-      <a href={DEMO_ADMIN_URL} target="_blank" rel="noopener">
-        {t.openAdmin}
-      </a>
-    </aside>
   );
 }
 
@@ -170,7 +137,6 @@ export default async function SitelinkPage({ id, lang }) {
               <>
                 <p className="sub">{copy.worksLead}</p>
                 <DemoGallery lang={c.lang} />
-                <DemoAccess lang={c.lang} />
                 <PreviousWork lang={c.lang} />
                 {c.gallery?.length > 0 && (
                   <div className="gal">

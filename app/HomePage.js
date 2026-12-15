@@ -9,7 +9,7 @@ import { WorkWall } from "./PreviousWork";
 import { HOME_LANDING } from "@/lib/home-landing";
 import { homeSections } from "@/lib/home-sections";
 import { PREVIOUS_WORK, PREVIOUS_WORK_COPY } from "@/lib/previous-work";
-import { DEMO_URL } from "@/lib/demo-media";
+import { DEMO_FRAME_LABEL } from "@/lib/demo-media";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 import { DiscountBanner, OfferPrice } from "./OfferPrice";
 
@@ -24,7 +24,7 @@ function orderHomeCards(list = []) {
 }
 import { isBigStorePackage } from "@/lib/big-store";
 import { PackagePoints, packageShowcase } from "./PackagePoints";
-import { DemoCarousel } from "./StoreShowcase";
+import { DemoCarousel, LazyDemoVideo } from "./StoreShowcase";
 import { SecTag, Terminal, Frame, PackageVisual } from "./CodeParts";
 import { cardPackageSlug, homeCardPoints, packagePath } from "@/lib/service-packages";
 import AllPackagesButton from "./AllPackagesButton";
@@ -191,14 +191,12 @@ export default async function HomePage({ lang }) {
                 <div className="demo-txt">
                   <h2><Hl text={copy.demo.title} /></h2>
                   <p className="sub">{copy.demo.text}</p>
-                  <div className="cta-row">
-                    <a className="btn" href={DEMO_URL} target="_blank" rel="noopener">{copy.demo.open}</a>
-                  </div>
                 </div>
                 <div className="demo-vis">
-                  <Frame url={DEMO_URL}>
+                  <Frame label={DEMO_FRAME_LABEL}>
                     <DemoCarousel lang={c.lang} />
                   </Frame>
+                  <LazyDemoVideo lang={c.lang} />
                 </div>
               </div>
             </div>

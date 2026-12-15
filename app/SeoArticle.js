@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { getContent } from "@/lib/content";
 import { localize } from "@/lib/i18n";
 import { SEO_PAGES, articleJsonLd, getSeoPage } from "@/lib/seo-pages";
-import { DEMO_ADMIN_URL, DEMO_EMAIL, DEMO_PASSWORD, DEMO_URL } from "@/lib/demo-media";
 import { SiteHeader, SiteFooter } from "./SiteChrome";
 import { DemoGallery } from "./StoreShowcase";
 import { makeWaLink, WaIcon } from "./HomePage";
@@ -101,22 +100,6 @@ export default async function SeoArticle({ id }) {
           <p className="kicker">{page.kicker}</p>
           <h1>{page.h1}</h1>
           <DemoGallery lang="ar" />
-          <aside className="demo-login">
-            <p>لوحة التحكم التجريبية</p>
-            <p>
-              البريد: <b dir="ltr">{DEMO_EMAIL}</b>
-            </p>
-            <p>
-              كلمة المرور: <b dir="ltr">{DEMO_PASSWORD}</b>
-            </p>
-            <a href={DEMO_URL} target="_blank" rel="noopener">
-              افتح المتجر التجريبي
-            </a>
-            {" · "}
-            <a href={DEMO_ADMIN_URL} target="_blank" rel="noopener">
-              لوحة التحكم
-            </a>
-          </aside>
           <div className="prose">
             <Blocks blocks={page.blocks} />
             <PriceAddendum lang="ar" />
