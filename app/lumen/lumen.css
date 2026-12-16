@@ -609,7 +609,10 @@ html.lenis,html.lenis body{height:auto}
 .lm .lm-logo{font-weight:500}
 .lm .lm-logo-dot{width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--accent-2),var(--accent));opacity:.7}
 .lm .lm-marquee-track{direction:ltr}
-.lm .lm-marquee-track .lm-logo{direction:inherit}
+.lm .lm-marquee{direction:ltr}
+.lm .lm-marquee-track{justify-content:flex-start;margin:0}
+.lm .lm-marquee-track .lm-logo{unicode-bidi:plaintext;color:rgb(255 255 255/.72)}
+.lm .lm-marquee-track .lm-logo:hover{color:#fff}
 .lm .lm-statement-foot img{border-radius:10px;background:var(--bg-2);padding:6px}
 /* identity cell */
 .lm .lm-specimen{display:inline-flex;gap:14px;align-items:baseline}
