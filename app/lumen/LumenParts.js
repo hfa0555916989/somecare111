@@ -83,7 +83,7 @@ export function LumenFooter({ c }) {
           <div>
             <a href={p || "/"} className="lm-brand"><BrandMark />{c.brand?.name}</a>
             <p>{F.desc}</p>
-            <a href={p + "/verify-certificate"} className="lm-status"><i className="lm-live" />{F.status}</a>
+            <a href={p ? "/verify-certificate?lang=en" : "/verify-certificate"} className="lm-status"><i className="lm-live" />{F.status}</a>
           </div>
           <div><h5>{F.site}</h5><ul>{navLinks(c.lang).map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul></div>
           <div><h5>{F.packages}</h5><ul>
@@ -97,7 +97,7 @@ export function LumenFooter({ c }) {
             <li><a href={p + "/contact"}>{F.contactPage}</a></li>
           </ul></div>
           <div><h5>{F.trust}</h5><ul>
-            <li><a href={p + "/verify-certificate"}>{F.verify}</a></li>
+            <li><a href={p ? "/verify-certificate?lang=en" : "/verify-certificate"}>{F.verify}</a></li>
             <li><a href="/certificates/sbc-ecommerce-certificate.pdf" target="_blank" rel="noopener">{F.cert}</a></li>
             <li><span dir="ltr">{SBC_NO}</span></li>
           </ul></div>

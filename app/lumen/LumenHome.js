@@ -19,7 +19,7 @@ function Hero({ c, L }) {
     <section className="lm-hero" data-gl>
       <div className="lm-wrap lm-hero-inner">
         <div className="lm-hero-copy">
-          <a href={p + "/verify-certificate"} className="lm-launch" data-hero-fade><b>{H.pill}</b> {H.pillText}<Arrow /></a>
+          <a href={p ? "/verify-certificate?lang=en" : "/verify-certificate"} className="lm-launch" data-hero-fade><b>{H.pill}</b> {H.pillText}<Arrow /></a>
           <h1 className="lm-display"><Em text={c.hero.title} /></h1>
           <p className="lm-specialty" data-hero-fade>{L.specialty}</p>
           <p className="lm-lead" data-hero-fade>{c.hero.subtitle}</p>

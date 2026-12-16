@@ -14,6 +14,7 @@ module.exports = {
   async redirects() {
     const security = [
       // صفحة الأمن السيبراني أُزيلت بقرار صاحب الموقع: رابطها القديم يتحول دائماً (308) للرئيسية
+      { source: "/en/verify-certificate", destination: "/verify-certificate?lang=en", permanent: false },
       { source: "/security", destination: "/", permanent: true },
       { source: "/security/:path*", destination: "/", permanent: true },
       { source: "/en/security", destination: "/en", permanent: true },
