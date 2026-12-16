@@ -134,12 +134,13 @@ export function createScene(canvas, { S, reduce, rtl, root }) {
     pmrem.dispose();
   }
   scene.add(new THREE.AmbientLight(0xffffff, 0.15));
-  const key = new THREE.DirectionalLight(0xfff1d6, 1.1); key.position.set(3, 5, 6); scene.add(key);
+  const key = new THREE.DirectionalLight(0xfff1d6, 1.6); key.position.set(3, 5, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xd4a84b, 1.2); rim.position.set(-4, 2, -5); scene.add(rim);
 
   /* ---------- Laptop (procedural, low poly) ---------- */
   const world = new THREE.Group(); scene.add(world);
   const laptop = new THREE.Group(); world.add(laptop);
-  const alu = new THREE.MeshStandardMaterial({ color: "#2a2e36", metalness: 0.85, roughness: 0.32 });
+  const alu = new THREE.MeshStandardMaterial({ color: "#6a707c", metalness: 0.8, roughness: 0.34 });
   const dark = new THREE.MeshStandardMaterial({ color: "#0c0e13", metalness: 0.4, roughness: 0.6 });
   const W = 3.4, D = 2.3, T = 0.12;
   const seg = mobile ? 2 : 3;
@@ -169,8 +170,10 @@ export function createScene(canvas, { S, reduce, rtl, root }) {
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.92, LH * 0.86), screenMat);
   scr.position.set(0, LH / 2 + 0.01, 0.003); lid.add(scr);
   // soft glow under the screen
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.6, LH * 1.5), new THREE.MeshBasicMaterial({
-    color: new THREE.Color(GOLD), transparent: true, opacity: 0.08, depthWrite: false, blending: THREE.AdditiveBlending,
+  const glowCv = document.createElement("canvas"); glowCv.width = glowCv.height = 128;
+  { const gg = glowCv.getContext("2d"); const gr = gg.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(212,168,75,0.55)"); gr.addColorStop(1, "rgba(212,168,75,0)"); gg.fillStyle = gr; gg.fillRect(0, 0, 128, 128); }
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.9, LH * 1.9), new THREE.MeshBasicMaterial({
+    map: new THREE.CanvasTexture(glowCv), transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending,
   }));
   glow.position.set(0, LH / 2, -0.2); lid.add(glow);
   laptop.position.y = -0.55;

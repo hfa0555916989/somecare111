@@ -89,11 +89,11 @@
 .lm .lm-addon-price small{font-size:14px;color:var(--fg-50);margin-inline-start:6px;letter-spacing:0}
 .lm .lm-addon-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--accent-2);background:rgb(212 168 75/.1);border:1px solid rgb(212 168 75/.3)}
 .lm .lm-addon-ic svg{width:20px;height:20px}
-@media (max-width:900px){.lm .lm-pkd-cols .lm-plans{grid-template-columns:1fr}.lm .lm-quote-items{grid-template-columns:1fr}}
+@media (max-width:900px){.lm .lm-page-hero{padding-top:38svh}.lm .lm-pkd-cols .lm-plans{grid-template-columns:1fr}.lm .lm-quote-items{grid-template-columns:1fr}}
 
 /* ============ RTL (Arabic) ============ */
 [dir=rtl].lm *{letter-spacing:0!important}
-[dir=rtl].lm em,[dir=rtl].lm .lm-serif{font-family:"IBM Plex Sans Arabic",var(--font);font-style:normal;font-weight:600;color:var(--accent-2)}
+[dir=rtl].lm em,[dir=rtl].lm .lm-serif{font-family:"IBM Plex Sans Arabic",var(--font)!important;font-style:normal!important;font-weight:600!important;color:var(--accent-2)!important}
 [dir=rtl].lm .lm-hero h1 em{color:var(--accent-2)}
 [dir=rtl].lm .lm-display{line-height:1.18}
 [dir=rtl].lm .lm-hero h1{font-size:clamp(40px,5.6vw,86px)}
@@ -131,3 +131,5 @@
   [dir=rtl].lm .lm-telemetry>div:nth-child(3){border-right:0}
   [dir=rtl].lm .lm-stat-grid>div:nth-child(3){border-right:0}
 }
+
+.lm .lm-sbc{margin-top:26px;max-width:460px}
