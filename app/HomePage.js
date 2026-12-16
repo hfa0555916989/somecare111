@@ -96,8 +96,6 @@ export default async function HomePage({ lang }) {
           </div>
         </section>
 
-        {/* الأمن السيبراني صفحة مستقلة (/security)، ويُربط إليها من القائمة */}
-
         <section id="packages" className="sec">
           <div className="wrap">
             {tag("packages")}
@@ -320,11 +318,8 @@ export function makeWaLink(c) {
     `https://wa.me/${wa}?text=${encodeURIComponent(extra ? `${c.contact.message} - ${extra}` : c.contact.message)}`;
 }
 
-// قسم «تواصل معنا» (يُستخدم أيضاً في صفحة الأمن السيبراني)
+// قسم «تواصل معنا»
 export function Contact({ c, t, waLink, service, heading = "h2", title }) {
-  const sec = c.security || {};
-  // التخصص في المواقع التعريفية فقط: الأمن السيبراني لا يظهر في نموذج التواصل إلا في صفحته
-  const showSecurity = !!service && sec.show !== false && !!sec.title;
   const H = heading;
   return (
     <section id="contact" className="contact">
@@ -341,7 +336,7 @@ export function Contact({ c, t, waLink, service, heading = "h2", title }) {
         {c.form?.show !== false && (
           <ContactForm
             title={c.form?.title}
-            services={[...c.packages.map((p) => p.name), showSecurity ? plain(sec.navLabel || sec.title) : ""].filter(Boolean)}
+            services={c.packages.map((p) => p.name).filter(Boolean)}
             siteKey={turnstileSiteKey()}
             lang={c.lang}
           />
@@ -416,202 +411,6 @@ export function About({ a, t, heading = "h2", title, tag }) {
             {a.badgePdf && (
               <a className="btn btn-ghost btn-sm cert-pdf" href={a.badgePdf} target="_blank" rel="noopener" download>
                 {t.badgePdf}
-              </a>
-            )}
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-// باقة الأمن السيبراني للشركات (بالشراكة مع شركة الأمن السيبراني)
-// heading: عنوان الصفحة h1 في صفحة الأمن السيبراني، و h2 في الصفحة الرئيسية
-export function Security({ s, t, waLink, heading = "h2" }) {
-  const H = heading;
-  const p = s.partner || {};
-  const httpUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
-  const partnerUrl = httpUrl(p.url);
-  const list = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
-  const services = list(s.services);
-  const solutions = list(s.solutions).filter((x) => x.name);
-  const steps = list(s.steps).filter((x) => x.title);
-  const faq = list(s.faq).filter((x) => x.q && x.a);
-  const gallery = list(s.gallery).filter((g) => g.src);
-  return (
-    <section id="security" className="sec sec-sec">
-      <div className="wrap">
-        {s.badge && <p className="hero-badge">{s.badge}</p>}
-        <H className="sec-title"><Hl text={s.title} /></H>
-        {s.subtitle && <p className="sub">{s.subtitle}</p>}
-
-        {p.name && (
-          <div className="partner">
-            {p.logo && <img className="partner-logo" src={p.logo} alt={p.name} />}
-            <div className="partner-txt">
-              {p.headline ? (
-                <>
-                  <h3><Hl text={p.headline} /></h3>
-                  {p.country && <small>{p.country}</small>}
-                </>
-              ) : (
-                <>
-                  <small>{t.partnerWith}</small>
-                  <h3>{p.name}{p.country && <span> · {p.country}</span>}</h3>
-                </>
-              )}
-              {p.text && <p>{p.text}</p>}
-            </div>
-            {(partnerUrl || p.profile) && (
-              <div className="partner-links">
-                {p.profile && (
-                  <a className="btn btn-sm" href={p.profile} target="_blank" rel="noopener">{t.partnerProfile}</a>
-                )}
-                {partnerUrl && (
-                  <a className="btn btn-ghost btn-sm" href={partnerUrl} target="_blank" rel="noopener">{t.partnerVisit}</a>
-                )}
-              </div>
-            )}
-          </div>
-        )}
-
-        {s.announcement ? (
-          <a className="sec-announce" href={s.announcement} target="_blank" rel="noopener">
-            <img src={s.announcement} alt={plain(p.headline || p.name || s.title)} loading="lazy" />
-          </a>
-        ) : (
-          s.image && <img className="sec-cover" src={s.image} alt="" loading="lazy" />
-        )}
-
-        {services.length > 0 && (
-          <div className="pk-grid">
-            {services.map((x, i) => (
-              <article key={i} className="pk">
-                {x.image && <img className="pk-img" src={x.image} alt="" loading="lazy" />}
-                <div className="pk-head">
-                  {x.icon && <span className="ic-ring"><Icon name={x.icon} size={26} /></span>}
-                  <h3>{x.title}</h3>
-                </div>
-                {x.desc && <p className="pk-desc">{x.desc}</p>}
-                {list(x.points).length > 0 && (
-                  <ul>
-                    {list(x.points).map((pt, j) => <li key={j}>{pt}</li>)}
-                  </ul>
-                )}
-                <div className="pk-actions">
-                  <a className="btn btn-ghost btn-sm" href={waLink(x.title)} target="_blank" rel="noopener">
-                    <WaIcon size={18} /> {t.orderService}
-                  </a>
-                  {httpUrl(x.url) && (
-                    <a className="more-link" href={x.url} target="_blank" rel="noopener">{t.details}</a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-
-        {solutions.length > 0 && (
-          <>
-            {s.solutionsTitle && <h3 className="sec-h3">{s.solutionsTitle}</h3>}
-            <div className="sol-grid">
-              {solutions.map((x, i) => (
-                <div key={i} className="sol">
-                  {x.image && <img src={x.image} alt={x.name} loading="lazy" />}
-                  <b dir="ltr">{x.name}</b>
-                  {x.desc && <p>{x.desc}</p>}
-                  {httpUrl(x.url) && (
-                    <a className="more-link" href={x.url} target="_blank" rel="noopener">{t.details}</a>
-                  )}
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-
-        <div className="sec-cols">
-          {list(s.frameworks).length > 0 && (
-            <div>
-              {s.frameworksTitle && <h3 className="sec-h3">{s.frameworksTitle}</h3>}
-              <div className="chips">
-                {list(s.frameworks).map((f, i) => <span key={i} className="chip" dir="ltr">{f}</span>)}
-              </div>
-            </div>
-          )}
-          {list(s.credentials).length > 0 && (
-            <div>
-              {s.credentialsTitle && <h3 className="sec-h3">{s.credentialsTitle}</h3>}
-              <div className="chips">
-                {list(s.credentials).map((f, i) => <span key={i} className="chip" dir="ltr">{f}</span>)}
-              </div>
-            </div>
-          )}
-          {list(s.sectors).length > 0 && (
-            <div>
-              {s.sectorsTitle && <h3 className="sec-h3">{s.sectorsTitle}</h3>}
-              <div className="chips">
-                {list(s.sectors).map((f, i) => <span key={i} className="chip">{f}</span>)}
-              </div>
-            </div>
-          )}
-        </div>
-
-        {steps.length > 0 && (
-          <>
-            {s.stepsTitle && <h3 className="sec-h3">{s.stepsTitle}</h3>}
-            <ol className="steps">
-              {steps.map((x, i) => (
-                <li key={i}>
-                  <span className="step-n">{i + 1}</span>
-                  <div>
-                    <b>{x.title}</b>
-                    {x.desc && <p>{x.desc}</p>}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </>
-        )}
-
-        {faq.length > 0 && (
-          <>
-            {s.faqTitle && <h3 className="sec-h3">{s.faqTitle}</h3>}
-            <div className="faq">
-              {faq.map((x, i) => (
-                <details key={i} open={i === 0}>
-                  <summary>{x.q}</summary>
-                  <p>{x.a}</p>
-                </details>
-              ))}
-            </div>
-          </>
-        )}
-
-        {gallery.length > 0 && (
-          <div className="gal">
-            {gallery.map((g, i) => (
-              <figure key={i}>
-                <a href={g.src} target="_blank" rel="noopener">
-                  <img src={g.src} alt={g.caption || ""} loading="lazy" />
-                </a>
-                {g.caption && <figcaption>{g.caption}</figcaption>}
-              </figure>
-            ))}
-          </div>
-        )}
-
-        {(s.price || s.button) && (
-          <div className="sec-cta">
-            {s.price && (
-              <p className="pk-price">
-                {s.priceLabel && <small>{s.priceLabel}</small>}
-                <strong>{s.price}</strong>
-              </p>
-            )}
-            {s.priceNote && <p className="sec-note">{s.priceNote}</p>}
-            {s.button && (
-              <a className="btn" href={waLink(plain(s.navLabel || s.title))} target="_blank" rel="noopener">
-                <WaIcon /> {s.button}
               </a>
             )}
           </div>
