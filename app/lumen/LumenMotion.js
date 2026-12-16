@@ -256,7 +256,7 @@ export default function LumenMotion({ scene = true, dir = "rtl" }) {
             }
             $$("[data-speed]").forEach((el) => gsap.to(el, { y: () => -80 * +el.dataset.speed, ease: "none", scrollTrigger: { trigger: el.closest("section"), start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } }));
             const cards = $$(".lm-stack-card");
-            cards.forEach((card, i) => { if (i === cards.length - 1) return; gsap.to(card, { scale: 0.93, filter: "brightness(0.5)", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 120px", scrub: true } }); });
+            cards.forEach((card, i) => { if (i === cards.length - 1) return; gsap.to(card, { scale: 0.95, filter: "brightness(0.6)", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top 45%", end: "top 130px", scrub: true } }); });
             cards.forEach((card) => { const v = card.querySelector(".lm-visual"); if (v) gsap.from(v, { clipPath: "inset(12% 12% 12% 12% round 20px)", opacity: 0.2, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: card, start: "top 75%" } }); });
             if ($(".lm-cta h2")) gsap.fromTo(".lm-cta h2", { scale: 0.92 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".lm-cta", start: "top bottom", end: "top 20%", scrub: true } });
             if ($(".lm-wordmark")) gsap.from(".lm-wordmark", { yPercent: 40, opacity: 0, ease: "none", scrollTrigger: { trigger: ".lm-footer", start: "top bottom", end: "bottom bottom", scrub: true } });
