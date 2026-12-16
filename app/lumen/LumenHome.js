@@ -351,7 +351,6 @@ export default async function LumenHome({ lang }) {
       <Console L={L} />
       <Stats L={L} />
       <Steps c={c} L={L} />
-      <Voices L={L} />
       <LumenPricing c={c} />
       <LumenFaq c={c} />
       <LumenCta c={c} />
