@@ -105,8 +105,8 @@ export default function PackageTiers({ lang, only, title, lead, strip = true, al
       <p className="sub">
         {lead ||
           (en
-            ? "Every package includes a domain, hosting and one year of support, SEO setup and continuous security updates. Open any package to see its full specifications."
-            : "كل الباقات تشمل الدومين والاستضافة والدعم الفني لسنة، وضبط SEO، وتحديثات أمنية مستمرة. افتح أي باقة لترى مواصفاتها الكاملة.")}
+            ? "Both packages include free global hosting, 3 revisions after delivery, SEO setup and continuous security updates. Open any package to see its full specifications."
+            : "الباقتان تشملان استضافة عالمية مجانية، و3 تعديلات بعد التسليم، وضبط SEO، وتحديثات أمنية مستمرة. افتح أي باقة لترى مواصفاتها الكاملة.")}
       </p>
       {cats.map((c) => (
         <TierGroup key={c.id} cat={c.id} lang={lang} heading="h3" strip={strip} allLink={allLink} />
@@ -115,34 +115,23 @@ export default function PackageTiers({ lang, only, title, lead, strip = true, al
   );
 }
 
-// روابط الباقات الثلاث الحالية (والأملاك) من الصفحات الأخرى
-export function StartsFromLinks({ lang, cats = ["intro", "store", "service", "systems"] }) {
+// روابط باقات الموقع التعريفي والخدمات الإضافية من الصفحات الأخرى
+export function StartsFromLinks({ lang, cats = ["intro"] }) {
   const en = lang === "en";
   const base = en ? "/en/packages" : "/packages";
-  const label = {
-    intro: en ? "Business website: from 4,900 SAR" : "الموقع التعريفي: يبدأ من 4,900 ريال",
-    store: en ? "Online store: from 8,500 SAR" : "المتجر الإلكتروني: يبدأ من 8,500 ريال",
-    service: en ? "Service website with iOS and Android apps: from 10,900 SAR" : "الموقع الخدمي مع تطبيقي iOS وAndroid: يبدأ من 10,900 ريال",
-    systems: en ? "Law office and property systems: from 7,900 SAR" : "أنظمة إدارة المحاماة والأملاك: تبدأ من 7,900 ريال",
-  };
   return (
     <ul className="tier-links">
-      {cats.map((c) => (
-        <li key={c}>
-          <a href={`${base}#tiers-${c}`}>{label[c]}</a>
-        </li>
-      ))}
+      <li>
+        <a href={base + "#tiers-intro"}>{en ? "Introductory website: Arabic only 16,900 SAR, Arabic and English 27,900 SAR" : "الموقع التعريفي: عربي فقط 16,900 ريال، وعربي وإنجليزي 27,900 ريال"}</a>
+      </li>
+      <li>
+        <a href={base + "#addons"}>{en ? "Add-on services (separate from the packages)" : "الخدمات الإضافية (منفصلة عن الباقات)"}</a>
+      </li>
     </ul>
   );
 }
 
-// باقات الدعم الفني السنوية للمتجر (من السنة الثانية)
-export function SupportTiers({ lang, allLink = false }) {
-  const en = lang === "en";
-  return (
-    <div className="tiers support-tiers" id="support">
-      <TierGroup cat="support" lang={lang} heading="h2" allLink={allLink} />
-      <p className="pkd-note">{en ? SUPPORT_TERMS.en : SUPPORT_TERMS.ar}</p>
-    </div>
-  );
+// باقات الدعم السنوية القديمة لم تعد تُعرض (التخصص الآن في المواقع التعريفية فقط)
+export function SupportTiers() {
+  return null;
 }

@@ -6,7 +6,7 @@ import { BRAND_THEME, isFont, fontsHref, siteUrl, safeColor, sizesCss, themeCss 
 import { socialLinks, xHandle, plain } from "./Icons";
 import Tracking from "./Tracking";
 import SbcSeal from "./SbcSeal";
-import { SITE_NAV, navHref } from "@/lib/sitelinks";
+import { MENU_NAV, navHref } from "@/lib/sitelinks";
 
 export const dynamic = "force-dynamic";
 
@@ -78,9 +78,6 @@ export default async function RootLayout({ children }) {
     ? { "@type": "Person", name: a.name, alternateName: c.lang === "en" ? undefined : "Developer Hassan", jobTitle: a.role || undefined, image: abs(a.photo) }
     : undefined;
   const knowsAbout = [
-    ...(c.security?.show !== false && c.security?.title
-      ? [plain(c.security.navLabel), ...(c.security.services || []).map((x) => x?.title)]
-      : []),
     ...(c.packages || []).map((p) => p?.name),
   ].filter(Boolean);
   const ld = {
@@ -126,7 +123,7 @@ export default async function RootLayout({ children }) {
         parentOrganization: { "@id": `${site}/#organization` },
         ...(founder ? { founder } : {}),
       },
-      ...SITE_NAV.map((item, i) => ({
+      ...MENU_NAV.map((item, i) => ({
         "@type": "SiteNavigationElement",
         "@id": `${site}/#nav-${item.id}`,
         position: i + 1,

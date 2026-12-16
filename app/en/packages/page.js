@@ -1,9 +1,10 @@
-import SitelinkPage from "../../SitelinkPage";
+import LumenPackages from "../../lumen/LumenPackages";
 import { sitelinkMeta } from "@/lib/sitelinks";
 
 export const dynamic = "force-dynamic";
 export const metadata = sitelinkMeta("packages", "en");
 
+// تصميم Lumen الجديد
 export default function Page() {
-  return <SitelinkPage id="packages" lang="en" />;
+  return <LumenPackages lang="en" />;
 }

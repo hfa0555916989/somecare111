@@ -1,71 +1,16 @@
-// بطاقة السعر الحالي: الموقع التعريفي في ثلاث باقات من 4,900، والمتجر في ثلاث باقات من 8,500، والموقع الخدمي مع التطبيق من 10,900، ونظام إدارة الأملاك 7,900.
-import { CARE_LINE_AR, CARE_LINE_EN } from "@/lib/store-care";
+// بطاقة الأسعار الحالية: باقتا الموقع التعريفي فقط، والخدمات الإضافية منفصلة.
 import AllPackagesButton from "./AllPackagesButton";
 
 const ROWS = {
   ar: [
-    {
-      label: "المتجر الإلكتروني",
-      price: "8,500 / 16,500 / 22,500 ريال",
-      note: "ثلاث باقات بدون اشتراكات، كلها مع ربط بوابات الدفع وشركات الشحن، وكل باقة أعلى تشمل ما قبلها.",
-    },
-    {
-      label: "الموقع الخدمي مع التطبيق",
-      price: "10,900 / 14,900 ريال",
-      note: "موقع لاستقبال الطلبات أو الحجوزات مع تطبيقي iOS وAndroid ولوحة تحكم، والباقة المتكاملة حسب المتطلبات.",
-    },
-    {
-      label: "مجاناً مع كل باقة",
-      price: "استضافة ودعم فني لسنة + دومين",
-      note: "استضافة مجانية لمدة سنة، ودعم فني مجاني لمدة سنة، ودومين مجاني.",
-    },
-    {
-      label: "الموقع التعريفي",
-      price: "4,900 / 7,900 / 10,900 ريال",
-      note: "ثلاث باقات بسعر ثابت مرة واحدة، كلها بلوحة تحكم مع إحصائيات الزوار، واستضافة ودعم فني لسنة، ودومين مجاني. والمتقدمة تضيف بريد الشركة وحسابات الموظفين وتتبع الإعلانات.",
-    },
-    {
-      label: "باقة الشركات",
-      price: "32,000 ريال سنوياً",
-      note: "دفع سنوي فقط بلا خيار شهري. لا يشمل الدومين ولا الاستضافة. الدومين والاستضافة المحلية والبريد الرسمي إضافة بـ 4,500 ريال سنوياً.",
-    },
-    {
-      label: "أنظمة إدارة الأعمال (محاماة وأملاك)",
-      price: "7,900 / 12,500 / 17,300 ريال",
-      note: "نظام لإدارة مكتب محاماة أو أملاك بلوحة تحكم، مع دومين واستضافة ودعم فني لسنة.",
-    },
+    { label: "موقع تعريفي عربي فقط", price: "16,900 ريال", note: "استضافة عالمية مجانية، و3 تعديلات بعد التسليم." },
+    { label: "موقع تعريفي عربي وإنجليزي", price: "27,900 ريال", note: "استضافة عالمية مجانية، و3 تعديلات بعد التسليم." },
+    { label: "خدمات إضافية منفصلة", price: "بريد رسمي 12,000 · استضافة محلية ودومين سعودي 12,000 · لوحة تحكم 14,000 ريال", note: "المحتوى والهوية: جزئي فقط." },
   ],
   en: [
-    {
-      label: "Online store",
-      price: "8,500 / 16,500 / 22,500 SAR",
-      note: "Three packages with no subscriptions, all with payment and shipping integration; each higher package includes the one before.",
-    },
-    {
-      label: "Service website with apps",
-      price: "10,900 / 14,900 SAR",
-      note: "A website for orders or bookings with iOS and Android apps and a dashboard; the complete package is priced on requirements.",
-    },
-    {
-      label: "Free with every package",
-      price: "1 year hosting and support + domain",
-      note: "Free hosting for one year, free technical support for one year, and a free domain.",
-    },
-    {
-      label: "Business website",
-      price: "4,900 / 7,900 / 10,900 SAR",
-      note: "Three packages at a fixed one-time price, all with a control panel with visitor statistics, a year of hosting and support, and a free domain. Advanced adds company email, staff accounts and ad tracking.",
-    },
-    {
-      label: "Company package",
-      price: "32,000 SAR a year",
-      note: "Annual payment only, with no monthly option. The domain and hosting are not included. Domain, local hosting and official email are an add-on at 4,500 SAR a year.",
-    },
-    {
-      label: "Property management system",
-      price: "7,900 / 12,500 / 17,300 SAR",
-      note: "A management system for a law office or a property business, with a control panel, with a domain, hosting and support for one year.",
-    },
+    { label: "Arabic-only introductory website", price: "16,900 SAR", note: "Free global hosting and 3 revisions after delivery." },
+    { label: "Arabic + English introductory website", price: "27,900 SAR", note: "Free global hosting and 3 revisions after delivery." },
+    { label: "Separate add-ons", price: "Official email 12,000 · Local hosting and Saudi domain 12,000 · Dashboard 14,000 SAR", note: "Content and identity: partial only." },
   ],
 };
 
@@ -86,7 +31,7 @@ export default function PriceAddendum({ lang = "ar" }) {
             </li>
           ))}
         </ul>
-        <p className="offer-policy">{en ? CARE_LINE_EN : CARE_LINE_AR}</p>
+        <p className="offer-policy">{en ? "Specialists in introductory websites — a website that truly reflects your identity." : "متخصصون في المواقع التعريفية — موقعك يعكس هويتك جيداً."}</p>
         <AllPackagesButton lang={en ? "en" : "ar"} />
       </div>
     </section>

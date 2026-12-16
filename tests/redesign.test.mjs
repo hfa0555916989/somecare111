@@ -28,7 +28,7 @@ test("the stored hero from older designs is replaced by the new headline and the
 
 test("the home page keeps its sections and adds the code-themed ones", () => {
   const home = read("../app/HomePage.js");
-  for (const id of ["packages", "addons", "store-demo", "previous-work", "process", "features", "trust", "paths"]) {
+  for (const id of ["packages", "addons", "previous-work", "process", "features", "trust", "paths"]) {
     assert.match(home, new RegExp(`id="${id}"`));
   }
   assert.match(home, /<Terminal lines=\{copy\.terminal\} \/>/);

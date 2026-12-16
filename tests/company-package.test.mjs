@@ -1,20 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { LOCAL_HOSTING_ADDON, SERVICE_PACKAGES, isAnnualPlan, isYearly, packageBySlug, packagesIn } from "../lib/service-packages.js";
+import { INTRO_ADDONS, LOCAL_HOSTING_ADDON, RETIRED_PACKAGES, SERVICE_PACKAGES, isAnnualPlan, isYearly, packageBySlug, packageForDoc, packagesIn } from "../lib/service-packages.js";
 import { buildPackageDoc, durationHeading } from "../lib/package-docs.js";
 import { paymentPlan } from "../lib/quote-defaults.js";
 import { isDiscountable } from "../lib/discounts.js";
 
-const company = packageBySlug("website-companies");
+const company = packageForDoc("website-companies");
 
-test("the three business-website packages stay 4,900 / 7,900 / 10,900", () => {
-  const intro = packagesIn("intro").filter((p) => p.slug !== "website-companies");
-  assert.deepEqual(intro.map((p) => [p.slug, p.price, p.ar]), [
-    ["website-basic", 4900, "الأساسية"],
-    ["website-pro", 7900, "المتوسطة"],
-    ["website-advanced", 10900, "المتقدمة"],
+test("only the two introductory-website packages are offered: 16,900 / 27,900", () => {
+  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price, p.ar]), [
+    ["website-arabic", 16900, "عربي فقط"],
+    ["website-bilingual", 27900, "عربي وإنجليزي"],
   ]);
-  assert.equal(intro.find((p) => p.featured).slug, "website-pro");
+  for (const p of SERVICE_PACKAGES) {
+    assert.equal(p.hosting[0], "استضافة عالمية مجانية");
+    assert.equal(p.revisions[0], "3 تعديلات بعد التسليم");
+  }
+  assert.deepEqual(INTRO_ADDONS.map((a) => a.price), [12000, 12000, 14000, null]);
 });
 
 test("company package is annual, 32,000, and not discountable", () => {
@@ -37,7 +39,8 @@ test("company package is annual, 32,000, and not discountable", () => {
   assert.equal(company.included.ar.includes("استضافة الموقع لمدة سنة"), false);
   assert.equal(company.notIncluded.ar[0], "الدومين والاستضافة المحلية والبريد الرسمي (متاحة كإضافة بـ 4,500 ريال سنوياً)");
   assert.equal(LOCAL_HOSTING_ADDON.price, 4500);
-  assert.equal(SERVICE_PACKAGES.filter((p) => p.slug === "website-companies").length, 1);
+  assert.equal(RETIRED_PACKAGES.filter((p) => p.slug === "website-companies").length, 1);
+  assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-companies"), false);
 });
 
 test("quote, contract and invoice copy keep a one-year term and a single upfront payment", () => {

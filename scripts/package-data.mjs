@@ -13,5 +13,6 @@ const out = P.SERVICE_PACKAGES.map((p) => ({
   level: p.cardFeatures ? 0 : p.level,
   annualPlan: p.plan === "annual",
   included: P.packageIncluded(p, "ar"),
+  custom_included: !!p.included,
 }));
 console.log(JSON.stringify(out));

@@ -5,7 +5,8 @@ import {
   APP_REVIEW_NOTE, REVISION_NOTE, SUPPORT_TERMS, categoryOf, isAnnualPlan, isYearly, packageIncluded, packageNotIncluded, priceUnit, formatPrice, packageBySlug, packageFeatures, packageImage,
   packagePath, packageSpecs, packageTitle, packagesIn, resolvePackageRoute,
 } from "@/lib/service-packages";
-import { SiteFooter, SiteHeader } from "./SiteChrome";
+import { LumenShell, LumenPricing, LumenFaq, LumenCta, Check } from "./lumen/LumenParts";
+import { lumenCopy } from "@/lib/lumen-copy";
 import { makeWaLink, WaIcon } from "./HomePage";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 import PackageCompare from "./PackageCompare";
@@ -28,6 +29,10 @@ export function packageMeta(slug, lang) {
     ? en
       ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR a year, from the second year (the first year of support is free with every store). ${features.join(", ")}. ${p.response[1]}.`
       : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال سنوياً من السنة الثانية (السنة الأولى من الدعم مجانية مع كل متجر): ${features.join("، ")}. ${p.response[0]}.`
+    : p.included
+    ? en
+      ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR one-time, with free global hosting and 3 revisions after delivery. ${features.slice(0, 4).join(", ")}.`
+      : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة، مع استضافة عالمية مجانية و3 تعديلات بعد التسليم: ${features.slice(0, 4).join("، ")}.`
     : en
     ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR one-time. ${features.slice(0, 4).join(", ")}. Domain, hosting and one year of support included. Delivery: ${p.delivery[1]}.`
     : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة: ${features.slice(0, 4).join("، ")}. يشمل الدومين والاستضافة والدعم الفني لسنة. مدة التسليم: ${p.delivery[0]}.`;
@@ -85,129 +90,61 @@ export default async function PackageDetail({ slug, lang }) {
   const sell = packageSellPrice(p, Date.now(), discounts);
   const waText = en ? `${title} (${formatPrice(sell)} SAR)` : `${title} (${formatPrice(sell)} ريال)`;
 
+  // تصميم Lumen (رخصة MIT، انظر app/lumen/vendor/LICENSE)
+  const LC = lumenCopy(c.lang).page;
+  const level = p.slug === "website-bilingual" ? 1 : 0;
   return (
-    <>
-      <SiteHeader c={c} icon={<WaIcon size={18} />} altPath={`/packages/${from || p.slug}`} />
-      <main className="page-main">
-        <div className="wrap">
-          {p.cat === "store" && <StoreDiscountStrip lang={L} />}
-          {from && (
-            <p className="pkd-note pkd-moved" role="note">
-              {en ? "This package is now part of the package below, with the same one-time payment and a free domain, hosting and support for a year." : "هذه الباقة أصبحت ضمن الباقة التالية، بنفس الدفع لمرة واحدة، وبدومين واستضافة ودعم فني مجاناً لسنة."}{" "}
-              <a href={packagePath(p, L)}>{title}</a>
-            </p>
-          )}
-          <nav className="crumbs" aria-label={en ? "Breadcrumb" : "مسار التنقل"}>
-            <a href={home}>{en ? "Home" : "الرئيسية"}</a>
-            <span aria-hidden="true">/</span>
-            <a href={`${prefix(c.lang)}/packages`}>{en ? "Packages" : "الباقات"}</a>
-            <span aria-hidden="true">/</span>
-            <a href={`${prefix(c.lang)}/packages#tiers-${p.cat}`}>{en ? cat.en : cat.ar}</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{en ? p.en : p.ar}</span>
-          </nav>
-          <div className="pkd">
-            <div className="pkd-main">
-              <p className="pk-label">{en ? cat.en : cat.ar}</p>
-              <h1>{title}</h1>
-              <p className="pkd-price">
-                <OfferPrice slug={p.slug} regular={p.price} unit={isAnnualPlan(p) ? (en ? "SAR a year, paid upfront, no monthly option" : "ريال سنوياً، تُدفع مقدّماً، بلا خيار شهري") : isYearly(p) ? (en ? "SAR a year, paid upfront" : "ريال سنوياً، تُدفع مقدّماً") : en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"} lang={L} />
-              </p>
-              <p className="sub">{en ? cat.leadEn : cat.leadAr}</p>
-              <dl className="pkd-specs">
-                {specs.map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              {(p.revisions || p.edits) && <p className="pkd-note pkd-rev">{REVISION_NOTE[L]}</p>}
-              {isYearly(p) && !isAnnualPlan(p) && <p className="pkd-note">{SUPPORT_TERMS[L]}</p>}
-              {p.extraNote && <p className="pkd-note">{p.extraNote[L]}</p>}
-              <div className="pkd-cta">
-                <a className="btn" href={wa(waText)} target="_blank" rel="noopener">
-                  <WaIcon size={18} /> {en ? "Order this package on WhatsApp" : "اطلب هذه الباقة عبر واتساب"}
-                </a>
-                <a className="btn btn-ghost" href={`${prefix(c.lang)}/contact`}>
-                  {en ? "Contact us" : "تواصل معنا"}
-                </a>
-              </div>
-              <AllPackagesButton lang={L} />
+    <LumenShell c={c} altPath={"/packages/" + (from || p.slug)} page="package">
+      <section className="lm-page-hero" data-gl>
+        <div className="lm-wrap">
+          <div className="lm-hero-copy">
+            <nav className="lm-crumbs" aria-label={en ? "Breadcrumb" : "مسار التنقل"}>
+              <a href={home}>{LC.home}</a><span aria-hidden="true">/</span>
+              <a href={prefix(c.lang) + "/packages"}>{LC.packages}</a><span aria-hidden="true">/</span>
+              <span aria-current="page">{en ? p.en : p.ar}</span>
+            </nav>
+            {from && <p className="lm-moved" role="note">{LC.moved} <a href={packagePath(p, L)}>{title}</a></p>}
+            <span className="lm-eyebrow" style={{ marginTop: 22 }}>{en ? cat.en : cat.ar}</span>
+            <h1 className="lm-display">{title}</h1>
+            <div className="lm-pkd-price"><b>{formatPrice(sell)}</b><small>{en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"}</small></div>
+            <p className="lm-lead">{en ? cat.leadEn : cat.leadAr}</p>
+            <div className="lm-hero-ctas" style={{ marginTop: 30 }}>
+              <a className="lm-btn lm-btn-primary lm-btn-lg lm-magnetic" href={wa(waText)} target="_blank" rel="noopener">{en ? "Order this package on WhatsApp" : "اطلب هذه الباقة عبر واتساب"}</a>
+              <a className="lm-btn lm-btn-ghost lm-btn-lg" href={prefix(c.lang) + "/packages"}>{LC.allPackages}</a>
+            </div>
+            <div className="lm-sbc">
               <SbcCertificateBadge lang={c.lang} compact variant="page" />
             </div>
-            <figure className="pkd-img">
-              <a href={packageImage(p)} target="_blank" rel="noopener">
-                <img src={packageImage(p, "webp")} width="1080" height="1350" alt={title} />
-              </a>
-            </figure>
           </div>
-
-          <h2 className="sec-h3">{en ? "Full specifications" : "المواصفات الكاملة"}</h2>
-          <ul className="pkd-list">
-            {(highlights || features).map((f) => (
-              <li key={f}>{f}</li>
+          <div className="lm-telemetry">
+            {specs.slice(0, 4).map(([k, v]) => (
+              <div key={k}><span>{k}</span><b style={{ fontSize: 18 }}>{v}</b></div>
             ))}
-          </ul>
-          {inherited.length > 0 && (
-            <>
-              <h2 className="sec-h3">{en ? "Advanced package features included" : "مميزات الباقة المتقدمة المشمولة"}</h2>
-              <ul className="pkd-list">
-                {inherited.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-            </>
-          )}
-
-          <div className="pkd-cols">
-            <section>
-              <h2 className="sec-h3">{en ? "Included" : "مشمول في الباقة"}</h2>
-              <ul className="pkd-list">
-                {packageIncluded(p, L).map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-            </section>
-            <section>
-              <h2 className="sec-h3">{en ? "Not included" : "غير مشمول"}</h2>
-              <ul className="pkd-list pkd-no">
-                {packageNotIncluded(p, L).map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              {p.apps && <p className="pkd-note">{APP_REVIEW_NOTE[L]}</p>}
-              {p.customFeatures && (
-                <p className="pkd-note">
-                  {en
-                    ? `The ${p.customFeatures} custom features are named in the contract before work starts. Any other feature is quoted separately.`
-                    : `الميزات الخاصة (حتى ${p.customFeatures}) تُكتب بالاسم في العقد قبل بدء العمل، وأي ميزة غيرها تتسعّر بشكل منفصل.`}
-                </p>
-              )}
-            </section>
-          </div>
-
-          <p className="pkd-note">
-            {en
-              ? isYearly(p) ? "The quote and the contract for this package list these same specifications, the term and the payment terms." : "The quote and the contract for this package list these same specifications, the delivery time and the support."
-              : isYearly(p) ? "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة الباقة وشروط الدفع." : "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة التسليم والدعم."}
-          </p>
-
-          {siblings.length > 1 && <PackageCompare cat={p.cat} lang={L} current={p.slug} />}
-          <AllPackagesButton lang={L} />
-          <div className="pkd-sticky">
-            <p>
-              <small>{en ? p.en : p.ar}</small>
-              <OfferPrice slug={p.slug} regular={p.price} unit={isYearly(p) ? priceUnit(p, L) : en ? "SAR" : "ريال"} lang={L} note={false} />
-            </p>
-            <a className="btn" href={wa(waText)} target="_blank" rel="noopener">
-              <WaIcon size={18} /> {en ? "Order now" : "اطلب الباقة"}
-            </a>
           </div>
         </div>
-      </main>
+      </section>
+      <section className="lm-pkd-cols lm-solid lm-edge">
+        <div className="lm-wrap">
+          <div className="lm-plans" data-reveal>
+            <article className="lm-plan lm-featured">
+              <h3>{LC.features}</h3>
+              <ul>{(highlights || features).map((f) => <li key={f}><Check />{f}</li>)}</ul>
+              {(p.revisions || p.edits) && <p className="lm-desc" style={{ marginTop: 0 }}>{REVISION_NOTE[L]}</p>}
+            </article>
+            <article className="lm-plan">
+              <h3>{LC.included}</h3>
+              <ul>{packageIncluded(p, L).map((f) => <li key={f}><Check />{f}</li>)}</ul>
+              <h3>{LC.notIncluded}</h3>
+              <ul>{packageNotIncluded(p, L).map((f) => <li key={f}><span aria-hidden="true" style={{ width: 16, flex: "none", textAlign: "center", color: "var(--fg-50)" }}>—</span>{f}</li>)}</ul>
+              <p className="lm-desc" style={{ marginTop: 0 }}>{en ? "The quote and the contract for this package list these same specifications, the delivery time and the support." : "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة التسليم والدعم."}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <LumenPricing c={c} active={level} />
+      <LumenFaq c={c} />
+      <LumenCta c={c} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <SiteFooter c={c} />
-    </>
+    </LumenShell>
   );
 }

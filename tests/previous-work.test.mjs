@@ -6,13 +6,11 @@ import { PREVIOUS_WORK, PREVIOUS_WORK_COPY } from "../lib/previous-work.js";
 const EXPECTED = [
   ["https://breykoud.com/", "بريك عود"],
   ["https://madaralasl.com/", "مدار الأصل العقارية"],
-  ["https://www.transportrose.com/", "روز للنقل الجامعي"],
   ["https://bunyanraslan.com/", "مؤسسة بنيان رسلان الهندسية"],
   ["https://goldeneditionmining.com", "الإصدار الذهبي للتعدين والمقاولات"],
   ["https://alrowadevent.com", "الرواد للحفلات والضيافة"],
   ["https://shamalqurtuba.com", "مكتب شمال قرطبة للعقارات"],
   ["https://adelattareng.com", "مكتب عادل محمد عطار للاستشارات الهندسية"],
-  ["https://hassantask.online", "مهام حسن"],
 ];
 
 test("previous work lists the live sites with screenshots and no invented metrics", () => {
@@ -34,12 +32,9 @@ test("previous work lists the live sites with screenshots and no invented metric
   }
 });
 
-test("hassan tasks lists its features", () => {
-  for (const id of ["hassantask"]) {
-    const item = PREVIOUS_WORK.find((w) => w.id === id);
-    assert.ok(item.featuresAr.length >= 4 && item.featuresAr.length === item.featuresEn.length, id);
-    assert.doesNotMatch(item.featuresAr.join() + item.featuresEn.join(), /\d{2,}|%|شهادة|testimonial/);
-  }
+test("works show introductory websites only, no store, system or app work", () => {
+  assert.equal(PREVIOUS_WORK.some((w) => w.id === "hassantask" || w.id === "transportrose"), false);
+  assert.doesNotMatch(JSON.stringify(PREVIOUS_WORK), /متجر|سلة|تطبيق|Salla|online store|app/i);
   const view = readFileSync(new URL("../app/PreviousWork.js", import.meta.url), "utf8");
   assert.match(view, /className="work-points"/);
 });

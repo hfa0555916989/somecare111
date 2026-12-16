@@ -6,41 +6,39 @@ import { breadcrumbJsonLd, navItem } from "@/lib/sitelinks";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { About, Contact, makeWaLink, WaIcon } from "./HomePage";
 import PriceAddendum from "./PriceAddendum";
-import { DemoGallery } from "./StoreShowcase";
 import PreviousWork from "./PreviousWork";
-import StoreCare from "./StoreCare";
-import PackageTiers, { StartsFromLinks, SupportTiers } from "./PackageTiers";
+import IntroAddons from "./IntroAddons";
+import { SEO_SHOWN } from "@/lib/seo-pages";
+import PackageTiers, { StartsFromLinks } from "./PackageTiers";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 
 const COPY = {
   ar: {
-    servicesLead: "أبني من الرياض أربعة مسارات واضحة: موقع يعرّف بنشاطك، تطبيق جوال، متجر إلكتروني مع تطبيق، وخدمات أمن سيبراني للشركات.",
-    worksLead: "هذه نماذج حقيقية من المتجر التجريبي ولوحة التحكم، لترى الواجهة والطلب والإدارة قبل أن تطلب التنفيذ.",
-    packagesLead: "اختر الباقة المناسبة، والدفع مرة واحدة بدون اشتراكات.",
-    blogLead: "مقالات عن انشاء المتاجر والمواقع وأسعارها. المتجر الإلكتروني يبدأ من 8,500 ريال بدون اشتراكات، والموقع التعريفي يبدأ من 4,900 ريال.",
+    servicesLead: "متخصصون في المواقع التعريفية — موقعك يعكس هويتك جيداً. نبني من الرياض مواقع تعريفية فقط، ونتقنها.",
+    worksLead: "مواقع تعريفية حقيقية منشورة وتعمل الآن، افتحها وشاهد الشكل قبل أن تطلب.",
+    packagesLead: "باقتان للموقع التعريفي تُدفعان مرة واحدة، والخدمات الإضافية منفصلة عنهما.",
+    blogLead: "مقالات عن تصميم المواقع التعريفية وأسعارها. الموقع التعريفي العربي بـ 16,900 ريال، والعربي والإنجليزي بـ 27,900 ريال.",
     guides: "صفحات الشرح",
     posts: "المقالات",
     ask: "اطلب هذه الخدمة",
     services: [
-      { href: "/packages", title: "مواقع تعريفية", text: "موقع يعرض خدمتك ورقم التواصل ونموذج الطلب، في ثلاث باقات تبدأ من 4,900 ريال، وباقة الشركات بـ 32,000 ريال سنوياً، مناسب إن لم تكن تبيع منتجات بسلة شراء." },
-      { href: "/app-design-saudi", title: "تطبيقات الجوال", text: "موقع خدمي مع تطبيقي iOS وAndroid ولوحة تحكم، يبدأ من 10,900 ريال مرة واحدة." },
-      { href: "/create-online-store", title: "متجر إلكتروني مع تطبيق", text: "منتجات غير محدودة، سلة، ولوحة تحكم. المتجر في ثلاث باقات تبدأ من 8,500 ريال مرة واحدة بدون اشتراكات، مع ربط الدفع والشحن، واستضافة ودعم فني لسنة ودومين مجاناً." },
-      { href: "/security", title: "الأمن السيبراني", text: "خدمات الأمن للشركات بالشراكة مع فريق متخصص، في صفحة مستقلة بتفاصيلها وعرضها." },
+      { href: "/packages/website-arabic", title: "موقع تعريفي عربي فقط", text: "موقع تعريفي احترافي باللغة العربية يعكس هوية نشاطك: 16,900 ريال، مع استضافة عالمية مجانية و3 تعديلات بعد التسليم." },
+      { href: "/packages/website-bilingual", title: "موقع تعريفي عربي وإنجليزي", text: "موقع تعريفي احترافي بالعربي والإنجليزي: 27,900 ريال، مع استضافة عالمية مجانية و3 تعديلات بعد التسليم." },
+      { href: "/packages#addons", title: "خدمات إضافية", text: "بريد إلكتروني رسمي داخل لوحة التحكم 12,000 ريال، واستضافة محلية ودومين سعودي 12,000 ريال، ولوحة تحكم للموقع 14,000 ريال. المحتوى والهوية: جزئي فقط." },
     ],
   },
   en: {
-    servicesLead: "Four clear paths from Riyadh: a business website, a mobile app, an online store with an app, and enterprise cybersecurity.",
-    worksLead: "Real screenshots of the demo store and its admin panel, so you can see the shop, the cart and the dashboard before you order.",
-    packagesLead: "Pick the package that fits you. Pay once, no subscriptions.",
-    blogLead: "The articles are written in Arabic. The online store starts from 8,500 SAR with no subscriptions, and a business website from 4,900 SAR.",
+    servicesLead: "Specialists in introductory websites — a website that truly reflects your identity. From Riyadh, we build introductory websites only, and we do them well.",
+    worksLead: "Real introductory websites that are live now. Open them and see the look before you order.",
+    packagesLead: "Two introductory website packages paid once, with add-on services kept separate.",
+    blogLead: "The articles are written in Arabic. An Arabic introductory website is 16,900 SAR, and Arabic and English is 27,900 SAR.",
     guides: "Guides",
     posts: "Articles",
     ask: "Ask about this service",
     services: [
-      { href: "/en/packages", title: "Business websites", text: "A site from 4,900 SAR that presents your service, phone number and inquiry form when you are not selling through a cart. The Company package is 32,000 SAR a year." },
-      { href: "/app-design-saudi", title: "Mobile apps", text: "A service website with iOS and Android apps and a dashboard, from 10,900 SAR once." },
-      { href: "/create-online-store", title: "Online store with an app", text: "Unlimited products, cart and admin panel. The store comes in three packages from 8,500 SAR once with no subscriptions, with payment and shipping integration, a free year of hosting and support, and a free domain." },
-      { href: "/en/security", title: "Cybersecurity", text: "Enterprise security services with a specialist partner, on their own page with the offer details." },
+      { href: "/en/packages/website-arabic", title: "Arabic-only introductory website", text: "A professional Arabic introductory website that reflects your identity: 16,900 SAR, with free global hosting and 3 revisions after delivery." },
+      { href: "/en/packages/website-bilingual", title: "Arabic + English introductory website", text: "A professional Arabic and English introductory website: 27,900 SAR, with free global hosting and 3 revisions after delivery." },
+      { href: "/en/packages#addons", title: "Add-on services", text: "Official email inside the dashboard 12,000 SAR, local hosting and a Saudi domain 12,000 SAR, and a site dashboard 14,000 SAR. Content and identity: partial only." },
     ],
   },
 };
@@ -59,8 +57,8 @@ function Crumbs({ lang, page }) {
 
 function BlogList({ lang }) {
   const t = COPY[lang] || COPY.ar;
-  const posts = SEO_PAGES.filter((p) => p.kind === "post");
-  const guides = SEO_PAGES.filter((p) => p.kind === "landing");
+  const posts = SEO_PAGES.filter((p) => p.kind === "post" && SEO_SHOWN.has(p.id));
+  const guides = SEO_PAGES.filter((p) => p.kind === "landing" && SEO_SHOWN.has(p.id));
   return (
     <>
       <p className="sub">{t.blogLead}</p>
@@ -110,6 +108,7 @@ export default async function SitelinkPage({ id, lang }) {
         {id !== "about" && id !== "contact" && (
           <div className={wide ? "wrap" : "wrap narrow"}>
             <h1>{id === "packages" && c.lang !== "en" ? "الباقات والأسعار" : h1}</h1>
+            {id === "packages" && <p className="hero-specialty">{c.lang === "en" ? "Specialists in introductory websites — a website that truly reflects your identity" : "متخصصون في المواقع التعريفية — موقعك يعكس هويتك جيداً"}</p>}
             {id === "services" && (
               <>
                 <p className="sub">{copy.servicesLead}</p>
@@ -136,7 +135,6 @@ export default async function SitelinkPage({ id, lang }) {
             {id === "works" && (
               <>
                 <p className="sub">{copy.worksLead}</p>
-                <DemoGallery lang={c.lang} />
                 <PreviousWork lang={c.lang} />
                 {c.gallery?.length > 0 && (
                   <div className="gal">
@@ -157,13 +155,12 @@ export default async function SitelinkPage({ id, lang }) {
                 <p className="sub">{copy.packagesLead}</p>
                 <SbcCertificateBadge lang={c.lang} compact variant="page" />
                 <PackageTiers lang={c.lang} />
-                <SupportTiers lang={c.lang} />
+                <IntroAddons lang={c.lang} />
               </>
             )}
             {id === "blog" && <BlogList lang={c.lang} />}
           </div>
         )}
-        {id === "packages" && <StoreCare lang={c.lang} />}
       </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <SiteFooter c={c} />

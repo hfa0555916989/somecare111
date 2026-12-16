@@ -54,7 +54,7 @@ export function CodeCard({ code }) {
     <span><span className="k">const</span> project = <span className="f">defineProject</span>{"({"}</span>,
     <span className="in">client: {str(code.client)},</span>,
     <span className="in">build: [{list(code.build)}],</span>,
-    <span className="in">payments: [{list(code.payments)}],</span>,
+    <span className="in">features: [{list(code.payments)}],</span>,
     <span className="in">price: {str(code.price)},</span>,
     <span className="in">subscription: <span className="k">false</span>,</span>,
     <span>{"});"}</span>,

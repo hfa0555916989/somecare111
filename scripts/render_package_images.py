@@ -80,7 +80,7 @@ def page(p):
     annual = p.get("annualPlan")
     chip = '<span class="chip">الخيار المقترح</span>' if p["featured"] else ('<span class="chip">دفع سنوي</span>' if annual else '<span class="chip">من السنة الثانية</span>' if yearly else '<span class="chip">سعر ثابت مرة واحدة</span>')
     unit = "ريال · سنوياً" if yearly or annual else "ريال · مرة واحدة"
-    inc = "دفع سنوي مقدّم فقط، بلا خيار شهري" if annual else "السنة الأولى من الدعم مجانية مع كل متجر. الدفع مقدّم سنوياً" if yearly else "يشمل: دومين واستضافة ودعم فني لسنة، وضبط SEO، وتحديثات أمنية مستمرة"
+    inc = ("يشمل: " + "، ".join(p["included"])) if p.get("custom_included") else "دفع سنوي مقدّم فقط، بلا خيار شهري" if annual else "السنة الأولى من الدعم مجانية مع كل متجر. الدفع مقدّم سنوياً" if yearly else "يشمل: دومين واستضافة ودعم فني لسنة، وضبط SEO، وتحديثات أمنية مستمرة"
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{css}</style></head><body>
 <div class="bg"></div><div class="frame"></div>
 <div class="wrap">

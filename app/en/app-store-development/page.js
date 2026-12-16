@@ -1,22 +1,10 @@
-import StorePage from "../../StorePage";
+import IntroLanding from "../../IntroLanding";
+import { sitelinkMeta } from "@/lib/sitelinks";
 
 export const dynamic = "force-dynamic";
+// الرابط القديم (المتاجر والتطبيقات) يبقى يعمل ويعرض باقات الموقع التعريفي
+export const metadata = sitelinkMeta("app-store-development", "en");
 
-const TITLE = "Create an online store from 8,500 SAR, no subscriptions | Hassan Developer";
-const DESC = "An online store in three packages from 8,500 SAR, a one-time purchase with no subscriptions: payment and shipping integration, a free year of hosting and support, and a free domain. Business websites start from 4,900 SAR.";
-
-export const metadata = {
-  title: { absolute: TITLE },
-  description: DESC,
-  alternates: {
-    canonical: "/en/app-store-development",
-    languages: { "ar-SA": "/app-store-development", en: "/en/app-store-development", "x-default": "/app-store-development" },
-  },
-  robots: { index: true, follow: true },
-  openGraph: { type: "website", locale: "en_US", url: "/en/app-store-development", title: TITLE, description: DESC, images: ["/images/brand-og.png"] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/images/brand-og.png"] },
-};
-
-export default function AppStoreDevelopmentEn() {
-  return <StorePage lang="en" />;
+export default function Page() {
+  return <IntroLanding lang="en" path="/app-store-development" />;
 }
