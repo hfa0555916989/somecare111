@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { HOME_DESC_EN, HOME_LANDING, HOME_TITLE_AR } from "../lib/home-landing.js";
 
-test("the homepage targets website design, stores and apps, and cybersecurity keeps its own page", () => {
+test("the homepage targets introductory websites only, and cybersecurity keeps its own page", () => {
   const defaults = readFileSync(new URL("../lib/defaults.js", import.meta.url), "utf8");
   assert.match(defaults, /title: "تصميم مواقع وإنشاء متاجر إلكترونية وتطبيقات بأسعار تنافسية/);
   assert.match(defaults, /title: "Website Design, Online Stores and Apps at Competitive Prices/);
@@ -12,10 +12,11 @@ test("the homepage targets website design, stores and apps, and cybersecurity ke
   assert.match(home, /homeAlternates\("ar"\)/);
   const page = readFileSync(new URL("../app/HomePage.js", import.meta.url), "utf8");
   assert.match(page, /<h1><Hl text=\{c\.hero\.title\} \/><\/h1>/);
-  assert.deepEqual(HOME_LANDING.ar.doors.map((d) => d.href), ["/security", "/app-store-development"]);
-  assert.deepEqual(HOME_LANDING.en.doors.map((d) => d.href), ["/security", "/app-store-development"]);
-  assert.match(HOME_TITLE_AR, /تصميم مواقع/);
-  assert.match(HOME_DESC_EN, /online store/);
+  assert.deepEqual(HOME_LANDING.ar.doors.map((d) => d.href), ["/packages", "/works"]);
+  assert.deepEqual(HOME_LANDING.en.doors.map((d) => d.href), ["/packages", "/works"]);
+  assert.match(HOME_TITLE_AR, /تصميم مواقع تعريفية/);
+  assert.match(HOME_DESC_EN, /introductory websites/);
+  assert.doesNotMatch(HOME_DESC_EN, /store|app/i);
   const security = readFileSync(new URL("../app/SecurityPage.js", import.meta.url), "utf8");
   assert.match(security, /SECURITY_KEYWORDS_AR/);
   assert.doesNotMatch(page, /<Security s=\{sec\}/);
@@ -28,7 +29,7 @@ test("ranked urls stay in the nav and sitemap and are not redirected", () => {
   assert.match(nav, /path: "\/security"/);
   assert.match(nav, /path: "\/app-store-development"/);
   assert.match(nav, /path: "\/packages"/);
-  assert.match(sitemap, /SITE_NAV\.flatMap/);
+  assert.match(sitemap, /MENU_NAV\.flatMap/);
   assert.doesNotMatch(config, /source:\s*"\/security"|source:\s*"\/app-store-development"|source:\s*"\/privacy"/);
   const home = readFileSync(new URL("../app/page.js", import.meta.url), "utf8");
   assert.match(home, /homeAlternates\("ar"\)/);

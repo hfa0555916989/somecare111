@@ -27,7 +27,7 @@ test("every package surface links to the packages page with a real button", () =
     "../app/PackageTiers.js",
     "../app/PriceAddendum.js",
     "../app/StorePage.js",
-    "../app/app-store-development/page.js",
+    "../app/IntroLanding.js",
   ]) {
     assert.match(read(file), /AllPackagesButton/, file);
   }

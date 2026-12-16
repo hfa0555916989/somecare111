@@ -13,8 +13,8 @@ import { DEMO_FRAME_LABEL } from "@/lib/demo-media";
 import SbcCertificateBadge from "./SbcCertificateBadge";
 import { DiscountBanner, OfferPrice } from "./OfferPrice";
 
-// ترتيب بطاقات الرئيسية: الموقع التعريفي بجانب المتجر، ثم الموقع الخدمي، ثم البقية
-const HOME_CARD_ORDER = ["website-basic", "store-starter", "service-app-basic"];
+// ترتيب بطاقات الرئيسية: باقتا الموقع التعريفي (عربي، ثم عربي وإنجليزي)
+const HOME_CARD_ORDER = ["website-arabic", "website-bilingual"];
 function orderHomeCards(list = []) {
   const rank = (p) => {
     const i = HOME_CARD_ORDER.indexOf(cardPackageSlug(p));
@@ -26,7 +26,7 @@ import { isBigStorePackage } from "@/lib/big-store";
 import { PackagePoints, packageShowcase } from "./PackagePoints";
 import { DemoCarousel, LazyDemoVideo } from "./StoreShowcase";
 import { SecTag, Terminal, Frame, PackageVisual } from "./CodeParts";
-import { cardPackageSlug, homeCardPoints, packagePath } from "@/lib/service-packages";
+import { SPECIALTY, cardPackageSlug, homeCardPoints, packagePath } from "@/lib/service-packages";
 import AllPackagesButton from "./AllPackagesButton";
 
 // روابط النسختين لجوجل (hreflang)
@@ -58,7 +58,6 @@ export default async function HomePage({ lang }) {
   const work = c.lang === "en" ? PREVIOUS_WORK_COPY.en : PREVIOUS_WORK_COPY.ar;
   const waLink = makeWaLink(c);
   const yt = youtubeId(c.video.url);
-  const store = (c.packages || []).find(isBigStorePackage);
   // ترقيم الأقسام بالترتيب الذي تظهر به
   let no = 0;
   const tag = (path) => <SecTag n={++no} path={path} />;
@@ -76,6 +75,7 @@ export default async function HomePage({ lang }) {
             <div className="hero-text">
               <p className="hero-badge">{c.hero.badge}</p>
               <h1><Hl text={c.hero.title} /></h1>
+              <p className="hero-specialty">{c.lang === "en" ? SPECIALTY.en : SPECIALTY.ar}</p>
               <SbcCertificateBadge lang={c.lang} />
               <p className="lead">{c.hero.subtitle}</p>
               <div className="cta-row">
@@ -166,9 +166,10 @@ export default async function HomePage({ lang }) {
         <section id="addons" className="sec">
           <div className="wrap narrow">
             {tag("addons")}
-            <h2><Hl text={c.lang === "en" ? "Included in every {store package}" : "مشمول في كل باقات {المتجر}"} /></h2>
+            <h2><Hl text={c.titles.addons} /></h2>
+            {c.titles.addonsSub && <p className="sub">{c.titles.addonsSub}</p>}
             <div className="addons">
-              {c.addons.slice(0, 3).map((a, i) => (
+              {c.addons.map((a, i) => (
                 <div key={i} className="addon">
                   {a.icon && <span className="ic-ring"><Icon name={a.icon} size={24} /></span>}
                   <div className="addon-txt">
@@ -181,27 +182,6 @@ export default async function HomePage({ lang }) {
             </div>
           </div>
         </section>
-
-        {/* تجربة المتجر: صور المتجر التجريبي ولوحة التحكم داخل إطار متصفح */}
-        {store && (
-          <section id="store-demo" className="sec">
-            <div className="wrap">
-              {tag("demo")}
-              <div className="demo">
-                <div className="demo-txt">
-                  <h2><Hl text={copy.demo.title} /></h2>
-                  <p className="sub">{copy.demo.text}</p>
-                </div>
-                <div className="demo-vis">
-                  <Frame label={DEMO_FRAME_LABEL}>
-                    <DemoCarousel lang={c.lang} />
-                  </Frame>
-                  <LazyDemoVideo lang={c.lang} />
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
 
         <section id="previous-work" className="sec">
           <div className="wrap">
@@ -343,7 +323,8 @@ export function makeWaLink(c) {
 // قسم «تواصل معنا» (يُستخدم أيضاً في صفحة الأمن السيبراني)
 export function Contact({ c, t, waLink, service, heading = "h2", title }) {
   const sec = c.security || {};
-  const showSecurity = sec.show !== false && !!sec.title;
+  // التخصص في المواقع التعريفية فقط: الأمن السيبراني لا يظهر في نموذج التواصل إلا في صفحته
+  const showSecurity = !!service && sec.show !== false && !!sec.title;
   const H = heading;
   return (
     <section id="contact" className="contact">

@@ -28,6 +28,10 @@ export function packageMeta(slug, lang) {
     ? en
       ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR a year, from the second year (the first year of support is free with every store). ${features.join(", ")}. ${p.response[1]}.`
       : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال سنوياً من السنة الثانية (السنة الأولى من الدعم مجانية مع كل متجر): ${features.join("، ")}. ${p.response[0]}.`
+    : p.included
+    ? en
+      ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR one-time, with free global hosting and 3 revisions after delivery. ${features.slice(0, 4).join(", ")}.`
+      : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة، مع استضافة عالمية مجانية و3 تعديلات بعد التسليم: ${features.slice(0, 4).join("، ")}.`
     : en
     ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR one-time. ${features.slice(0, 4).join(", ")}. Domain, hosting and one year of support included. Delivery: ${p.delivery[1]}.`
     : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة: ${features.slice(0, 4).join("، ")}. يشمل الدومين والاستضافة والدعم الفني لسنة. مدة التسليم: ${p.delivery[0]}.`;
@@ -93,7 +97,7 @@ export default async function PackageDetail({ slug, lang }) {
           {p.cat === "store" && <StoreDiscountStrip lang={L} />}
           {from && (
             <p className="pkd-note pkd-moved" role="note">
-              {en ? "This package is now part of the package below, with the same one-time payment and a free domain, hosting and support for a year." : "هذه الباقة أصبحت ضمن الباقة التالية، بنفس الدفع لمرة واحدة، وبدومين واستضافة ودعم فني مجاناً لسنة."}{" "}
+              {en ? "We now specialize in introductory websites only. This link now shows the package below:" : "نتخصص الآن في المواقع التعريفية فقط، وهذا الرابط يعرض الباقة التالية:"}{" "}
               <a href={packagePath(p, L)}>{title}</a>
             </p>
           )}

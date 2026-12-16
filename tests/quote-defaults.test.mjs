@@ -47,15 +47,15 @@ test("prices are taken from the package records passed in", () => {
   assert.equal(sections[1].price, 2000);
 });
 
-test("the subscription quote keeps the published features and does not call payment free", () => {
-  const store = quotePackageSections({ packages: livePackages, addons: [{ title: "بوابة دفع", price: "مجاناً" }], siteFeatures: [] })[0];
-  for (const feature of SUBSCRIPTION_FEATURES_AR) assert.ok(covers(store.features, feature), feature);
-  for (const shot of DEMO_SHOTS) assert.ok(covers(store.features, shot.caption), shot.caption);
-  assert.ok(!store.features.some((f) => /مجاناً/.test(f) && /دفع|شحن/.test(f)));
-  assert.ok(!store.features.some((f) => /مدى|Apple Pay|STC Pay|تكامل محاسبي/.test(f)));
-  assert.ok(!store.features.some((f) => /(?<!\d)7200(?!\d)/.test(f)));
-  assert.ok(store.features.length <= 120);
-  assert.ok(store.features.length > 8);
+test("the introductory-website quote keeps the published features and claims no store support", () => {
+  const sections = quotePackageSections({ packages: livePackages, addons: [], siteFeatures: [] });
+  assert.deepEqual(sections.map((s) => s.price), [16900, 27900]);
+  for (const s of sections) {
+    assert.ok(covers(s.features, "استضافة عالمية مجانية"));
+    assert.ok(covers(s.features, "3 تعديلات بعد التسليم"));
+    assert.ok(!s.features.some((f) => /متجر|المتجر|مدى|Apple Pay|(?<!\d)7200(?!\d)/.test(f)), s.title);
+    assert.ok(s.features.length > 5 && s.features.length <= 120);
+  }
 });
 
 test("the website line keeps its card and the site feature titles", () => {
@@ -77,7 +77,7 @@ test("saved documents keep every feature the quote page prints", () => {
   const docs = readFileSync(new URL("../lib/docs.js", import.meta.url), "utf8");
   const limit = Number(docs.match(/features: lines\(s\?\.features, (\d+),/)[1]);
   assert.ok(store.features.length <= limit, `${store.features.length} features exceed the save limit ${limit}`);
-  assert.ok(store.features.length > 8);
+  assert.ok(store.features.length > 5);
 });
 
 test("the public quote renders every feature, and print does not hide them", () => {

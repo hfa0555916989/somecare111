@@ -1,13 +1,11 @@
 import { notFound } from "next/navigation";
 import { getContent } from "@/lib/content";
 import { localize } from "@/lib/i18n";
-import { SEO_PAGES, articleJsonLd, getSeoPage } from "@/lib/seo-pages";
+import { SEO_PAGES, SEO_SHOWN, articleJsonLd, getSeoPage } from "@/lib/seo-pages";
 import { SiteHeader, SiteFooter } from "./SiteChrome";
-import { DemoGallery } from "./StoreShowcase";
 import { makeWaLink, WaIcon } from "./HomePage";
 import PriceAddendum from "./PriceAddendum";
 import { StartsFromLinks } from "./PackageTiers";
-import { StoreDiscountStrip } from "./OfferPrice";
 
 function Parts({ parts }) {
   return (
@@ -78,14 +76,13 @@ export default async function SeoArticle({ id }) {
   if (!page) notFound();
   const c = localize(await getContent(), "ar");
   const wa = makeWaLink(c)(page.h1);
-  const related = SEO_PAGES.filter((p) => p.id !== page.id);
+  const related = SEO_PAGES.filter((p) => p.id !== page.id && SEO_SHOWN.has(p.id));
 
   return (
     <>
       <SiteHeader c={c} icon={<WaIcon size={18} />} />
       <main className="article">
         <article className="wrap narrow">
-          {/matjar|online-store|salla/.test(page.id) && <StoreDiscountStrip lang="ar" />}
           <nav className="crumbs" aria-label="مسار التنقل">
             <a href="/">الرئيسية</a>
             {page.kind === "post" && (
@@ -99,7 +96,7 @@ export default async function SeoArticle({ id }) {
           </nav>
           <p className="kicker">{page.kicker}</p>
           <h1>{page.h1}</h1>
-          <DemoGallery lang="ar" />
+          <p className="hero-specialty">متخصصون في المواقع التعريفية — موقعك يعكس هويتك جيداً</p>
           <div className="prose">
             <Blocks blocks={page.blocks} />
             <PriceAddendum lang="ar" />
@@ -107,7 +104,7 @@ export default async function SeoArticle({ id }) {
           </div>
           <p>
             <a className="btn" href={wa} target="_blank" rel="noopener">
-              <WaIcon /> اطلب المتجر (يبدأ من 8,500 ريال)
+              <WaIcon /> اطلب موقعك التعريفي
             </a>
           </p>
           <section className="related">

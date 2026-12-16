@@ -58,7 +58,7 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
   const rows = [
     ...specKeys.map((k) => ({ key: k, label: k, value: (col) => spec(col, k) })),
     ...c.features.map((f) => ({ key: f[i], label: f[i], value: (col) => included(col, f[0]) })),
-    { key: "domain", label: domainLabel, value: domain },
+    ...(cat === "intro" ? [] : [{ key: "domain", label: domainLabel, value: domain }]),
   ];
 
   return (
@@ -95,12 +95,14 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
                 ))}
               </tr>
             ))}
-            <tr>
-              <th scope="row">{domainLabel}</th>
-              {cols.map((col) => (
-                <td key={col.key} className={cls(col)}>{domain(col)}</td>
-              ))}
-            </tr>
+            {cat !== "intro" && (
+              <tr>
+                <th scope="row">{domainLabel}</th>
+                {cols.map((col) => (
+                  <td key={col.key} className={cls(col)}>{domain(col)}</td>
+                ))}
+              </tr>
+            )}
           </tbody>
           <tfoot>
             <tr>
@@ -132,7 +134,7 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
           </article>
         ))}
       </div>
-      <p className="cmp-note">{en ? "Each package includes everything in the one before it." : "كل باقة تشمل كل ما في الباقة التي قبلها."}</p>
+      <p className="cmp-note">{en ? "The Arabic and English package includes everything in the Arabic-only package, plus the English version." : "باقة العربي والإنجليزي تشمل كل ما في باقة العربي فقط، وفوقها النسخة الإنجليزية."}</p>
     </section>
   );
 }

@@ -2,7 +2,7 @@ import { socialLinks } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 import { ui, prefix } from "@/lib/i18n";
 import { e164 } from "@/lib/attribution";
-import { SITE_NAV, navHref, RESERVED_SLUGS } from "@/lib/sitelinks";
+import { MENU_NAV, navHref, RESERVED_SLUGS } from "@/lib/sitelinks";
 import { MobileNav } from "./MobileNav";
 
 const digits = (s) => String(s || "").replace(/\D/g, "");
@@ -66,7 +66,7 @@ export function SiteHeader({ c, icon, altPath = "/" }) {
             closeLabel={t.menuClose}
             navLabel={c.lang === "en" ? "Main" : "القائمة الرئيسية"}
             links={[
-              ...SITE_NAV.map((item) => ({ href: navHref(item, c.lang), label: item.id === "security" && sec.navLabel ? sec.navLabel : (c.lang === "en" ? item.en : item.ar) })),
+              ...MENU_NAV.map((item) => ({ href: navHref(item, c.lang), label: item.id === "security" && sec.navLabel ? sec.navLabel : (c.lang === "en" ? item.en : item.ar) })),
               ...extra.map((p) => ({ href: `${home}/${p.slug}`, label: p.title })),
             ]}
             extra={<ThemeToggle mode={c.theme.mode} label={t.themeToggle} title={t.themeTitle} />}
@@ -116,7 +116,7 @@ export function SiteFooter({ c, waExtra }) {
       <div className="wrap">
         <FooterBrand c={c} />
         <nav className="foot-nav" aria-label={label}>
-          {SITE_NAV.map((item) => (
+          {MENU_NAV.map((item) => (
             <a key={item.id} href={navHref(item, c.lang)}>{item.id === "security" && sec.navLabel ? sec.navLabel : (en ? item.en : item.ar)}</a>
           ))}
         </nav>
