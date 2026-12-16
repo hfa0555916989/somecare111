@@ -51,7 +51,6 @@ export function SiteHeader({ c, icon, altPath = "/" }) {
   const t = ui(c.lang);
   const home = prefix(c.lang) || "";
   const other = c.lang === "en" ? altPath : "/en" + (altPath === "/" ? "" : altPath);
-  const sec = c.security || {};
   const wa = `https://wa.me/${digits(c.contact.whatsapp)}?text=${encodeURIComponent(c.contact.message || "")}`;
   return (
     <>
@@ -66,7 +65,7 @@ export function SiteHeader({ c, icon, altPath = "/" }) {
             closeLabel={t.menuClose}
             navLabel={c.lang === "en" ? "Main" : "القائمة الرئيسية"}
             links={[
-              ...MENU_NAV.map((item) => ({ href: navHref(item, c.lang), label: item.id === "security" && sec.navLabel ? sec.navLabel : (c.lang === "en" ? item.en : item.ar) })),
+              ...MENU_NAV.map((item) => ({ href: navHref(item, c.lang), label: (c.lang === "en" ? item.en : item.ar) })),
               ...extra.map((p) => ({ href: `${home}/${p.slug}`, label: p.title })),
             ]}
             extra={<ThemeToggle mode={c.theme.mode} label={t.themeToggle} title={t.themeTitle} />}
@@ -107,7 +106,6 @@ export function SiteFooter({ c, waExtra }) {
   const links = live(c, "showInFooter").filter((p) => !RESERVED_SLUGS.has(p.slug));
   const home = prefix(c.lang);
   const city = c.footer.city;
-  const sec = c.security || {};
   const en = c.lang === "en";
   const label = en ? "Footer" : "روابط التذييل";
   return (
@@ -117,7 +115,7 @@ export function SiteFooter({ c, waExtra }) {
         <FooterBrand c={c} />
         <nav className="foot-nav" aria-label={label}>
           {MENU_NAV.map((item) => (
-            <a key={item.id} href={navHref(item, c.lang)}>{item.id === "security" && sec.navLabel ? sec.navLabel : (en ? item.en : item.ar)}</a>
+            <a key={item.id} href={navHref(item, c.lang)}>{(en ? item.en : item.ar)}</a>
           ))}
         </nav>
         <SocialRow c={c} />
