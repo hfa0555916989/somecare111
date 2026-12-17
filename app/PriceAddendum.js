@@ -3,12 +3,12 @@ import AllPackagesButton from "./AllPackagesButton";
 
 const ROWS = {
   ar: [
-    { label: "موقع تعريفي عربي وإنجليزي", price: "2,300 ريال", note: "استضافة مجانية، دعم فني سنة مجاني، ضبط SEO، لوحة تحكم، و3 تعديلات بعد التسليم." },
-    { label: "غير مشمول", price: "البريد الرسمي · الاستضافة المحلية · الدومين", note: "المحتوى والهوية: جزئي فقط." },
+    { label: "الباقة الأساسية للشركات", price: "2,300 ريال", note: "موقع رسمي عربي وإنجليزي، لوحة تحكم، استضافة مجانية." },
+    { label: "باقة الشركات الشاملة", price: "65,900 ريال", note: "موقع مخصص بالكامل، 3 تعديلات، بريد رسمي، استضافة محلية ونطاق سعودي (.sa)." },
   ],
   en: [
-    { label: "Arabic + English introductory website", price: "2,300 SAR", note: "Free hosting, one year of free technical support, SEO setup, a dashboard and 3 revisions after delivery." },
-    { label: "Not included", price: "Official email · Local hosting · Domain", note: "Content and identity: partial only." },
+    { label: "Basic company package", price: "2,300 SAR", note: "Official Arabic and English website, dashboard, free hosting." },
+    { label: "Comprehensive company package", price: "65,900 SAR", note: "Fully custom site, 3 revisions, official email, local hosting and a Saudi (.sa) domain." },
   ],
 };
 

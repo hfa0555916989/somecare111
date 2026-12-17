@@ -31,8 +31,8 @@ export function packageMeta(slug, lang) {
       : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال سنوياً من السنة الثانية (السنة الأولى من الدعم مجانية مع كل متجر): ${features.join("، ")}. ${p.response[0]}.`
     : p.included
     ? en
-      ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR one-time, with free global hosting and 3 revisions after delivery. ${features.slice(0, 4).join(", ")}.`
-      : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة، مع استضافة عالمية مجانية و3 تعديلات بعد التسليم: ${features.slice(0, 4).join("، ")}.`
+      ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR one-time. ${features.slice(0, 4).join(", ")}.`
+      : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة: ${features.slice(0, 4).join("، ")}.`
     : en
     ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR one-time. ${features.slice(0, 4).join(", ")}. Domain, hosting and one year of support included. Delivery: ${p.delivery[1]}.`
     : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة: ${features.slice(0, 4).join("، ")}. يشمل الدومين والاستضافة والدعم الفني لسنة. مدة التسليم: ${p.delivery[0]}.`;

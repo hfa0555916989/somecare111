@@ -16,25 +16,27 @@ const COPY = {
   ar: {
     servicesLead: "متخصصون في المواقع التعريفية — موقعك يعكس هويتك جيداً. نبني من الرياض مواقع تعريفية فقط، ونتقنها.",
     worksLead: "مواقع تعريفية حقيقية منشورة وتعمل الآن، افتحها وشاهد الشكل قبل أن تطلب.",
-    packagesLead: "باقة واحدة للموقع التعريفي تُدفع مرة واحدة، والخدمات الإضافية منفصلة عنهما.",
-    blogLead: "مقالات عن تصميم المواقع التعريفية وأسعارها. الموقع التعريفي بـ 2,300 ريال.",
+    packagesLead: "باقتان لموقع الشركات تُدفعان مرة واحدة.",
+    blogLead: "مقالات عن تصميم المواقع التعريفية وأسعارها. الباقة الأساسية 2,300 ريال والشاملة 65,900 ريال.",
     guides: "صفحات الشرح",
     posts: "المقالات",
     ask: "اطلب هذه الخدمة",
     services: [
-      { href: "/packages/website-arabic", title: "موقع تعريفي عربي وإنجليزي", text: "موقع تعريفي احترافي بالعربي والإنجليزي: 2,300 ريال، مع استضافة مجانية ودعم فني سنة مجاني وضبط SEO و3 تعديلات بعد التسليم. البريد الرسمي والاستضافة المحلية والدومين غير مشمولة." },
+      { href: "/packages/website-arabic", title: "الباقة الأساسية للشركات", text: "موقع رسمي للشركات (عربي + إنجليزي) شامل لوحة تحكم واستضافة مجانية: 2,300 ريال." },
+      { href: "/packages/website-comprehensive", title: "باقة الشركات الشاملة", text: "للشركات الكبيرة: موقع رسمي مخصص بالكامل مع لوحة تحكم كاملة وبريد رسمي واستضافة محلية ونطاق سعودي (.sa): 65,900 ريال." },
     ],
   },
   en: {
     servicesLead: "Specialists in introductory websites — a website that truly reflects your identity. From Riyadh, we build introductory websites only, and we do them well.",
     worksLead: "Real introductory websites that are live now. Open them and see the look before you order.",
-    packagesLead: "One introductory website package paid once.",
-    blogLead: "The articles are written in Arabic. An introductory website is 2,300 SAR.",
+    packagesLead: "Two company website packages paid once.",
+    blogLead: "The articles are written in Arabic. Basic is 2,300 SAR and Comprehensive is 65,900 SAR.",
     guides: "Guides",
     posts: "Articles",
     ask: "Ask about this service",
     services: [
-      { href: "/en/packages/website-arabic", title: "Arabic + English introductory website", text: "A professional Arabic and English introductory website: 2,300 SAR, with free hosting, one year of free technical support, SEO setup and 3 revisions after delivery. Official email, local hosting and a domain are not included." },
+      { href: "/en/packages/website-arabic", title: "Basic company package", text: "An official company website (Arabic + English) with a dashboard and free hosting: 2,300 SAR." },
+      { href: "/en/packages/website-comprehensive", title: "Comprehensive company package", text: "For large companies: a fully custom official website with a full dashboard, official email, local hosting and a Saudi (.sa) domain: 65,900 SAR." },
     ],
   },
 };
