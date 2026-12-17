@@ -7,15 +7,27 @@ import { isDiscountable } from "../lib/discounts.js";
 
 const company = packageForDoc("website-companies");
 
-test("only one introductory-website package is offered: 2,300", () => {
-  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price, p.ar]), [["website-arabic", 2300, "عربي وإنجليزي"]]);
-  const p = SERVICE_PACKAGES[0];
-  assert.equal(p.hosting[0], "استضافة مجانية");
-  assert.equal(p.revisions[0], "3 تعديلات بعد التسليم");
-  assert.equal(p.support[0], "دعم فني مجاني لمدة سنة");
+test("only two company-website packages are offered: 2,300 and 65,900", () => {
+  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-arabic", 2300], ["website-comprehensive", 65900]]);
+  const [basic, full] = SERVICE_PACKAGES;
+  assert.equal(basic.hosting[0], "استضافة مجانية");
+  assert.deepEqual(basic.cardFeatures.ar, [
+    "موقع رسمي للشركات (عربي + إنجليزي)",
+    "شامل لوحة تحكم لإدارة الموقع",
+    "استضافة مجانية",
+    "تسليم أولي خلال ساعات بعد استلام المحتوى",
+    "زر طلب مباشر عبر الواتساب",
+  ]);
+  assert.deepEqual(full.cardFeatures.ar, [
+    "موقع رسمي مخصص بالكامل (عربي + إنجليزي) مع 3 تعديلات بعد التسليم",
+    "لوحة تحكم كاملة للموقع",
+    "بريد إلكتروني رسمي لشركتك",
+    "استضافة محلية ونطاق سعودي (.sa)",
+    "زر طلب استشارة / حجز مباشر عبر الواتساب",
+  ]);
+  assert.equal(basic.cardFeatures.en.length, 5);
+  assert.equal(full.cardFeatures.en.length, 5);
   assert.deepEqual(INTRO_ADDONS, []);
-  const all = [...p.included.ar, ...p.notIncluded.ar].join(" ");
-  assert.match(all, /البريد الإلكتروني الرسمي غير مشمول/);
 });
 
 test("company package is annual, 32,000, and not discountable", () => {
