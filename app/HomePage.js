@@ -14,7 +14,7 @@ import SbcCertificateBadge from "./SbcCertificateBadge";
 import { DiscountBanner, OfferPrice } from "./OfferPrice";
 
 // ترتيب بطاقات الرئيسية: باقتا الموقع التعريفي (عربي، ثم عربي وإنجليزي)
-const HOME_CARD_ORDER = ["website-arabic", "website-bilingual"];
+const HOME_CARD_ORDER = ["website-arabic"];
 function orderHomeCards(list = []) {
   const rank = (p) => {
     const i = HOME_CARD_ORDER.indexOf(cardPackageSlug(p));
@@ -161,7 +161,7 @@ export default async function HomePage({ lang }) {
           </div>
         </section>
 
-        <section id="addons" className="sec">
+        {c.addons?.length > 0 && <section id="addons" className="sec">
           <div className="wrap narrow">
             {tag("addons")}
             <h2><Hl text={c.titles.addons} /></h2>
@@ -179,7 +179,7 @@ export default async function HomePage({ lang }) {
               ))}
             </div>
           </div>
-        </section>
+        </section>}
 
         <section id="previous-work" className="sec">
           <div className="wrap">

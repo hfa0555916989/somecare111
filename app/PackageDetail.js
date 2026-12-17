@@ -92,7 +92,7 @@ export default async function PackageDetail({ slug, lang }) {
 
   // تصميم Lumen (رخصة MIT، انظر app/lumen/vendor/LICENSE)
   const LC = lumenCopy(c.lang).page;
-  const level = p.slug === "website-bilingual" ? 1 : 0;
+  const level = 0;
   return (
     <LumenShell c={c} altPath={"/packages/" + (from || p.slug)} page="package">
       <section className="lm-page-hero" data-gl>

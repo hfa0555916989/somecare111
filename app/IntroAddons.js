@@ -5,6 +5,7 @@ import { Icon } from "./Icons";
 export default function IntroAddons({ lang = "ar", heading = "h2" }) {
   const en = lang === "en";
   const H = heading;
+  if (!INTRO_ADDONS.length) return null;
   return (
     <section className="tiers intro-addons" id="addons">
       <H className="sec-h3">{en ? "Add-on services" : "خدمات إضافية"}</H>

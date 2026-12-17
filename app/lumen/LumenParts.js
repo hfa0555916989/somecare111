@@ -88,8 +88,6 @@ export function LumenFooter({ c }) {
           <div><h5>{F.site}</h5><ul>{navLinks(c.lang).map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul></div>
           <div><h5>{F.packages}</h5><ul>
             <li><a href={packagePath(PKG_AR, c.lang)}>{en ? PKG_AR.title[1] : PKG_AR.title[0]}</a></li>
-            <li><a href={packagePath(PKG_BI, c.lang)}>{en ? PKG_BI.title[1] : PKG_BI.title[0]}</a></li>
-            <li><a href={p + "/packages#addons"}>{F.addons}</a></li>
           </ul></div>
           <div><h5>{F.contact}</h5><ul>
             <li><a href={wa} target="_blank" rel="noopener">{F.wa}</a></li>
@@ -136,9 +134,7 @@ export function LumenPricing({ c, active = 0 }) {
   const P = L.pricing;
   const en = c.lang === "en";
   const wa = waLinkOf(c);
-  const email = addon("official-email"), local = addon("local-hosting-sa-domain"), dash = addon("site-dashboard"), content = addon("content-identity");
-  const nm = (a) => (en ? a.en : a.ar), ds = (a) => (en ? a.descEn : a.descAr);
-  const pk = [PKG_AR, PKG_BI];
+    const pk = [PKG_AR];
   return (
     <section className="lm-pricing lm-solid" id="pricing">
       <span id="addons" className="lm-anchor" aria-hidden="true" />
@@ -146,49 +142,23 @@ export function LumenPricing({ c, active = 0 }) {
         <div className="lm-sec-head lm-center">
           <span className="lm-eyebrow">{P.eyebrow}</span>
           <h2 className="lm-h2" data-split><Em text={P.title} /></h2>
-          <div className="lm-toggle" id="lm-billing" role="group" aria-label={P.pkgName} data-active={active}>
-            <span className="lm-knob" />
-            {P.toggle.map((t, i) => (
-              <button key={t} type="button" className={i === active ? "act" : ""} data-period={i} aria-pressed={i === active}>{t}</button>
-            ))}
-          </div>
         </div>
         <div className="lm-plans" data-reveal>
-          <article className="lm-plan">
-            <h3>{P.leftName}</h3>
-            <p className="lm-desc">{P.leftDesc}</p>
-            <div className="lm-price"><b>{fmt(email.price)}</b><small>{P.leftUnit}</small></div>
-            <ul>
-              <li><Check /><span><strong>{nm(email)}</strong> · {fmt(email.price)}<br /><small>{ds(email)}</small></span></li>
-              <li><Check /><span><strong>{nm(local)}</strong> · {fmt(local.price)}<br /><small>{ds(local)}</small></span></li>
-            </ul>
-            <a href={wa(P.leftName)} target="_blank" rel="noopener" className="lm-btn lm-btn-ghost">{P.ask}</a>
-          </article>
           <article className="lm-plan lm-featured" data-plan>
             <h3>{P.pkgName} <span>{P.pkgBadge}</span></h3>
-            {P.descs.map((d, i) => <p key={i} className="lm-desc" data-show={i} hidden={i !== active}>{d}</p>)}
-            <div className="lm-price"><b data-m={PKG_AR.price} data-y={PKG_BI.price}>{fmt(pk[active].price)}</b><small>{P.once}</small></div>
+            {P.descs.map((d, i) => <p key={i} className="lm-desc" data-show={i} >{d}</p>)}
+            <div className="lm-price"><b data-m={PKG_AR.price} data-y={PKG_AR.price}>{fmt(PKG_AR.price)}</b><small>{P.once}</small></div>
             <ul>
               {INTRO_FEATURES.map(([lvl, ar, enT]) => (
-                <li key={ar} data-level={lvl} hidden={lvl > active}><Check />{en ? enT : ar}</li>
+                <li key={ar} data-level={lvl} ><Check />{en ? enT : ar}</li>
               ))}
             </ul>
             {pk.map((p, i) => (
-              <div key={p.slug} className="lm-plan-ctas" data-show={i} hidden={i !== active}>
+              <div key={p.slug} className="lm-plan-ctas" data-show={i} >
                 <a href={wa(en ? p.title[1] : p.title[0])} target="_blank" rel="noopener" className="lm-btn lm-btn-primary lm-magnetic"><WaIcon />{P.order}</a>
                 <a href={packagePath(p, c.lang)} className="lm-plan-link">{P.details} <Arrow /></a>
               </div>
             ))}
-          </article>
-          <article className="lm-plan">
-            <h3>{P.rightName}</h3>
-            <p className="lm-desc">{P.rightDesc}</p>
-            <div className="lm-price"><b>{fmt(dash.price)}</b><small>{P.rightUnit}</small></div>
-            <ul>
-              <li><Check /><span><strong>{nm(dash)}</strong> · {fmt(dash.price)}<br /><small>{ds(dash)}</small></span></li>
-              <li><Minus /><span><strong>{nm(content)}</strong> · {en ? content.priceEn : content.priceAr}<br /><small>{ds(content)}</small></span></li>
-            </ul>
-            <a href={wa(P.rightName)} target="_blank" rel="noopener" className="lm-btn lm-btn-ghost">{P.ask}</a>
           </article>
         </div>
         <p className="lm-plans-note">{P.note}</p>

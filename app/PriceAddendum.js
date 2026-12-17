@@ -3,14 +3,12 @@ import AllPackagesButton from "./AllPackagesButton";
 
 const ROWS = {
   ar: [
-    { label: "موقع تعريفي عربي فقط", price: "16,900 ريال", note: "استضافة عالمية مجانية، و3 تعديلات بعد التسليم." },
-    { label: "موقع تعريفي عربي وإنجليزي", price: "27,900 ريال", note: "استضافة عالمية مجانية، و3 تعديلات بعد التسليم." },
-    { label: "خدمات إضافية منفصلة", price: "بريد رسمي 12,000 · استضافة محلية ودومين سعودي 12,000 · لوحة تحكم 14,000 ريال", note: "المحتوى والهوية: جزئي فقط." },
+    { label: "موقع تعريفي عربي وإنجليزي", price: "2,300 ريال", note: "استضافة مجانية، دعم فني سنة مجاني، ضبط SEO، لوحة تحكم، و3 تعديلات بعد التسليم." },
+    { label: "غير مشمول", price: "البريد الرسمي · الاستضافة المحلية · الدومين", note: "المحتوى والهوية: جزئي فقط." },
   ],
   en: [
-    { label: "Arabic-only introductory website", price: "16,900 SAR", note: "Free global hosting and 3 revisions after delivery." },
-    { label: "Arabic + English introductory website", price: "27,900 SAR", note: "Free global hosting and 3 revisions after delivery." },
-    { label: "Separate add-ons", price: "Official email 12,000 · Local hosting and Saudi domain 12,000 · Dashboard 14,000 SAR", note: "Content and identity: partial only." },
+    { label: "Arabic + English introductory website", price: "2,300 SAR", note: "Free hosting, one year of free technical support, SEO setup, a dashboard and 3 revisions after delivery." },
+    { label: "Not included", price: "Official email · Local hosting · Domain", note: "Content and identity: partial only." },
   ],
 };
 
