@@ -7,9 +7,12 @@ import { isDiscountable } from "../lib/discounts.js";
 
 const company = packageForDoc("website-companies");
 
-test("only two company-website packages are offered: 2,300 and 65,900", () => {
-  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-arabic", 2300], ["website-comprehensive", 65900]]);
-  const [basic, full] = SERVICE_PACKAGES;
+test("three company-website packages are offered: 2,300, 9,900 and 65,900", () => {
+  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-arabic", 2300], ["website-professional", 9900], ["website-comprehensive", 65900]]);
+  const [basic, pro, full] = SERVICE_PACKAGES;
+  assert.equal(pro.cardFeatures.ar.length, 5);
+  assert.equal(pro.cardFeatures.en.length, 5);
+  assert.ok(pro.cardFeatures.ar.includes("دعم فني مجاني لمدة سنة"));
   assert.equal(basic.hosting[0], "استضافة مجانية");
   assert.deepEqual(basic.cardFeatures.ar, [
     "موقع رسمي للشركات (عربي + إنجليزي)",
