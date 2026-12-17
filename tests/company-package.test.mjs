@@ -7,16 +7,15 @@ import { isDiscountable } from "../lib/discounts.js";
 
 const company = packageForDoc("website-companies");
 
-test("only the two introductory-website packages are offered: 16,900 / 27,900", () => {
-  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price, p.ar]), [
-    ["website-arabic", 16900, "عربي فقط"],
-    ["website-bilingual", 27900, "عربي وإنجليزي"],
-  ]);
-  for (const p of SERVICE_PACKAGES) {
-    assert.equal(p.hosting[0], "استضافة عالمية مجانية");
-    assert.equal(p.revisions[0], "3 تعديلات بعد التسليم");
-  }
-  assert.deepEqual(INTRO_ADDONS.map((a) => a.price), [12000, 12000, 14000, null]);
+test("only one introductory-website package is offered: 2,300", () => {
+  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price, p.ar]), [["website-arabic", 2300, "عربي وإنجليزي"]]);
+  const p = SERVICE_PACKAGES[0];
+  assert.equal(p.hosting[0], "استضافة مجانية");
+  assert.equal(p.revisions[0], "3 تعديلات بعد التسليم");
+  assert.equal(p.support[0], "دعم فني مجاني لمدة سنة");
+  assert.deepEqual(INTRO_ADDONS, []);
+  const all = [...p.included.ar, ...p.notIncluded.ar].join(" ");
+  assert.match(all, /البريد الإلكتروني الرسمي غير مشمول/);
 });
 
 test("company package is annual, 32,000, and not discountable", () => {

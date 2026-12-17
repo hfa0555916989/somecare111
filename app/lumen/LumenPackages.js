@@ -6,7 +6,6 @@ import { getContent } from "@/lib/content";
 import { localize, prefix } from "@/lib/i18n";
 import { siteUrl } from "@/lib/defaults";
 import { breadcrumbJsonLd, navItem } from "@/lib/sitelinks";
-import { INTRO_ADDONS, addonPriceLabel } from "@/lib/service-packages";
 import { lumenCopy } from "@/lib/lumen-copy";
 import SbcCertificateBadge from "../SbcCertificateBadge";
 import { LumenShell, LumenPricing, LumenFaq, LumenCta, Em, faqJsonLd, waLinkOf } from "./LumenParts";
@@ -47,23 +46,6 @@ export default async function LumenPackages({ lang }) {
         </div>
       </section>
       <LumenPricing c={c} />
-      <section className="lm-features lm-solid lm-alt" id="addons-list">
-        <div className="lm-wrap">
-          <div className="lm-sec-head lm-split">
-            <h2 className="lm-h2" data-split><Em text={L.page.addonsTitle} /></h2>
-            <p className="lm-lead" data-reveal-one>{L.page.addonsLead}</p>
-          </div>
-          <div className="lm-bento lm-addon-grid" data-reveal>
-            {INTRO_ADDONS.map((a) => (
-              <article key={a.id} className="lm-cell lm-spot lm-s3">
-                <span className="lm-addon-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[a.icon]}</svg></span>
-                <div className="lm-addon-price">{addonPriceLabel(a, c.lang)}</div>
-                <div className="lm-txt"><h3>{en ? a.en : a.ar}</h3><p>{en ? a.descEn : a.descAr}</p></div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
       <LumenFaq c={c} />
       <LumenCta c={c} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, faqJsonLd(c)]).replace(/</g, "\\u003c") }} />

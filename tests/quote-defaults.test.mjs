@@ -49,9 +49,9 @@ test("prices are taken from the package records passed in", () => {
 
 test("the introductory-website quote keeps the published features and claims no store support", () => {
   const sections = quotePackageSections({ packages: livePackages, addons: [], siteFeatures: [] });
-  assert.deepEqual(sections.map((s) => s.price), [16900, 27900]);
+  assert.deepEqual(sections.map((s) => s.price), [2300]);
   for (const s of sections) {
-    assert.ok(covers(s.features, "استضافة عالمية مجانية"));
+    assert.ok(covers(s.features, "استضافة مجانية"));
     assert.ok(covers(s.features, "3 تعديلات بعد التسليم"));
     assert.ok(!s.features.some((f) => /متجر|المتجر|مدى|Apple Pay|(?<!\d)7200(?!\d)/.test(f)), s.title);
     assert.ok(s.features.length > 5 && s.features.length <= 120);
@@ -88,7 +88,7 @@ test("the public quote renders every feature, and print does not hide them", () 
   assert.doesNotMatch(css, /\.feats\{[^}]*display:\s*none/);
 });
 
-const [subscription, purchase] = livePackages;
+const [subscription, purchase = subscription] = livePackages;
 const clientText = (q) => JSON.stringify([q.title, q.intro, q.sections, q.recurring, q.support]);
 
 test("a subscription quote bills the setup and the first month, never the purchase", () => {
