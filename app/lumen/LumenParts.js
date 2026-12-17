@@ -9,7 +9,7 @@ import { prefix } from "@/lib/i18n";
 import { MENU_NAV, navHref } from "@/lib/sitelinks";
 import { PREVIOUS_WORK } from "@/lib/previous-work";
 import { packagePath } from "@/lib/service-packages";
-import { lumenCopy, fmt, PKG_AR, PKG_BI, SBC_NO } from "@/lib/lumen-copy";
+import { lumenCopy, fmt, PKG_AR, PKG_PRO, PKG_BI, SBC_NO } from "@/lib/lumen-copy";
 import { FloatingButtons } from "../SiteChrome";
 import LumenMotion from "./LumenMotion";
 
@@ -88,6 +88,7 @@ export function LumenFooter({ c }) {
           <div><h5>{F.site}</h5><ul>{navLinks(c.lang).map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul></div>
           <div><h5>{F.packages}</h5><ul>
             <li><a href={packagePath(PKG_AR, c.lang)}>{en ? PKG_AR.title[1] : PKG_AR.title[0]}</a></li>
+            <li><a href={packagePath(PKG_PRO, c.lang)}>{en ? PKG_PRO.title[1] : PKG_PRO.title[0]}</a></li>
             <li><a href={packagePath(PKG_BI, c.lang)}>{en ? PKG_BI.title[1] : PKG_BI.title[0]}</a></li>
           </ul></div>
           <div><h5>{F.contact}</h5><ul>
@@ -135,7 +136,7 @@ export function LumenPricing({ c, active = 0 }) {
   const P = L.pricing;
   const en = c.lang === "en";
   const wa = waLinkOf(c);
-    const pk = [PKG_AR, PKG_BI];
+    const pk = [PKG_AR, PKG_PRO, PKG_BI];
   return (
     <section className="lm-pricing lm-solid" id="pricing">
       <span id="addons" className="lm-anchor" aria-hidden="true" />
@@ -144,17 +145,17 @@ export function LumenPricing({ c, active = 0 }) {
           <span className="lm-eyebrow">{P.eyebrow}</span>
           <h2 className="lm-h2" data-split><Em text={P.title} /></h2>
         </div>
-        <div className="lm-plans lm-plans-two" data-reveal>
+        <div className="lm-plans" data-reveal>
           {pk.map((p) => (
             <article key={p.slug} className={"lm-plan" + (p.featured ? " lm-featured" : "")}>
               <h3>{en ? p.title[1] : p.title[0]}{p.featured && <span>{P.pkgBadge}</span>}</h3>
-              <p className="lm-desc">{P.descs[p.level]}</p>
+              <p className="lm-desc">{P.descs[pk.indexOf(p)]}</p>
               <div className="lm-price"><b>{fmt(p.price)}</b><small>{P.once}</small></div>
               <ul>
                 {p.cardFeatures[en ? "en" : "ar"].map((f) => <li key={f}><Check />{f}</li>)}
               </ul>
               <div className="lm-plan-ctas">
-                <a href={wa(en ? p.title[1] : p.title[0])} target="_blank" rel="noopener" className="lm-btn lm-btn-primary lm-magnetic"><WaIcon />{p.level === 1 ? P.consult : P.order}</a>
+                <a href={wa(en ? p.title[1] : p.title[0])} target="_blank" rel="noopener" className="lm-btn lm-btn-primary lm-magnetic"><WaIcon />{p.slug === "website-comprehensive" ? P.consult : P.order}</a>
                 <a href={packagePath(p, c.lang)} className="lm-plan-link">{P.details} <Arrow /></a>
               </div>
             </article>
