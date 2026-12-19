@@ -27,10 +27,9 @@
 .lm .lm-quote-items svg{width:14px;height:14px;color:var(--accent-2);flex:none}
 .lm .lm-table .lm-tr{grid-template-columns:2fr 1fr .8fr}
 .lm .lm-mock-side a{cursor:default}
-/* placeholders waiting for Hassan */
-.lm .lm-ph,.lm .lm-ph-card p{color:var(--accent-2);border:1px dashed rgb(212 168 75/.5);border-radius:10px;padding:10px 12px;background:rgb(212 168 75/.06)}
-.lm .lm-ph-avatar{width:38px;height:38px;border-radius:50%;border:1px dashed rgb(212 168 75/.5);flex:none}
-.lm .lm-placeholder-stat b{color:var(--fg-30)}
+/* four stats, three items */
+.lm .lm-stat-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.lm .lm-stat-grid>div:nth-child(3){grid-column:1 / -1}}
 /* steps */
 .lm .lm-stack-card:nth-child(4){top:164px}
 .lm .lm-stack-card .lm-idx code{font-family:var(--mono);font-size:12px;color:var(--fg-50)}
