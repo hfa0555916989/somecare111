@@ -1,18 +1,16 @@
-// بطاقة الأسعار الحالية: باقتا الموقع التعريفي فقط، والخدمات الإضافية منفصلة.
+// بطاقة الأسعار الحالية: باقات الموقع التعريفي الخمس، والخدمات الإضافية منفصلة.
 import AllPackagesButton from "./AllPackagesButton";
+import { SERVICE_PACKAGES } from "@/lib/service-packages";
 
-const ROWS = {
-  ar: [
-    { label: "الباقة الأساسية للشركات", price: "2,300 ريال", note: "موقع رسمي عربي وإنجليزي، لوحة تحكم، استضافة مجانية." },
-    { label: "الباقة الاحترافية للشركات", price: "9,900 ريال", note: "تصميم مخصص، SEO، دعم فني سنة، 3 تعديلات." },
-    { label: "باقة الشركات الشاملة", price: "65,900 ريال", note: "موقع مخصص بالكامل، 3 تعديلات، بريد رسمي، استضافة محلية ونطاق سعودي (.sa)." },
-  ],
-  en: [
-    { label: "Basic company package", price: "2,300 SAR", note: "Official Arabic and English website, dashboard, free hosting." },
-    { label: "Professional company package", price: "9,900 SAR", note: "Custom design, SEO, one year of support, 3 revisions." },
-    { label: "Comprehensive company package", price: "65,900 SAR", note: "Fully custom site, 3 revisions, official email, local hosting and a Saudi (.sa) domain." },
-  ],
+const NOTES = {
+  "website-arabic": ["موقع عربي، لوحة تحكم، استضافة مجانية.", "Arabic website, dashboard, free hosting."],
+  "website-business": ["عربي وإنجليزي، SEO، نموذج تواصل وخرائط.", "Arabic and English, SEO, contact form and maps."],
+  "website-professional": ["تصميم مخصص، دعم فني سنة، 3 تعديلات.", "Custom design, one year of support, 3 revisions."],
+  "website-integrated": ["بريد رسمي، استضافة محلية ونطاق سعودي (.sa).", "Official email, local hosting and a Saudi (.sa) domain."],
+  "website-comprehensive": ["خصائص متقدمة، تصميم من الصفر، 20 تعديلاً على التصميم.", "Advanced features, a design from scratch, 20 design revisions."],
 };
+const row = (p, en) => ({ label: p.title[en ? 1 : 0], price: p.price.toLocaleString("en-US") + (en ? " SAR" : " ريال"), note: NOTES[p.slug][en ? 1 : 0] });
+const ROWS = { ar: SERVICE_PACKAGES.map((p) => row(p, false)), en: SERVICE_PACKAGES.map((p) => row(p, true)) };
 
 export default function PriceAddendum({ lang = "ar" }) {
   const en = lang === "en";

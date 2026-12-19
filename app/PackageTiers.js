@@ -105,8 +105,8 @@ export default function PackageTiers({ lang, only, title, lead, strip = true, al
       <p className="sub">
         {lead ||
           (en
-            ? "Basic for 2,300 SAR, Professional for 9,900 SAR and Comprehensive for 65,900 SAR. Open any package to see its full specifications."
-            : "الأساسية بـ 2,300 ريال، والاحترافية بـ 9,900 ريال، والشاملة بـ 65,900 ريال. افتح أي باقة لترى مواصفاتها الكاملة.")}
+            ? "Five packages from 2,300 to 65,900 SAR. Open any package to see its full specifications."
+            : "خمس باقات من 2,300 إلى 65,900 ريال. افتح أي باقة لترى مواصفاتها الكاملة.")}
       </p>
       {cats.map((c) => (
         <TierGroup key={c.id} cat={c.id} lang={lang} heading="h3" strip={strip} allLink={allLink} />
@@ -122,7 +122,7 @@ export function StartsFromLinks({ lang, cats = ["intro"] }) {
   return (
     <ul className="tier-links">
       <li>
-        <a href={base + "#tiers-intro"}>{en ? "Company website: Basic 2,300 SAR, Professional 9,900 SAR, Comprehensive 65,900 SAR" : "موقع الشركات: الأساسية 2,300 ريال، والشاملة 65,900 ريال"}</a>
+        <a href={base + "#tiers-intro"}>{en ? "Website: five packages from 2,300 to 65,900 SAR" : "الموقع التعريفي: خمس باقات من 2,300 إلى 65,900 ريال"}</a>
       </li>
       <li>
         <a href={base + "#addons"}>{en ? "Add-on services (separate from the packages)" : "الخدمات الإضافية (منفصلة عن الباقات)"}</a>
