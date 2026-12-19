@@ -227,9 +227,7 @@ function Stats({ L }) {
     <section className="lm-stats lm-solid lm-alt">
       <div className="lm-giant" aria-hidden="true" data-speed="0.6">{S.giant}</div>
       <div className="lm-wrap lm-stat-grid" data-reveal>
-        {S.items.map((it, i) => it.placeholder ? (
-          <div key={i} className="lm-placeholder-stat"><b>—</b><p className="lm-ph">{it.placeholder}</p></div>
-        ) : (
+        {S.items.map((it, i) => (
           <div key={i}><b><span data-count={it.n}>{it.n}</span></b><p>{it.p}</p></div>
         ))}
       </div>
@@ -303,34 +301,6 @@ function Steps({ c, L }) {
               </div>
               <StepVisual i={i} L={L} />
             </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Voices({ L }) {
-  const V = L.voices;
-  const card = (k, big, hidden) => (
-    <figure key={k} className={"lm-quote lm-ph-card" + (big ? " lm-big" : "")} aria-hidden={hidden || undefined}>
-      <p>{V.placeholder}</p>
-      <footer><span className="lm-ph-avatar" aria-hidden="true" /><div>{V.who}<span>{V.role}</span></div></footer>
-    </figure>
-  );
-  return (
-    <section className="lm-voices lm-solid lm-alt">
-      <div className="lm-wrap">
-        <div className="lm-sec-head lm-center">
-          <span className="lm-eyebrow">{V.eyebrow}</span>
-          <h2 className="lm-h2" data-split><Em text={V.title} /></h2>
-        </div>
-        <div className="lm-cols" id="lm-cols">
-          {[0, 1, 2].map((col) => (
-            <div key={col} className="lm-col"><div className="lm-col-track">
-              {[0, 1, 2].map((r) => card(col + "-" + r, r === col))}
-              {[0, 1, 2].map((r) => card("d" + col + "-" + r, r === col, true))}
-            </div></div>
           ))}
         </div>
       </div>
