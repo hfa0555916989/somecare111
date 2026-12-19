@@ -3,7 +3,7 @@ import AllPackagesButton from "./AllPackagesButton";
 import { SERVICE_PACKAGES } from "@/lib/service-packages";
 
 const NOTES = {
-  "website-arabic": ["موقع عربي مع SEO، لوحة تحكم، استضافة مجانية.", "Arabic website with SEO, dashboard, free hosting."],
+  "website-arabic": ["موقع عربي مع SEO، لوحة تحكم، استضافة ودومين مجانيين لأول سنة.", "Arabic website with SEO, dashboard, free hosting and domain for the first year."],
   "website-business": ["عربي وإنجليزي، نموذج تواصل وخرائط.", "Arabic and English, contact form and maps."],
   "website-professional": ["إدارة المحتوى والهوية، مقالات، تصميم مخصص، 3 تعديلات.", "Content and identity dashboard, articles, custom design, 3 revisions."],
   "website-integrated": ["بريد داخلي، صلاحيات موظفين، دعم فني سنة.", "Internal email, staff permissions, one year of support."],

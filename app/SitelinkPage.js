@@ -22,7 +22,7 @@ const COPY = {
     posts: "المقالات",
     ask: "اطلب هذه الخدمة",
     services: [
-      { href: "/packages/website-arabic", title: "الباقة الأساسية", text: "موقع رسمي باللغة العربية مع SEO ولوحة تحكم واستضافة مجانية وزر واتساب: 1,500 ريال." },
+      { href: "/packages/website-arabic", title: "الباقة الأساسية", text: "موقع رسمي باللغة العربية مع SEO ولوحة تحكم واستضافة ودومين مجانيين لأول سنة وزر واتساب: 1,500 ريال." },
       { href: "/packages/website-business", title: "باقة الأعمال", text: "كل الأساسية مع الإنجليزية ونموذج تواصل وخرائط: 2,300 ريال." },
       { href: "/packages/website-professional", title: "الباقة الاحترافية", text: "لوحة تحكم كاملة للمحتوى والهوية وصفحات المقالات وتصميم مخصص: 3,900 ريال." },
       { href: "/packages/website-integrated", title: "الباقة المتكاملة", text: "كل الاحترافية مع بريد داخلي وصلاحيات موظفين ودعم فني سنة: 4,800 ريال." },
@@ -37,7 +37,7 @@ const COPY = {
     posts: "Articles",
     ask: "Ask about this service",
     services: [
-      { href: "/en/packages/website-arabic", title: "Basic package", text: "An official website in Arabic with SEO, a dashboard, free hosting and a WhatsApp button: 1,500 SAR." },
+      { href: "/en/packages/website-arabic", title: "Basic package", text: "An official website in Arabic with SEO, a dashboard, free hosting, a free domain for the first year and a WhatsApp button: 1,500 SAR." },
       { href: "/en/packages/website-business", title: "Business package", text: "Everything in Basic plus English, a contact form and maps: 2,300 SAR." },
       { href: "/en/packages/website-professional", title: "Professional package", text: "A full content and identity dashboard, articles pages and a custom design: 3,900 SAR." },
       { href: "/en/packages/website-integrated", title: "Complete package", text: "Everything in Professional plus internal email, staff permissions and one year of support: 4,800 SAR." },
