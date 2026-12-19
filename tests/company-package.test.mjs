@@ -7,29 +7,29 @@ import { isDiscountable } from "../lib/discounts.js";
 
 const company = packageForDoc("website-companies");
 
-test("three company-website packages are offered: 2,300, 9,900 and 65,900", () => {
-  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-arabic", 2300], ["website-professional", 9900], ["website-comprehensive", 65900]]);
-  const [basic, pro, full] = SERVICE_PACKAGES;
-  assert.equal(pro.cardFeatures.ar.length, 5);
-  assert.equal(pro.cardFeatures.en.length, 5);
-  assert.ok(pro.cardFeatures.ar.includes("دعم فني مجاني لمدة سنة"));
-  assert.equal(basic.hosting[0], "استضافة مجانية");
+test("five website packages are offered: 2,300, 3,900, 4,800, 6,500 and 65,900", () => {
+  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-arabic", 2300], ["website-business", 3900], ["website-professional", 4800], ["website-integrated", 6500], ["website-comprehensive", 65900]]);
+  const [basic, business, pro, complete, full] = SERVICE_PACKAGES;
+  assert.equal(pro.featured, true);
+  assert.equal(SERVICE_PACKAGES.filter((p) => p.featured).length, 1);
   assert.deepEqual(basic.cardFeatures.ar, [
-    "موقع رسمي للشركات (عربي + إنجليزي)",
-    "شامل لوحة تحكم لإدارة الموقع",
+    "موقع رسمي باللغة العربية",
+    "لوحة تحكم لإدارة الموقع",
     "استضافة مجانية",
+    "زر واتساب للتواصل المباشر",
     "تسليم أولي خلال ساعات بعد استلام المحتوى",
-    "زر طلب مباشر عبر الواتساب",
   ]);
-  assert.deepEqual(full.cardFeatures.ar, [
-    "موقع رسمي مخصص بالكامل (عربي + إنجليزي) مع 3 تعديلات بعد التسليم",
-    "لوحة تحكم كاملة للموقع",
-    "بريد إلكتروني رسمي لشركتك",
-    "استضافة محلية ونطاق سعودي (.sa)",
-    "زر طلب استشارة / حجز مباشر عبر الواتساب",
-  ]);
-  assert.equal(basic.cardFeatures.en.length, 5);
-  assert.equal(full.cardFeatures.en.length, 5);
+  assert.equal(basic.hosting[0], "استضافة مجانية");
+  assert.equal(basic.languages[0], "عربي فقط");
+  assert.ok(business.cardFeatures.ar.includes("ضبط SEO وربط قوقل"));
+  assert.ok(pro.cardFeatures.ar.includes("دعم فني مجاني لمدة سنة"));
+  assert.ok(pro.cardFeatures.ar.includes("3 تعديلات بعد التسليم"));
+  assert.ok(complete.cardFeatures.ar.some((f) => /بريد إلكتروني رسمي داخل لوحة التحكم/.test(f)));
+  assert.ok(complete.cardFeatures.ar.some((f) => /استضافة محلية ونطاق سعودي/.test(f)));
+  assert.ok(full.cardFeatures.ar.some((f) => /20 تعديلاً على التصميم/.test(f)));
+  assert.ok(full.cardFeatures.ar.some((f) => /حسابات موظفين/.test(f)));
+  assert.ok(full.cardFeatures.ar.some((f) => /تتبع الإعلانات/.test(f)));
+  for (const p of SERVICE_PACKAGES) assert.equal(p.cardFeatures.ar.length, p.cardFeatures.en.length);
   assert.deepEqual(INTRO_ADDONS, []);
 });
 

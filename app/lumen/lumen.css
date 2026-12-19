@@ -728,8 +728,12 @@ html.lenis,html.lenis body{height:auto}
 
 .lm .lm-sbc{margin-top:26px;max-width:460px}
 
-.lm .lm-plans.lm-plans-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px;margin-inline:auto}
-.lm .lm-plans.lm-plans-two .lm-plan{padding:40px}
-.lm .lm-plans.lm-plans-two .lm-plan.lm-featured{translate:0 0}
-.lm .lm-pkd-cols .lm-plans.lm-plans-two{grid-template-columns:1.3fr 1fr}
-@media (max-width:900px){.lm .lm-plans.lm-plans-two,.lm .lm-pkd-cols .lm-plans.lm-plans-two{grid-template-columns:1fr}}
+.lm .lm-plans.lm-plans-five{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.lm .lm-plans.lm-plans-five .lm-plan{grid-column:span 2;padding:32px 26px}
+.lm .lm-plans.lm-plans-five .lm-plan:nth-child(4){grid-column:2 / span 2}
+.lm .lm-plans.lm-plans-five .lm-plan:nth-child(5){grid-column:4 / span 2}
+.lm .lm-plans.lm-plans-five .lm-plan.lm-featured{translate:0 0}
+.lm .lm-pkd-cols .lm-plans.lm-plans-five{grid-template-columns:1.3fr 1fr}
+.lm .lm-pkd-cols .lm-plans.lm-plans-five .lm-plan{grid-column:auto}
+@media (max-width:1100px){.lm .lm-plans.lm-plans-five{grid-template-columns:repeat(2,minmax(0,1fr))}.lm .lm-plans.lm-plans-five .lm-plan,.lm .lm-plans.lm-plans-five .lm-plan:nth-child(4),.lm .lm-plans.lm-plans-five .lm-plan:nth-child(5){grid-column:auto}.lm .lm-plans.lm-plans-five .lm-plan:nth-child(5){grid-column:1 / -1}}
+@media (max-width:700px){.lm .lm-plans.lm-plans-five,.lm .lm-pkd-cols .lm-plans.lm-plans-five{grid-template-columns:1fr}.lm .lm-plans.lm-plans-five .lm-plan:nth-child(5){grid-column:auto}}

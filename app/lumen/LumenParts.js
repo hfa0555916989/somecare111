@@ -9,7 +9,8 @@ import { prefix } from "@/lib/i18n";
 import { MENU_NAV, navHref } from "@/lib/sitelinks";
 import { PREVIOUS_WORK } from "@/lib/previous-work";
 import { packagePath } from "@/lib/service-packages";
-import { lumenCopy, fmt, PKG_AR, PKG_PRO, PKG_BI, SBC_NO } from "@/lib/lumen-copy";
+import { lumenCopy, fmt, SBC_NO } from "@/lib/lumen-copy";
+import { SERVICE_PACKAGES } from "@/lib/service-packages";
 import { FloatingButtons } from "../SiteChrome";
 import LumenMotion from "./LumenMotion";
 
@@ -87,9 +88,7 @@ export function LumenFooter({ c }) {
           </div>
           <div><h5>{F.site}</h5><ul>{navLinks(c.lang).map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul></div>
           <div><h5>{F.packages}</h5><ul>
-            <li><a href={packagePath(PKG_AR, c.lang)}>{en ? PKG_AR.title[1] : PKG_AR.title[0]}</a></li>
-            <li><a href={packagePath(PKG_PRO, c.lang)}>{en ? PKG_PRO.title[1] : PKG_PRO.title[0]}</a></li>
-            <li><a href={packagePath(PKG_BI, c.lang)}>{en ? PKG_BI.title[1] : PKG_BI.title[0]}</a></li>
+            {SERVICE_PACKAGES.map((p) => <li key={p.slug}><a href={packagePath(p, c.lang)}>{en ? p.title[1] : p.title[0]}</a></li>)}
           </ul></div>
           <div><h5>{F.contact}</h5><ul>
             <li><a href={wa} target="_blank" rel="noopener">{F.wa}</a></li>
@@ -136,7 +135,7 @@ export function LumenPricing({ c, active = 0 }) {
   const P = L.pricing;
   const en = c.lang === "en";
   const wa = waLinkOf(c);
-    const pk = [PKG_AR, PKG_PRO, PKG_BI];
+  const pk = SERVICE_PACKAGES;
   return (
     <section className="lm-pricing lm-solid" id="pricing">
       <span id="addons" className="lm-anchor" aria-hidden="true" />
@@ -145,7 +144,7 @@ export function LumenPricing({ c, active = 0 }) {
           <span className="lm-eyebrow">{P.eyebrow}</span>
           <h2 className="lm-h2" data-split><Em text={P.title} /></h2>
         </div>
-        <div className="lm-plans" data-reveal>
+        <div className="lm-plans lm-plans-five" data-reveal>
           {pk.map((p) => (
             <article key={p.slug} className={"lm-plan" + (p.featured ? " lm-featured" : "")}>
               <h3>{en ? p.title[1] : p.title[0]}{p.featured && <span>{P.pkgBadge}</span>}</h3>
