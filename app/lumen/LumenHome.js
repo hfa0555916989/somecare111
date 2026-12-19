@@ -228,7 +228,7 @@ function Stats({ L }) {
       <div className="lm-giant" aria-hidden="true" data-speed="0.6">{S.giant}</div>
       <div className="lm-wrap lm-stat-grid" data-reveal>
         {S.items.map((it, i) => (
-          <div key={i}><b><span data-count={it.n}>{it.n}</span></b><p>{it.p}</p></div>
+          <div key={i}><b>{it.t ? <span>{it.t}</span> : <span data-count={it.n}>{it.n}</span>}</b><p>{it.p}</p></div>
         ))}
       </div>
     </section>
