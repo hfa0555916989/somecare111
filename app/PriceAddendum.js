@@ -1,13 +1,12 @@
-// بطاقة الأسعار الحالية: باقات الموقع التعريفي الخمس، والخدمات الإضافية منفصلة.
+// بطاقة الأسعار الحالية: باقات الموقع التعريفي الأربع، والخدمات الإضافية منفصلة.
 import AllPackagesButton from "./AllPackagesButton";
 import { SERVICE_PACKAGES } from "@/lib/service-packages";
 
 const NOTES = {
-  "website-arabic": ["موقع عربي، لوحة تحكم، استضافة مجانية.", "Arabic website, dashboard, free hosting."],
-  "website-business": ["عربي وإنجليزي، SEO، نموذج تواصل وخرائط.", "Arabic and English, SEO, contact form and maps."],
-  "website-professional": ["تصميم مخصص، دعم فني سنة، 3 تعديلات.", "Custom design, one year of support, 3 revisions."],
-  "website-integrated": ["بريد رسمي، استضافة محلية ونطاق سعودي (.sa).", "Official email, local hosting and a Saudi (.sa) domain."],
-  "website-comprehensive": ["خصائص متقدمة، تصميم من الصفر، 20 تعديلاً على التصميم.", "Advanced features, a design from scratch, 20 design revisions."],
+  "website-arabic": ["موقع عربي مع SEO، لوحة تحكم، استضافة مجانية.", "Arabic website with SEO, dashboard, free hosting."],
+  "website-business": ["عربي وإنجليزي، نموذج تواصل وخرائط.", "Arabic and English, contact form and maps."],
+  "website-professional": ["إدارة المحتوى والهوية، مقالات، تصميم مخصص، 3 تعديلات.", "Content and identity dashboard, articles, custom design, 3 revisions."],
+  "website-integrated": ["بريد داخلي، صلاحيات موظفين، دعم فني سنة.", "Internal email, staff permissions, one year of support."],
 };
 const row = (p, en) => ({ label: p.title[en ? 1 : 0], price: p.price.toLocaleString("en-US") + (en ? " SAR" : " ريال"), note: NOTES[p.slug][en ? 1 : 0] });
 const ROWS = { ar: SERVICE_PACKAGES.map((p) => row(p, false)), en: SERVICE_PACKAGES.map((p) => row(p, true)) };

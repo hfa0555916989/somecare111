@@ -144,7 +144,7 @@ export function LumenPricing({ c, active = 0 }) {
           <span className="lm-eyebrow">{P.eyebrow}</span>
           <h2 className="lm-h2" data-split><Em text={P.title} /></h2>
         </div>
-        <div className="lm-plans lm-plans-five" data-reveal>
+        <div className="lm-plans lm-plans-four" data-reveal>
           {pk.map((p) => (
             <article key={p.slug} className={"lm-plan" + (p.featured ? " lm-featured" : "")}>
               <h3>{en ? p.title[1] : p.title[0]}{p.featured && <span>{P.pkgBadge}</span>}</h3>
@@ -154,7 +154,7 @@ export function LumenPricing({ c, active = 0 }) {
                 {p.cardFeatures[en ? "en" : "ar"].map((f) => <li key={f}><Check />{f}</li>)}
               </ul>
               <div className="lm-plan-ctas">
-                <a href={wa(en ? p.title[1] : p.title[0])} target="_blank" rel="noopener" className="lm-btn lm-btn-primary lm-magnetic"><WaIcon />{p.slug === "website-comprehensive" ? P.consult : P.order}</a>
+                <a href={wa(en ? p.title[1] : p.title[0])} target="_blank" rel="noopener" className="lm-btn lm-btn-primary lm-magnetic"><WaIcon />{P.order}</a>
                 <a href={packagePath(p, c.lang)} className="lm-plan-link">{P.details} <Arrow /></a>
               </div>
             </article>

@@ -1,36 +1,34 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { INTRO_ADDONS, LOCAL_HOSTING_ADDON, RETIRED_PACKAGES, SERVICE_PACKAGES, isAnnualPlan, isYearly, packageBySlug, packageForDoc, packagesIn } from "../lib/service-packages.js";
+import { INTRO_ADDONS, LOCAL_HOSTING_ADDON, RETIRED_PACKAGES, SERVICE_PACKAGES, isAnnualPlan, isYearly, packageBySlug, packageForDoc, packagesIn, resolvePackageRoute } from "../lib/service-packages.js";
 import { buildPackageDoc, durationHeading } from "../lib/package-docs.js";
 import { paymentPlan } from "../lib/quote-defaults.js";
 import { isDiscountable } from "../lib/discounts.js";
 
 const company = packageForDoc("website-companies");
 
-test("five website packages are offered: 2,300, 3,900, 4,800, 6,500 and 65,900", () => {
-  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-arabic", 2300], ["website-business", 3900], ["website-professional", 4800], ["website-integrated", 6500], ["website-comprehensive", 65900]]);
-  const [basic, business, pro, complete, full] = SERVICE_PACKAGES;
+test("four website packages are offered: 1,500, 2,300, 3,900 and 4,800", () => {
+  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-arabic", 1500], ["website-business", 2300], ["website-professional", 3900], ["website-integrated", 4800]]);
+  const [basic, business, pro, complete] = SERVICE_PACKAGES;
   assert.equal(pro.featured, true);
   assert.equal(SERVICE_PACKAGES.filter((p) => p.featured).length, 1);
-  assert.deepEqual(basic.cardFeatures.ar, [
-    "موقع رسمي باللغة العربية",
-    "لوحة تحكم لإدارة الموقع",
-    "استضافة مجانية",
-    "زر واتساب للتواصل المباشر",
-    "تسليم أولي خلال ساعات بعد استلام المحتوى",
-  ]);
-  assert.equal(basic.hosting[0], "استضافة مجانية");
   assert.equal(basic.languages[0], "عربي فقط");
-  assert.ok(business.cardFeatures.ar.includes("ضبط SEO وربط قوقل"));
-  assert.ok(pro.cardFeatures.ar.includes("دعم فني مجاني لمدة سنة"));
-  assert.ok(pro.cardFeatures.ar.includes("3 تعديلات بعد التسليم"));
-  assert.ok(complete.cardFeatures.ar.some((f) => /بريد إلكتروني رسمي داخل لوحة التحكم/.test(f)));
-  assert.ok(complete.cardFeatures.ar.some((f) => /استضافة محلية ونطاق سعودي/.test(f)));
-  assert.ok(full.cardFeatures.ar.some((f) => /20 تعديلاً على التصميم/.test(f)));
-  assert.ok(full.cardFeatures.ar.some((f) => /حسابات موظفين/.test(f)));
-  assert.ok(full.cardFeatures.ar.some((f) => /تتبع الإعلانات/.test(f)));
+  assert.ok(basic.cardFeatures.ar.includes("ضبط SEO وربط قوقل"));
+  assert.ok(basic.cardFeatures.ar.includes("استضافة مجانية"));
+  assert.ok(business.cardFeatures.ar.includes("الموقع بالعربي والإنجليزي"));
+  assert.ok(pro.cardFeatures.ar.includes("صفحات المقالات"));
+  assert.ok(pro.cardFeatures.ar.some((f) => /لوحة تحكم كاملة للمحتوى والهوية/.test(f)));
+  assert.ok(complete.cardFeatures.ar.some((f) => /بريد إلكتروني داخلي/.test(f)));
+  assert.ok(complete.cardFeatures.ar.includes("صلاحيات الموظفين"));
+  assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-comprehensive"), false);
   for (const p of SERVICE_PACKAGES) assert.equal(p.cardFeatures.ar.length, p.cardFeatures.en.length);
   assert.deepEqual(INTRO_ADDONS, []);
+});
+
+test("the retired Large Companies package is still readable for saved documents and its link points to Complete", () => {
+  assert.equal(packageForDoc("website-comprehensive").price, 65900);
+  assert.equal(packageBySlug("website-comprehensive"), null);
+  assert.equal(resolvePackageRoute("website-comprehensive").pkg.slug, "website-integrated");
 });
 
 test("company package is annual, 32,000, and not discountable", () => {
