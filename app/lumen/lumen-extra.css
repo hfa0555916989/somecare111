@@ -139,3 +139,8 @@
 .lm .lm-pkd-cols .lm-plans.lm-plans-four{grid-template-columns:1.3fr 1fr}
 @media (max-width:1100px){.lm .lm-plans.lm-plans-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.lm .lm-plans.lm-plans-four,.lm .lm-pkd-cols .lm-plans.lm-plans-four{grid-template-columns:1fr}}
+
+/* باقتان للشركات: عمودان متوازنان على سطح المكتب، وعمود واحد على الجوال */
+.lm .lm-plans.lm-plans-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:980px;margin-inline:auto}
+.lm .lm-plans.lm-plans-two .lm-plan.lm-featured{translate:0 0}
+@media (max-width:760px){.lm .lm-plans.lm-plans-two{grid-template-columns:1fr}}
