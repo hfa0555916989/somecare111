@@ -17,6 +17,7 @@ function Hero({ c, L }) {
   const p = prefix(c.lang);
   return (
     <section className="lm-hero" data-gl>
+      <a href="https://wa.me/966555916989" target="_blank" rel="noopener noreferrer" className="lm-wa247" data-hero-fade aria-label={H.statusAria}><span className="lm-wa247-dot" aria-hidden="true" />{H.status}</a>
       <div className="lm-wrap lm-hero-inner">
         <div className="lm-hero-copy">
           <a href={p ? "/verify-certificate?lang=en" : "/verify-certificate"} className="lm-launch" data-hero-fade><b>{H.pill}</b> {H.pillText}<Arrow /></a>
