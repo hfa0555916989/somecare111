@@ -16,27 +16,25 @@ const COPY = {
   ar: {
     servicesLead: "متخصصون في المواقع التعريفية — موقعك يعكس هويتك جيداً. نبني من الرياض مواقع تعريفية فقط، ونتقنها.",
     worksLead: "مواقع تعريفية حقيقية منشورة وتعمل الآن، افتحها وشاهد الشكل قبل أن تطلب.",
-    packagesLead: "باقتان للشركات تُدفع مرة واحدة.",
-    blogLead: "مقالات عن تصميم المواقع التعريفية وأسعارها. باقتان للشركات من 3,900 إلى 4,800 ريال.",
+    packagesLead: "باقة واحدة كاملة ومتكاملة تُدفع مرة واحدة.",
+    blogLead: "مقالات عن تصميم المواقع التعريفية وأسعارها. باقة واحدة كاملة بـ 320 ريال.",
     guides: "صفحات الشرح",
     posts: "المقالات",
     ask: "اطلب هذه الخدمة",
     services: [
-      { href: "/packages/website-professional", title: "الباقة الاحترافية", text: "تصميم مخصص يعكس هوية شركتك (عربي وإنجليزي)، لوحة تحكم كاملة للمحتوى والهوية، صفحات المقالات، SEO وإحصائيات الزوار، استضافة ودومين مجانيان لأول سنة، و3 تعديلات بعد التسليم: 3,900 ريال." },
-      { href: "/packages/website-integrated", title: "الباقة المتكاملة", text: "كل مميزات الباقة الاحترافية مع بريد داخلي وصلاحيات موظفين ودعم فني سنة: 4,800 ريال." },
+      { href: "/packages/website-introductory", title: "الباقة الكاملة المتكاملة", text: "موقع تعريفي عربي وإنجليزي، لوحة تحكم، تهيئة محركات البحث (SEO)، استضافة سنة كاملة مجاناً، وربط إيميل رسمي: 320 ريال مرة واحدة." },
     ],
   },
   en: {
     servicesLead: "Specialists in introductory websites — a website that truly reflects your identity. From Riyadh, we build introductory websites only, and we do them well.",
     worksLead: "Real introductory websites that are live now. Open them and see the look before you order.",
-    packagesLead: "Two company website packages paid once.",
-    blogLead: "The articles are written in Arabic. Two company packages from 3,900 to 4,800 SAR.",
+    packagesLead: "One complete all-inclusive package paid once.",
+    blogLead: "The articles are written in Arabic. One complete package for 320 SAR.",
     guides: "Guides",
     posts: "Articles",
     ask: "Ask about this service",
     services: [
-      { href: "/en/packages/website-professional", title: "Professional package", text: "A custom design that reflects your company identity (Arabic and English), a full content and identity dashboard, articles pages, SEO and visitor statistics, free hosting and domain for the first year, and 3 revisions after delivery: 3,900 SAR." },
-      { href: "/en/packages/website-integrated", title: "Complete package", text: "Everything in Professional plus internal email, staff permissions and one year of support: 4,800 SAR." },
+      { href: "/en/packages/website-introductory", title: "Complete all-inclusive package", text: "Introductory website in Arabic and English, dashboard, search engine optimization (SEO), a full year of free hosting, and official email connection: 320 SAR one-time." },
     ],
   },
 };

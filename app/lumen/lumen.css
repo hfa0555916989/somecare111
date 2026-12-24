@@ -736,5 +736,7 @@ html.lenis,html.lenis body{height:auto}
 
 /* باقتان للشركات: عمودان متوازنان على سطح المكتب، وعمود واحد على الجوال */
 .lm .lm-plans.lm-plans-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:980px;margin-inline:auto}
+/* باقة واحدة كاملة: بطاقة واحدة في المنتصف */
+.lm .lm-plans.lm-plans-one{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}
 .lm .lm-plans.lm-plans-two .lm-plan.lm-featured{translate:0 0}
 @media (max-width:760px){.lm .lm-plans.lm-plans-two{grid-template-columns:1fr}}

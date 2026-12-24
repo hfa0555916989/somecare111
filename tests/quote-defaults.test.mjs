@@ -49,9 +49,9 @@ test("prices are taken from the package records passed in", () => {
 
 test("the introductory-website quote keeps the published features and claims no store support", () => {
   const sections = quotePackageSections({ packages: livePackages, addons: [], siteFeatures: [] });
-  assert.deepEqual(sections.map((s) => s.price), [3900, 4800]);
+  assert.deepEqual(sections.map((s) => s.price), [320]);
   for (const s of sections) {
-    assert.ok(s.features.some((f) => /استضافة|كل مميزات الباقة الاحترافية/.test(f)), s.title);
+    assert.ok(s.features.some((f) => /استضافة/.test(f)), s.title);
     assert.ok(!s.features.some((f) => /متجر|المتجر|مدى|Apple Pay|(?<!\d)7200(?!\d)/.test(f)), s.title);
     assert.ok(s.features.length > 5 && s.features.length <= 120);
   }

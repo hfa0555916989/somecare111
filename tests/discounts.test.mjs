@@ -26,23 +26,23 @@ test("validation: price must be > 0 and < list; percent 1..99", () => {
 
 test("global switch off and per-package off give no discount", () => {
   const d = all80();
-  assert.equal(activeDiscount("website-professional", 3900, { ...d, enabled: false }), null);
-  d.items["website-professional"].on = false;
-  assert.equal(activeDiscount("website-professional", 3900, d), null);
+  assert.equal(activeDiscount("website-introductory", 320, { ...d, enabled: false }), null);
+  d.items["website-introductory"].on = false;
+  assert.equal(activeDiscount("website-introductory", 320, d), null);
   assert.equal(anyActiveDiscount(EMPTY_DISCOUNTS, listPrice), false);
 });
 
 test("expired discount is off, end date is inclusive in Riyadh time", () => {
-  const d = cleanDiscounts({ enabled: true, items: { "website-professional": { on: true, mode: "price", price: 1980, endDate: "2026-12-31" } } }, listPrice);
-  assert.equal(activeDiscount("website-professional", 3900, d, Date.parse("2026-12-31T23:30:00+03:00")).price, 1980);
-  assert.equal(activeDiscount("website-professional", 3900, d, Date.parse("2027-01-01T00:10:00+03:00")), null);
+  const d = cleanDiscounts({ enabled: true, items: { "website-introductory": { on: true, mode: "price", price: 180, endDate: "2026-12-31" } } }, listPrice);
+  assert.equal(activeDiscount("website-introductory", 320, d, Date.parse("2026-12-31T23:30:00+03:00")).price, 180);
+  assert.equal(activeDiscount("website-introductory", 320, d, Date.parse("2027-01-01T00:10:00+03:00")), null);
 });
 
 test("regular prices apply with no discounts, and there is no December price", () => {
-  assert.equal(packageSellPrice("website-professional", NOW), 3900);
-  assert.equal(packageSellPrice("website-professional", NOW), 3900);
-  assert.equal(priceStates("website-professional", null, NOW).sale, null);
-  assert.equal(priceStates("website-professional", null, NOW).regular.price, 3900);
+  assert.equal(packageSellPrice("website-introductory", NOW), 320);
+  assert.equal(packageSellPrice("website-introductory", NOW), 320);
+  assert.equal(priceStates("website-introductory", null, NOW).sale, null);
+  assert.equal(priceStates("website-introductory", null, NOW).regular.price, 320);
 });
 
 test("support packages are never discounted, others follow the admin switch", () => {
@@ -60,13 +60,13 @@ test("support packages are never discounted, others follow the admin switch", ()
 
 test("a new package quote shows the list price, then the discount only when one is enabled", () => {
   const d = all80();
-  const doc = buildPackageDoc({ type: "quote", slug: "website-professional", client: { name: "تجربة" }, discounts: d });
-  assert.equal(doc.sections[0].price, 3900);
-  assert.equal(doc.discount, 3120);
-  assert.equal(doc.payments.reduce((s, x) => s + x.amount, 0), 780);
-  const none = buildPackageDoc({ type: "quote", slug: "website-professional", client: { name: "تجربة" } });
+  const doc = buildPackageDoc({ type: "quote", slug: "website-introductory", client: { name: "تجربة" }, discounts: d });
+  assert.equal(doc.sections[0].price, 320);
+  assert.equal(doc.discount, 256);
+  assert.equal(doc.payments.reduce((s, x) => s + x.amount, 0), 64);
+  const none = buildPackageDoc({ type: "quote", slug: "website-introductory", client: { name: "تجربة" } });
   assert.equal(none.discount, 0);
-  assert.equal(none.payments.reduce((s, x) => s + x.amount, 0), 3900);
-  const parts = packageDocPartsForOffer("website-professional", {}, NOW, d);
-  assert.equal(parts.discount.price, 780);
+  assert.equal(none.payments.reduce((s, x) => s + x.amount, 0), 320);
+  const parts = packageDocPartsForOffer("website-introductory", {}, NOW, d);
+  assert.equal(parts.discount.price, 64);
 });
