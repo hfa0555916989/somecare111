@@ -22,7 +22,7 @@ const COPY = {
     posts: "المقالات",
     ask: "اطلب هذه الخدمة",
     services: [
-      { href: "/packages/website-introductory", title: "الباقة الكاملة المتكاملة", text: "موقع تعريفي عربي وإنجليزي، لوحة تحكم، تهيئة محركات البحث (SEO)، استضافة سنة كاملة مجاناً، وربط إيميل رسمي: 320 ريال مرة واحدة." },
+      { href: "/packages/website-introductory", title: "الباقة الكاملة المتكاملة", text: "موقع تعريفي عربي وإنجليزي، لوحة تحكم، تهيئة محركات البحث (SEO)، شامل الاستضافة والدومين لأول سنة، وربط إيميل رسمي: 320 ريال مرة واحدة." },
     ],
   },
   en: {
@@ -34,7 +34,7 @@ const COPY = {
     posts: "Articles",
     ask: "Ask about this service",
     services: [
-      { href: "/en/packages/website-introductory", title: "Complete all-inclusive package", text: "Introductory website in Arabic and English, dashboard, search engine optimization (SEO), a full year of free hosting, and official email connection: 320 SAR one-time." },
+      { href: "/en/packages/website-introductory", title: "Complete all-inclusive package", text: "Introductory website in Arabic and English, dashboard, search engine optimization (SEO), Includes hosting and domain for the first year, and official email connection: 320 SAR one-time." },
     ],
   },
 };
