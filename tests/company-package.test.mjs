@@ -11,7 +11,7 @@ test("one all-inclusive introductory website package is offered: 320 SAR", () =>
   assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-introductory", 320]]);
   const [pkg] = SERVICE_PACKAGES;
   assert.equal(pkg.featured, true);
-  assert.deepEqual(pkg.cardFeatures.ar, ["موقع تعريفي عربي وإنجليزي", "لوحة تحكم", "تهيئة محركات البحث (SEO)", "استضافة سنة كاملة مجاناً", "ربط إيميل رسمي"]);
+  assert.deepEqual(pkg.cardFeatures.ar, ["موقع تعريفي عربي وإنجليزي", "لوحة تحكم", "تهيئة محركات البحث (SEO)", "شامل الاستضافة والدومين لأول سنة", "ربط إيميل رسمي"]);
   assert.equal(pkg.cardFeatures.ar.length, pkg.cardFeatures.en.length);
   assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-comprehensive"), false);
   assert.deepEqual(INTRO_ADDONS, []);
