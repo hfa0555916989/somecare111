@@ -1,4 +1,4 @@
-// بطاقة الأسعار الحالية: باقتا الموقع التعريفي للشركات، والخدمات الإضافية منفصلة.
+// بطاقة الأسعار الحالية: الباقة الواحدة الكاملة للموقع التعريفي، والخدمات الإضافية منفصلة.
 import AllPackagesButton from "./AllPackagesButton";
 import { SERVICE_PACKAGES } from "@/lib/service-packages";
 
@@ -7,6 +7,7 @@ const NOTES = {
   "website-business": ["عربي وإنجليزي، نموذج تواصل وخرائط.", "Arabic and English, contact form and maps."],
   "website-professional": ["تصميم مخصص عربي وإنجليزي، لوحة تحكم كاملة للمحتوى والهوية، مقالات، SEO وإحصائيات الزوار، استضافة ودومين مجانيان لأول سنة، 3 تعديلات.", "Custom Arabic and English design, full content and identity dashboard, articles, SEO and visitor statistics, free hosting and domain for the first year, 3 revisions."],
   "website-integrated": ["بريد داخلي، صلاحيات موظفين، دعم فني سنة.", "Internal email, staff permissions, one year of support."],
+  "website-introductory": ["موقع تعريفي عربي وإنجليزي، لوحة تحكم، تهيئة محركات البحث (SEO)، استضافة سنة كاملة مجاناً، وربط إيميل رسمي.", "Introductory website in Arabic and English, dashboard, SEO setup, a full year of free hosting, and official email connection."],
 };
 const row = (p, en) => ({ label: p.title[en ? 1 : 0], price: p.price.toLocaleString("en-US") + (en ? " SAR" : " ريال"), note: NOTES[p.slug][en ? 1 : 0] });
 const ROWS = { ar: SERVICE_PACKAGES.map((p) => row(p, false)), en: SERVICE_PACKAGES.map((p) => row(p, true)) };
