@@ -763,8 +763,8 @@ html.lenis,html.lenis body{height:auto}
 .lm .lm-marquee-track{gap:0;will-change:transform}
 .lm .lm-marquee-group{display:flex;flex:none;align-items:center;gap:72px;padding-right:72px}
 [dir=rtl].lm .lm-marquee-group .lm-logo{direction:rtl;unicode-bidi:isolate}
-.lm .lm-marquee-fwd .lm-marquee-track{animation:lm-marquee-fwd 46s linear infinite}
-.lm .lm-marquee-rev .lm-marquee-track{animation:lm-marquee-rev 46s linear infinite}
+.lm .lm-marquee-fwd .lm-marquee-track{animation:lm-marquee-fwd 40s linear infinite}
+.lm .lm-marquee-rev .lm-marquee-track{animation:lm-marquee-rev 34s linear infinite}
 .lm .lm-marquee-rev{margin-top:18px}
 @keyframes lm-marquee-fwd{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
 @keyframes lm-marquee-rev{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}

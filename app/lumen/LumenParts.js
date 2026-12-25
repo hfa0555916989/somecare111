@@ -216,21 +216,30 @@ export function WorkMarquee({ c }) {
   const en = c.lang === "en";
   const styles = [{}, { fontWeight: 600, letterSpacing: "-.04em" }, { fontSize: 23 }, { fontWeight: 600, fontSize: 17, letterSpacing: ".08em" }, { fontWeight: 500 }, { fontWeight: 600 }, { fontSize: 22 }];
   const items = PREVIOUS_WORK.map((w, i) => ({ id: w.id, name: en ? w.nameEn : w.nameAr, url: w.url, style: styles[i % styles.length], serif: i % 3 === 2 }));
-  const row = (hidden) => items.map((w) => (
-    <a key={w.id + (hidden ? "-d" : "")} className={"lm-logo" + (w.serif ? " lm-serif" : "")} style={w.style} href={w.url} target="_blank" rel="noopener" aria-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined}>
+  // الأسماء مقسومة بين الصفّين: ذات الترتيب الزوجي للأعلى والفردي للأسفل، فلا يظهر الاسم نفسه في الصفّين
+  const rows = [
+    { dir: "lm-marquee-fwd", list: items.filter((_, i) => i % 2 === 0), repeat: 2 },
+    { dir: "lm-marquee-rev", list: items.filter((_, i) => i % 2 === 1), repeat: 3 },
+  ];
+  const link = (w, key, hidden) => (
+    <a key={key} className={"lm-logo" + (w.serif ? " lm-serif" : "")} style={w.style} href={w.url} target="_blank" rel="noopener" aria-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined}>
       <span className="lm-logo-dot" aria-hidden="true" />{w.name}
     </a>
-  ));
+  );
+  // كل نسخة من المسار تكرر أسماء صفّها بما يكفي لتغطية الشاشات العريضة دون فراغ
+  const group = (list, repeat, dup) => Array.from({ length: repeat }, (_, k) =>
+    list.map((w, j) => link(w, (dup ? "d" : "o") + "-" + k + "-" + j + "-" + w.id, dup || k > 0))
+  );
   return (
     <section className="lm-logos" data-gl aria-label={lumenCopy(c.lang).logos}>
       <p>{lumenCopy(c.lang).logos}</p>
       {/* صفّان متعاكسان بلا توقف: الأعلى من اليسار لليمين، والأسفل من اليمين لليسار.
-          كل صف = نسختان متطابقتان من الأسماء حتى تكون نقطة الالتفاف غير مرئية */}
-      {["lm-marquee-fwd", "lm-marquee-rev"].map((dir) => (
+          كل صف = نسختان متطابقتان حتى تكون نقطة الالتفاف غير مرئية */}
+      {rows.map(({ dir, list, repeat }) => (
         <div key={dir} className={"lm-marquee " + dir}>
           <div className="lm-marquee-track">
             {[false, true].map((dup) => (
-              <div key={String(dup)} className="lm-marquee-group" aria-hidden={dup || undefined}>{row(dup)}</div>
+              <div key={String(dup)} className="lm-marquee-group" aria-hidden={dup || undefined}>{group(list, repeat, dup)}</div>
             ))}
           </div>
         </div>
