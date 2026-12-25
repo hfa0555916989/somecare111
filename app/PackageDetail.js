@@ -141,6 +141,11 @@ export default async function PackageDetail({ slug, lang }) {
           </div>
         </div>
       </section>
+      <section className="lm-solid lm-edge">
+        <div className="lm-wrap">
+          <PackageCompare cat={p.cat} lang={L} current={p.slug} />
+        </div>
+      </section>
       <LumenPricing c={c} active={level} />
       <LumenFaq c={c} />
       <LumenCta c={c} />

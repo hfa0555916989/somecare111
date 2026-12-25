@@ -10,7 +10,7 @@ import { makeWaLink } from "./HomePage";
 export default async function PackageCompare({ cat, lang, current = "" }) {
   const c = CATEGORIES.find((x) => x.id === cat);
   const list = packagesIn(cat);
-  if (!c || c.yearly || list.length < 2) return null;
+  if (!c || c.yearly || list.length < 1) return null;
   const en = lang === "en";
   const L = en ? "en" : "ar";
   const i = en ? 2 : 1;
@@ -134,7 +134,9 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
           </article>
         ))}
       </div>
-      <p className="cmp-note">{en ? "The Arabic and English package includes everything in the Arabic-only package, plus the English version." : "باقة العربي والإنجليزي تشمل كل ما في باقة العربي فقط، وفوقها النسخة الإنجليزية."}</p>
+      <p className="cmp-note">{list.length < 2
+        ? (en ? "Official email connection is included in this package." : "ربط الإيميل الرسمي مشمول في هذه الباقة.")
+        : (en ? "The Arabic and English package includes everything in the Arabic-only package, plus the English version." : "باقة العربي والإنجليزي تشمل كل ما في باقة العربي فقط، وفوقها النسخة الإنجليزية.")}</p>
     </section>
   );
 }

@@ -793,3 +793,19 @@ html.lenis,html.lenis body{height:auto}
 }
 @media (max-width:430px){.lm .lm-hero .lm-offer320{max-width:calc(100% - 20px)}}
 @media (max-width:380px){.lm .lm-hero .lm-offer320{font-size:14px;padding:6px 12px;gap:8px}}
+
+/* جدول مقارنة الباقة داخل صفحات Lumen */
+.lm .cmp{margin-top:0}
+.lm .cmp-title{font-size:clamp(22px,2.4vw,32px);margin:0 0 18px;color:var(--fg)}
+.lm .cmp-scroll,.lm .cmp-card{background:var(--bg-2);border-color:var(--line);overflow:visible}
+.lm .cmp-table th,.lm .cmp-table td{border-bottom-color:var(--line);color:var(--fg-80)}
+.lm .cmp-table thead th{overflow:visible;padding-top:28px}
+.lm .cmp-table tbody th,.lm .cmp-table tfoot th,.lm .cmp-feat-h{background:var(--bg-2);color:var(--fg)}
+.lm .cmp-name,.lm .cmp-price strong{color:var(--fg)}
+.lm .cmp-badge{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:var(--accent-2);color:#0b1628;font-size:.72rem;font-weight:700;line-height:1.45}
+.lm .cmp-yes{color:var(--accent-2)}
+.lm .cmp-note{color:var(--fg-60)}
+.lm .cmp-card{padding:20px 16px 14px}
+.lm .cmp-card-head .cmp-badge{justify-self:start}
+.lm .cmp-table th,.lm .cmp-table td{padding:12px 14px}
+.lm .cmp-link{padding:6px 14px}
