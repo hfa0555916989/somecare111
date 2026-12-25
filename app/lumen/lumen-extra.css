@@ -162,6 +162,44 @@
   /* على الجوال: الشارة تحت الشريط مباشرة، واضحة عند فتح الصفحة، دون تحريك باقي المحتوى */
   .lm .lm-wa247{position:absolute;top:90px;inset-inline-start:var(--gutter);margin:0}
 }
+
+/* شريط «مواقع تعريفية أطلقناها وتعمل الآن»: صفّان متعاكسان يتحركان باستمرار.
+   الحاوية LTR دائماً حتى لا يدفع اتجاه RTL المسار خارج الشاشة على الجوال (سفاري آيفون) */
+.lm .lm-marquee{direction:ltr}
+.lm .lm-marquee-track{gap:0;will-change:transform}
+.lm .lm-marquee-group{display:flex;flex:none;align-items:center;gap:72px;padding-right:72px}
+[dir=rtl].lm .lm-marquee-group .lm-logo{direction:rtl;unicode-bidi:isolate}
+.lm .lm-marquee-fwd .lm-marquee-track{animation:lm-marquee-fwd 40s linear infinite}
+.lm .lm-marquee-rev .lm-marquee-track{animation:lm-marquee-rev 34s linear infinite}
+.lm .lm-marquee-rev{margin-top:18px}
+@keyframes lm-marquee-fwd{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes lm-marquee-rev{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+/* لا يتوقف عند المرور أو اللمس */
+.lm .lm-marquee:hover .lm-marquee-track,.lm .lm-marquee:active .lm-marquee-track,.lm .lm-marquee:focus-within .lm-marquee-track{animation-play-state:running}
+@media (max-width:900px){
+  .lm .lm-logos{padding:30px 0 26px}
+  .lm .lm-logos p{margin-bottom:18px}
+  .lm .lm-marquee-group{gap:44px;padding-right:44px}
+  .lm .lm-marquee-rev{margin-top:14px}
+  .lm .lm-marquee .lm-logo{font-size:18px}
+}
+
+/* عرض «موقع كامل خاص بك فقط بـ 320 ريال»: بارز أعلى الواجهة، ينزل إلى الباقات */
+.lm .lm-offer320{position:relative;z-index:3;align-self:flex-start;display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;
+  margin-inline-start:max(var(--gutter),calc((100% - var(--maxw)) / 2));margin-bottom:14px;padding:9px 18px;border-radius:999px;font-size:clamp(15px,1.25vw,18px);font-weight:600;line-height:1.45;white-space:nowrap;
+  color:#f6e3a8;background:linear-gradient(180deg,rgb(212 168 75/.18),rgb(212 168 75/.07));border:1px solid rgb(232 196 110/.55);
+  box-shadow:0 0 0 1px rgb(212 168 75/.08),0 10px 30px -12px rgb(212 168 75/.45),inset 0 1px 0 rgb(255 255 255/.08);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .3s,background .3s,transform .3s}
+.lm .lm-offer320:hover{border-color:rgb(243 217 139/.85);background:linear-gradient(180deg,rgb(212 168 75/.26),rgb(212 168 75/.1))}
+.lm .lm-offer320:focus-visible{outline:2px solid rgb(232 196 110/.8);outline-offset:3px}
+.lm .lm-offer320-dot{flex:none;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#f6e3a8,#d4a84b);box-shadow:0 0 8px rgb(232 196 110/.7)}
+@media (max-width:900px){
+  /* على الجوال: في الفراغ بين اللابتوب وشارة التوثيق، ظاهر مباشرة دون تمرير */
+  .lm .lm-hero .lm-offer320{position:absolute;top:calc(46svh - 54px);left:0;right:0;margin:0 auto;padding:7px 16px;font-size:15px}
+}
+@media (max-width:430px){.lm .lm-hero .lm-offer320{max-width:calc(100% - 20px)}}
+@media (max-width:380px){.lm .lm-hero .lm-offer320{font-size:14px;padding:6px 12px;gap:8px}}
+
 /* جدول مقارنة الباقة داخل صفحات Lumen */
 .lm .cmp{margin-top:0}
 .lm .cmp-title{font-size:clamp(22px,2.4vw,32px);margin:0 0 18px;color:var(--fg)}
