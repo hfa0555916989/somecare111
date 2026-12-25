@@ -224,7 +224,17 @@ export function WorkMarquee({ c }) {
   return (
     <section className="lm-logos" data-gl aria-label={lumenCopy(c.lang).logos}>
       <p>{lumenCopy(c.lang).logos}</p>
-      <div className="lm-marquee"><div className="lm-marquee-track">{row(false)}{row(true)}</div></div>
+      {/* صفّان متعاكسان بلا توقف: الأعلى من اليسار لليمين، والأسفل من اليمين لليسار.
+          كل صف = نسختان متطابقتان من الأسماء حتى تكون نقطة الالتفاف غير مرئية */}
+      {["lm-marquee-fwd", "lm-marquee-rev"].map((dir) => (
+        <div key={dir} className={"lm-marquee " + dir}>
+          <div className="lm-marquee-track">
+            {[false, true].map((dup) => (
+              <div key={String(dup)} className="lm-marquee-group" aria-hidden={dup || undefined}>{row(dup)}</div>
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
