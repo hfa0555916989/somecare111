@@ -11,6 +11,9 @@ const EXPECTED = [
   ["https://alrowadevent.com", "الرواد للحفلات والضيافة"],
   ["https://shamalqurtuba.com", "مكتب شمال قرطبة للعقارات"],
   ["https://adelattareng.com", "مكتب عادل محمد عطار للاستشارات الهندسية"],
+  ["https://sahaib-chemicals.com.sa", "مؤسسة سحايب كميكلز"],
+  ["https://rea.sa", "المحامي رائد العوفي"],
+  ["https://yp.com.sa", "شركة مشاريعك للخدمات التجارية"],
 ];
 
 test("previous work lists the live sites with screenshots and no invented metrics", () => {
