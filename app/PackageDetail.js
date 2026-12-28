@@ -9,7 +9,6 @@ import { LumenShell, LumenPricing, LumenFaq, LumenCta, Check } from "./lumen/Lum
 import { lumenCopy } from "@/lib/lumen-copy";
 import { makeWaLink, WaIcon } from "./HomePage";
 import SbcCertificateBadge from "./SbcCertificateBadge";
-import PackageCompare from "./PackageCompare";
 import AllPackagesButton from "./AllPackagesButton";
 import { OfferPrice, StoreDiscountStrip } from "./OfferPrice";
 import { getDiscounts } from "@/lib/discounts-store";
@@ -140,11 +139,6 @@ export default async function PackageDetail({ slug, lang }) {
               <p className="lm-desc" style={{ marginTop: 0 }}>{en ? "The quote and the contract for this package list these same specifications, the delivery time and the support." : "عرض السعر والعقد لهذه الباقة يُكتب فيهما نفس هذه المواصفات ومدة التسليم والدعم."}</p>
             </article>
           </div>
-        </div>
-      </section>
-      <section className="lm-solid lm-edge">
-        <div className="lm-wrap">
-          <PackageCompare cat={p.cat} lang={L} current={p.slug} />
         </div>
       </section>
       <LumenPricing c={c} active={level} />

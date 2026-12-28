@@ -4,15 +4,15 @@ import { readFileSync } from "node:fs";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
-test("mobile comparison is stacked cards and the desktop table stays in the page", () => {
+test("the two-package comparison table is not shown when only one package remains", () => {
   const cmp = read("../app/PackageCompare.js");
-  const css = read("../app/globals.css");
-  assert.match(cmp, /className="cmp-scroll"/);
-  assert.match(cmp, /className="cmp-cards"/);
-  assert.match(cmp, /className="cmp-card/);
-  assert.match(css, /@media\(max-width:760px\)\{\s*\.cmp-scroll\{display:none\}/);
-  assert.match(css, /\.cmp-cards\{display:none\}/);
-  assert.match(css, /\.cmp-cards\{display:grid/);
+  const packages = read("../app/lumen/LumenPackages.js");
+  const detail = read("../app/PackageDetail.js");
+  assert.match(cmp, /list\.length < 2/);
+  assert.doesNotMatch(packages, /PackageCompare/);
+  assert.doesNotMatch(detail, /PackageCompare/);
+  assert.doesNotMatch(cmp, /باقة الأفراد/);
+  assert.doesNotMatch(cmp, /Individuals package/);
 });
 
 test("every package surface links to the packages page with a real button", () => {

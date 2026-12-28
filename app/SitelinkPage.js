@@ -16,27 +16,25 @@ const COPY = {
   ar: {
     servicesLead: "متخصصون في المواقع التعريفية — موقعك يعكس هويتك جيداً. نبني من الرياض مواقع تعريفية فقط، ونتقنها.",
     worksLead: "مواقع تعريفية حقيقية منشورة وتعمل الآن، افتحها وشاهد الشكل قبل أن تطلب.",
-    packagesLead: "باقة الشركات والمؤسسات بـ 2,300 ريال، وباقة الأفراد بـ 320 ريال.",
-    blogLead: "مقالات عن تصميم المواقع التعريفية وأسعارها. شركات 2,300 ريال · أفراد 320 ريال.",
+    packagesLead: "باقة الشركات والمؤسسات بـ 2,300 ريال.",
+    blogLead: "مقالات عن تصميم المواقع التعريفية وأسعارها. شركات 2,300 ريال.",
     guides: "صفحات الشرح",
     posts: "المقالات",
     ask: "اطلب هذه الخدمة",
     services: [
       { href: "/packages/website-company", title: "باقة الشركات والمؤسسات", text: "موقع رسمي متكامل بعدة أقسام، عربي وإنجليزي، تصميم مخصص، لوحة تحكم، إيميل رسمي وتهيئة SEO: 2,300 ريال مرة واحدة." },
-      { href: "/packages/website-introductory", title: "باقة الأفراد", text: "صفحة تعريفية واحدة بلغة واحدة وقالب جاهز، للأفراد فقط، مع دومين واستضافة للسنة الأولى وزر واتساب: 320 ريال مرة واحدة." },
     ],
   },
   en: {
     servicesLead: "Specialists in introductory websites — a website that truly reflects your identity. From Riyadh, we build introductory websites only, and we do them well.",
     worksLead: "Real introductory websites that are live now. Open them and see the look before you order.",
-    packagesLead: "Companies & Establishments package for 2,300 SAR, and Individuals package for 320 SAR.",
-    blogLead: "The articles are written in Arabic. Companies 2,300 SAR · Individuals 320 SAR.",
+    packagesLead: "Companies & Establishments package for 2,300 SAR.",
+    blogLead: "The articles are written in Arabic. Companies 2,300 SAR.",
     guides: "Guides",
     posts: "Articles",
     ask: "Ask about this service",
     services: [
       { href: "/en/packages/website-company", title: "Companies & Establishments Package", text: "Complete multi-section official website in Arabic and English, custom design, dashboard, official email and full SEO: 2,300 SAR one-time." },
-      { href: "/en/packages/website-introductory", title: "Individuals Package", text: "Single introductory page in one language on a ready-made template, for individuals only, with domain, hosting for the first year and WhatsApp: 320 SAR one-time." },
     ],
   },
 };
