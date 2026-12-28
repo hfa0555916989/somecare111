@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  // الباقتان المُزالتان (الأساسية والأعمال): الرابط يحوّل دائماً إلى صفحة الباقات
+  // الباقات المُزالة (الأفراد والأساسية والأعمال): الرابط يحوّل دائماً إلى صفحة الباقات
   if (REMOVED_PACKAGE_SLUGS.has(slug)) permanentRedirect("/packages");
   return packageMeta(slug, "ar");
 }

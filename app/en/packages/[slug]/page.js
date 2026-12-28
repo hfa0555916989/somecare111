@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  // The two removed packages (Basic and Business): the link always redirects to the packages page
+  // Removed packages (Individuals, Basic and Business): the link always redirects to the packages page
   if (REMOVED_PACKAGE_SLUGS.has(slug)) permanentRedirect("/en/packages");
   return packageMeta(slug, "en");
 }

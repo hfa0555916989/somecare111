@@ -163,7 +163,6 @@ export function LumenPricing({ c, active = 0 }) {
             </article>
           ))}
         </div>
-        <p className="lm-plans-audience">{P.audienceNote}</p>
         <p className="lm-plans-note">{P.note}</p>
       </div>
     </section>

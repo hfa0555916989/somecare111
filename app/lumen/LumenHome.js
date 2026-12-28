@@ -19,7 +19,7 @@ function Hero({ c, L }) {
   return (
     <section className="lm-hero" data-gl>
       <a href="https://wa.me/966555916989" target="_blank" rel="noopener noreferrer" className="lm-wa247" data-hero-fade aria-label={H.statusAria}><span className="lm-wa247-dot" aria-hidden="true" />{H.status}</a>
-      {/* عرض 320: عنصر مباشر داخل .lm-hero (مثل شارة 24 ساعة) لأن نص الواجهة عليه تحويلات حركة */}
+      {/* عرض السعر: عنصر مباشر داخل .lm-hero (مثل شارة 24 ساعة) لأن نص الواجهة عليه تحويلات حركة */}
       <a href="#pricing" className="lm-offer320" data-hero-fade><span className="lm-offer320-dot" aria-hidden="true" />{H.offer}</a>
       <div className="lm-wrap lm-hero-inner">
         <div className="lm-hero-copy">
@@ -280,7 +280,7 @@ function StepVisual({ i, L }) {
         <div className="lm-ln">→ https <span className="lm-g">✓</span></div>
         <div className="lm-ln">→ global hosting <span className="lm-g">✓</span></div>
         <div className="lm-ln"><span className="lm-g">Live</span> on <span className="lm-w">your-domain</span></div>
-        <div className="lm-ln">revisions: <span className="lm-w">by package</span></div>
+        <div className="lm-ln">revisions: <span className="lm-w">flexible</span></div>
       </div>
     </div>
   );

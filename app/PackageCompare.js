@@ -9,7 +9,8 @@ import { makeWaLink } from "./HomePage";
 export default async function PackageCompare({ cat, lang, current = "" }) {
   const c = CATEGORIES.find((x) => x.id === cat);
   const list = packagesIn(cat);
-  if (!c || c.yearly || list.length < 1) return null;
+  // جدول المقارنة يُعرض فقط عند وجود أكثر من باقة
+  if (!c || c.yearly || list.length < 2) return null;
   const en = lang === "en";
   const L = en ? "en" : "ar";
   const i = en ? 2 : 1;
@@ -156,9 +157,6 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
           </article>
         ))}
       </div>
-      <p className="cmp-note">{en
-        ? "The Individuals package is strictly for personal profiles only. Companies, establishments, and commercial businesses fall under the Companies package."
-        : "باقة الأفراد مخصصة للملفات الشخصية فقط، أما المؤسسات والشركات والأنشطة التجارية فتندرج ضمن باقة الشركات."}</p>
     </section>
   );
 }

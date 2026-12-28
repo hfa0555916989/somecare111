@@ -7,27 +7,23 @@ import { isDiscountable } from "../lib/discounts.js";
 
 const company = packageForDoc("website-companies");
 
-test("two introductory website packages are offered: individuals 320 SAR and companies 2,300 SAR", () => {
-  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-introductory", 320], ["website-company", 2300]]);
-  const [individuals, companies] = SERVICE_PACKAGES;
-  assert.equal(individuals.featured, undefined);
+test("only the companies introductory website package is offered: 2,300 SAR", () => {
+  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-company", 2300]]);
+  const [companies] = SERVICE_PACKAGES;
   assert.equal(companies.featured, true);
-  assert.deepEqual(individuals.cardFeatures.ar, [
-    "صفحة تعريفية واحدة فقط",
-    "لغة واحدة (عربي أو إنجليزي)",
-    "تصميم بقالب جاهز مرتب",
-    "دومين واستضافة مجانية للسنة الأولى",
-    "زر تواصل واتساب مباشر",
-    "ظهور أساسي في قوقل",
-    "تعديل واحد فقط بعد التسليم",
-  ]);
-  assert.deepEqual(individuals.cardExcluded.ar, ["بدون لوحة تحكم", "بدون إيميل رسمي باسم الدومين"]);
-  assert.equal(individuals.cardFeatures.ar.length, individuals.cardFeatures.en.length);
   assert.equal(companies.cardFeatures.ar.length, companies.cardFeatures.en.length);
   assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-comprehensive"), false);
+  assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-introductory"), false);
   assert.deepEqual(INTRO_ADDONS, []);
-  assert.equal(packageWaHref(individuals, "ar"), "https://wa.me/966555916989?text=" + encodeURIComponent("السلام عليكم، أرغب في باقة الأفراد (320 ريال)"));
+  assert.equal(packageWaHref(companies, "ar"), "https://wa.me/966555916989?text=" + encodeURIComponent("السلام عليكم، أرغب في باقة الشركات (2,300 ريال)"));
   assert.equal(packageWaHref(companies, "en"), "https://wa.me/966555916989?text=" + encodeURIComponent("Hello, I would like the Companies Package (2,300 SAR)"));
+});
+
+test("the removed Individuals package stays readable for saved documents and its link is not routable as a package", () => {
+  assert.equal(packageForDoc("website-introductory").price, 320);
+  assert.equal(packageBySlug("website-introductory"), null);
+  assert.equal(REMOVED_PACKAGE_SLUGS.has("website-introductory"), true);
+  assert.equal(resolvePackageRoute("website-introductory"), null);
 });
 
 test("the removed Professional and Complete packages stay readable for saved documents and their links are not routable as packages", () => {

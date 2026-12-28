@@ -1,6 +1,6 @@
 /*
  * /packages and /en/packages in the Lumen design (adapted from Lumen, MIT, app/lumen/vendor/LICENSE).
- * Same URL and SEO metadata as before; the two packages and the add-ons in Lumen's pricing section.
+ * Same URL and SEO metadata as before; the companies package and the add-ons in Lumen's pricing section.
  */
 import { getContent } from "@/lib/content";
 import { localize, prefix } from "@/lib/i18n";
@@ -8,7 +8,6 @@ import { siteUrl } from "@/lib/defaults";
 import { breadcrumbJsonLd, navItem } from "@/lib/sitelinks";
 import { lumenCopy } from "@/lib/lumen-copy";
 import SbcCertificateBadge from "../SbcCertificateBadge";
-import PackageCompare from "../PackageCompare";
 import { LumenShell, LumenPricing, LumenFaq, LumenCta, Em, faqJsonLd, waLinkOf } from "./LumenParts";
 
 const ICONS = {
@@ -47,11 +46,6 @@ export default async function LumenPackages({ lang }) {
         </div>
       </section>
       <LumenPricing c={c} />
-      <section className="lm-solid lm-edge">
-        <div className="lm-wrap">
-          <PackageCompare cat="intro" lang={c.lang} />
-        </div>
-      </section>
       <LumenFaq c={c} />
       <LumenCta c={c} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, faqJsonLd(c)]).replace(/</g, "\\u003c") }} />
