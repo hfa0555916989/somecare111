@@ -7,7 +7,7 @@ const out = P.SERVICE_PACKAGES.map((p) => ({
   name: P.packageTitle(p, "ar").replace(/^[^:]*: /, ""),
   yearly: P.isYearly(p),
   featured: !!p.featured,
-  specs: P.packageSpecs(p, "ar"),
+  specs: P.packageSpecs(p, "ar").filter(([k]) => ["الصفحات", "اللغات", "الاستضافة", "التعديلات"].includes(k)),
   features: p.cardFeatures ? p.cardFeatures.ar : P.packageFeatures(p, "ar"),
   fresh: p.cardFeatures ? [] : P.packageNewFeatures(p, "ar"),
   level: p.cardFeatures ? 0 : p.level,

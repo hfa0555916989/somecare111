@@ -3,7 +3,7 @@ import { localize, prefix } from "@/lib/i18n";
 import { siteUrl } from "@/lib/defaults";
 import {
   APP_REVIEW_NOTE, REVISION_NOTE, SUPPORT_TERMS, categoryOf, isAnnualPlan, isYearly, packageIncluded, packageNotIncluded, priceUnit, formatPrice, packageBySlug, packageFeatures, packageImage,
-  packagePath, packageSpecs, packageTitle, packagesIn, resolvePackageRoute,
+  packagePath, packageSpecs, packageTitle, packagesIn, packageWaHref, resolvePackageRoute,
 } from "@/lib/service-packages";
 import { LumenShell, LumenPricing, LumenFaq, LumenCta, Check } from "./lumen/LumenParts";
 import { lumenCopy } from "@/lib/lumen-copy";
@@ -55,7 +55,6 @@ export default async function PackageDetail({ slug, lang }) {
   const en = c.lang === "en";
   const L = en ? "en" : "ar";
   const cat = categoryOf(p);
-  const wa = makeWaLink(c);
   const home = prefix(c.lang) || "/";
   const title = packageTitle(p, L);
   const features = packageFeatures(p, L);
@@ -88,7 +87,6 @@ export default async function PackageDetail({ slug, lang }) {
     ],
   };
   const sell = packageSellPrice(p, Date.now(), discounts);
-  const waText = en ? `${title} (${formatPrice(sell)} SAR)` : `${title} (${formatPrice(sell)} ريال)`;
 
   // تصميم Lumen (رخصة MIT، انظر app/lumen/vendor/LICENSE)
   const LC = lumenCopy(c.lang).page;
@@ -107,9 +105,9 @@ export default async function PackageDetail({ slug, lang }) {
             <span className="lm-eyebrow" style={{ marginTop: 22 }}>{en ? cat.en : cat.ar}</span>
             <h1 className="lm-display">{title}</h1>
             <div className="lm-pkd-price"><b>{formatPrice(sell)}</b><small>{en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"}</small></div>
-            <p className="lm-lead">{en ? cat.leadEn : cat.leadAr}</p>
+            <p className="lm-lead">{p.subtitle ? p.subtitle[en ? 1 : 0] : en ? cat.leadEn : cat.leadAr}</p>
             <div className="lm-hero-ctas" style={{ marginTop: 30 }}>
-              <a className="lm-btn lm-btn-primary lm-btn-lg lm-magnetic" href={wa(waText)} target="_blank" rel="noopener">{en ? "Order this package on WhatsApp" : "اطلب هذه الباقة عبر واتساب"}</a>
+              <a className="lm-btn lm-btn-primary lm-btn-lg lm-magnetic" href={packageWaHref(p, L)} target="_blank" rel="noopener">{en ? "Order this package on WhatsApp" : "اطلب هذه الباقة عبر واتساب"}</a>
               <a className="lm-btn lm-btn-ghost lm-btn-lg" href={prefix(c.lang) + "/packages"}>{LC.allPackages}</a>
             </div>
             <div className="lm-sbc">
@@ -126,9 +124,12 @@ export default async function PackageDetail({ slug, lang }) {
       <section className="lm-pkd-cols lm-solid lm-edge">
         <div className="lm-wrap">
           <div className="lm-plans" data-reveal>
-            <article className="lm-plan lm-featured">
-              <h3>{LC.features}</h3>
-              <ul>{(highlights || features).map((f) => <li key={f}><Check />{f}</li>)}</ul>
+            <article className={"lm-plan" + (p.featured ? " lm-featured" : "")}>
+              <h3>{LC.features}{p.badge && <span>{p.badge[en ? 1 : 0]}</span>}</h3>
+              <ul>
+                {(highlights || features).map((f) => <li key={f}><Check />{f}</li>)}
+                {(p.cardExcluded?.[L] || []).map((f) => <li key={f} className="lm-plan-no"><span aria-hidden="true">✗</span>{f}</li>)}
+              </ul>
               {(p.revisions || p.edits) && <p className="lm-desc" style={{ marginTop: 0 }}>{REVISION_NOTE[L]}</p>}
             </article>
             <article className="lm-plan">

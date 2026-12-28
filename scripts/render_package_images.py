@@ -18,7 +18,7 @@ extra = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px}
-body{font-family:'Cairo',sans-serif;direction:rtl;background:#0B1628;color:#F3F1EC;position:relative;overflow:hidden}
+body{font-family:'Cairo','Noto Sans Arabic',sans-serif;direction:rtl;background:#0B1628;color:#F3F1EC;position:relative;overflow:hidden}
 .bg{position:absolute;inset:0;background:radial-gradient(900px 600px at 100% 0%,rgba(212,168,75,.20),transparent 60%),radial-gradient(800px 700px at 0% 100%,rgba(30,60,120,.55),transparent 60%)}
 .frame{position:absolute;inset:28px;border:2px solid rgba(212,168,75,.55);border-radius:36px}
 .wrap{position:relative;height:100%;padding:70px 78px 64px;display:flex;flex-direction:column}
@@ -28,7 +28,7 @@ body{font-family:'Cairo',sans-serif;direction:rtl;background:#0B1628;color:#F3F1
 .cat{margin-top:44px;color:#D4A84B;font-size:34px;font-weight:700}
 h1{font-size:76px;line-height:1.15;font-weight:800;margin-top:4px}
 .price{display:flex;align-items:baseline;gap:16px;margin-top:22px}
-.price b{font-size:120px;line-height:1;font-weight:800;color:#E3B55A;font-family:'Cairo';letter-spacing:-2px}
+.price b{font-size:120px;line-height:1;font-weight:800;color:#E3B55A;font-family:'Cairo','Noto Sans Arabic',sans-serif;letter-spacing:-2px}
 .price span{font-size:36px;color:#cfd5e2;font-weight:600}
 .specs{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .specs div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:8px 18px;font-size:26px}
@@ -69,8 +69,8 @@ def page(p):
     n = len(items) + (1 if tail else 0)
     fs = 36 if n <= 4 else 33 if n <= 6 else 30 if n <= 8 else 27
     css = CSS.replace("FSpx", f"{fs}px")
-    if n > 8:
-        css += ".cat{margin-top:26px}h1{font-size:66px}.price b{font-size:100px}.specs{margin-top:18px;gap:8px}.specs div{font-size:23px;padding:6px 14px}.plus{margin-top:18px}ul{gap:6px}"
+    if n > 6:
+        css += ".cat{margin-top:26px}h1{font-size:62px}.price b{font-size:100px}.specs{margin-top:18px;gap:8px}.specs div{font-size:23px;padding:6px 14px}.plus{margin-top:16px}ul{gap:6px}li{font-size:28px}"
     specs = "".join(f"<div><em>{html.escape(k)}:</em>{html.escape(fix(v))}</div>" for k, v in p["specs"] if k not in ("الدعم", "مدة الباقة"))
     plus = '<p class="plus">المزايا <small>(الجديد في هذه الباقة بالذهبي)</small>:</p>' if lvl > 0 else '<p class="plus">تشمل:</p>'
     lis = "".join(f'<li class="{"new" if isnew or lvl == 0 else "old"}">{html.escape(fix(x))}</li>' for x, isnew in items)
