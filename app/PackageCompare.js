@@ -4,8 +4,7 @@ import { CATEGORIES, isAnnualPlan, isYearly, packagePath, packagesIn, packageSpe
 import { OfferPrice } from "./OfferPrice";
 import { makeWaLink } from "./HomePage";
 
-// جدول مقارنة باقات خدمة واحدة: السعر، والمواصفات، وكل ميزة ✓ أو —.
-// كل باقة أعلى تشمل ما قبلها. «المتكاملة حسب المتطلبات» (إن وُجدت) عمود أخير بلا سعر ثابت.
+// جدول مقارنة باقات خدمة واحدة: السعر، والمواصفات، وكل ميزة ✓ أو ✗.
 // على الجوال تُعرض البطاقات بدل الجدول، لأن أعمدة الباقات تخرج عن الشاشة في الاتجاه من اليمين لليسار.
 export default async function PackageCompare({ cat, lang, current = "" }) {
   const c = CATEGORIES.find((x) => x.id === cat);
@@ -18,10 +17,9 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
   const wa = makeWaLink(content);
   const custom = c.custom || null;
   const cols = [
-    ...list.map((p) => ({ key: p.slug, name: en ? p.en : p.ar, level: p.level, p, featured: !!p.featured })),
+    ...list.map((p) => ({ key: p.slug, name: en ? p.en : p.ar, level: p.level, p, featured: !!p.featured, badge: p.badge })),
     ...(custom ? [{ key: "custom", name: en ? custom.en : custom.ar, level: custom.level, custom: true }] : []),
   ];
-  // المواصفات بالترتيب نفسه في كل الباقات (الصفحات، اللغات، التعديلات، التسليم، الدعم)
   const specKeys = [];
   for (const p of list) for (const [k] of packageSpecs(p, L)) if (!specKeys.includes(k)) specKeys.push(k);
   const spec = (col, k) => {
@@ -30,7 +28,7 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
     return hit ? hit[1] : "—";
   };
   const yes = <span className="cmp-yes" aria-label={en ? "Included" : "مشمول"}>✓</span>;
-  const no = <span className="cmp-no" aria-label={en ? "Not included" : "غير مشمول"}>—</span>;
+  const no = <span className="cmp-no" aria-label={en ? "Not included" : "غير مشمول"}>✗</span>;
   const cls = (col) => [col.featured && "cmp-featured", col.key === current && "cmp-current"].filter(Boolean).join(" ") || undefined;
   const title = en ? `Compare ${c.en.toLowerCase()} packages` : `مقارنة باقات ${c.ar}`;
   const domainLabel = en ? "Domain, hosting and one year of support" : "دومين واستضافة ودعم فني لسنة";
@@ -45,6 +43,15 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
   );
   const included = (col, level) => (col.level >= level ? yes : no);
   const domain = (col) => (col.p && isAnnualPlan(col.p) ? no : yes);
+  const compareRows = Array.isArray(c.compareRows) ? c.compareRows : null;
+  const rowValue = (col, row) => {
+    if (col.custom) return en ? "As agreed" : "حسب الاتفاق";
+    if (row.values) {
+      const hit = row.values[col.key];
+      return hit ? hit[en ? 1 : 0] : "—";
+    }
+    return row.yes?.includes(col.key) ? yes : no;
+  };
   const action = (col) =>
     col.custom ? (
       <a className="cmp-link" href={wa(en ? `${c.en}: ${custom.en} package (quote)` : `${c.ar}: الباقة ${custom.ar} (عرض سعر)`)} target="_blank" rel="noopener">
@@ -55,11 +62,13 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
     ) : (
       <a className="cmp-link" href={packagePath(col.p, L)}>{en ? "Details" : "التفاصيل"}</a>
     );
-  const rows = [
-    ...specKeys.map((k) => ({ key: k, label: k, value: (col) => spec(col, k) })),
-    ...c.features.map((f) => ({ key: f[i], label: f[i], value: (col) => included(col, f[0]) })),
-    ...(cat === "intro" ? [] : [{ key: "domain", label: domainLabel, value: domain }]),
-  ];
+  const rows = compareRows
+    ? compareRows.map((row) => ({ key: en ? row.en : row.ar, label: en ? row.en : row.ar, value: (col) => rowValue(col, row) }))
+    : [
+        ...specKeys.map((k) => ({ key: k, label: k, value: (col) => spec(col, k) })),
+        ...c.features.map((f) => ({ key: f[i], label: f[i], value: (col) => included(col, f[0]) })),
+        ...(cat === "intro" ? [] : [{ key: "domain", label: domainLabel, value: domain }]),
+      ];
 
   return (
     <section className="cmp" id={`compare-${cat}`} aria-label={title}>
@@ -71,7 +80,7 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
               <th scope="col" className="cmp-feat-h">{en ? "Package" : "الباقة"}</th>
               {cols.map((col) => (
                 <th scope="col" key={col.key} className={cls(col)}>
-                  {col.featured && <span className="cmp-badge">{en ? "Most requested" : "الأكثر طلباً"}</span>}
+                  {col.featured && <span className="cmp-badge">{col.badge ? col.badge[en ? 1 : 0] : en ? "Most requested" : "الأكثر طلباً"}</span>}
                   <span className="cmp-name">{col.name}</span>
                   {price(col)}
                 </th>
@@ -79,30 +88,43 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
             </tr>
           </thead>
           <tbody>
-            {specKeys.map((k) => (
-              <tr key={k} className="cmp-spec">
-                <th scope="row">{k}</th>
-                {cols.map((col) => (
-                  <td key={col.key} className={cls(col)}>{spec(col, k)}</td>
-                ))}
-              </tr>
-            ))}
-            {c.features.map((f) => (
-              <tr key={f[i]}>
-                <th scope="row">{f[i]}</th>
-                {cols.map((col) => (
-                  <td key={col.key} className={cls(col)}>{included(col, f[0])}</td>
-                ))}
-              </tr>
-            ))}
-            {cat !== "intro" && (
-              <tr>
-                <th scope="row">{domainLabel}</th>
-                {cols.map((col) => (
-                  <td key={col.key} className={cls(col)}>{domain(col)}</td>
-                ))}
-              </tr>
-            )}
+            {compareRows
+              ? compareRows.map((row) => (
+                  <tr key={en ? row.en : row.ar}>
+                    <th scope="row">{en ? row.en : row.ar}</th>
+                    {cols.map((col) => (
+                      <td key={col.key} className={cls(col)}>{rowValue(col, row)}</td>
+                    ))}
+                  </tr>
+                ))
+              : (
+                <>
+                  {specKeys.map((k) => (
+                    <tr key={k} className="cmp-spec">
+                      <th scope="row">{k}</th>
+                      {cols.map((col) => (
+                        <td key={col.key} className={cls(col)}>{spec(col, k)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                  {c.features.map((f) => (
+                    <tr key={f[i]}>
+                      <th scope="row">{f[i]}</th>
+                      {cols.map((col) => (
+                        <td key={col.key} className={cls(col)}>{included(col, f[0])}</td>
+                      ))}
+                    </tr>
+                  ))}
+                  {cat !== "intro" && (
+                    <tr>
+                      <th scope="row">{domainLabel}</th>
+                      {cols.map((col) => (
+                        <td key={col.key} className={cls(col)}>{domain(col)}</td>
+                      ))}
+                    </tr>
+                  )}
+                </>
+              )}
           </tbody>
           <tfoot>
             <tr>
@@ -118,7 +140,7 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
         {cols.map((col) => (
           <article key={col.key} className={["cmp-card", cls(col)].filter(Boolean).join(" ")}>
             <header className="cmp-card-head">
-              {col.featured && <span className="cmp-badge">{en ? "Most requested" : "الأكثر طلباً"}</span>}
+              {col.featured && <span className="cmp-badge">{col.badge ? col.badge[en ? 1 : 0] : en ? "Most requested" : "الأكثر طلباً"}</span>}
               <h4 className="cmp-name">{col.name}</h4>
               {price(col)}
             </header>
@@ -134,9 +156,9 @@ export default async function PackageCompare({ cat, lang, current = "" }) {
           </article>
         ))}
       </div>
-      <p className="cmp-note">{list.length < 2
-        ? (en ? "Official email connection is included in this package." : "ربط الإيميل الرسمي مشمول في هذه الباقة.")
-        : (en ? "The Arabic and English package includes everything in the Arabic-only package, plus the English version." : "باقة العربي والإنجليزي تشمل كل ما في باقة العربي فقط، وفوقها النسخة الإنجليزية.")}</p>
+      <p className="cmp-note">{en
+        ? "The Individuals package is strictly for personal profiles only. Companies, establishments, and commercial businesses fall under the Companies package."
+        : "باقة الأفراد مخصصة للملفات الشخصية فقط، أما المؤسسات والشركات والأنشطة التجارية فتندرج ضمن باقة الشركات."}</p>
     </section>
   );
 }

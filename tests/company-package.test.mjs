@@ -1,20 +1,33 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { INTRO_ADDONS, REMOVED_PACKAGE_SLUGS, LOCAL_HOSTING_ADDON, RETIRED_PACKAGES, SERVICE_PACKAGES, isAnnualPlan, isYearly, packageBySlug, packageForDoc, packagesIn, resolvePackageRoute } from "../lib/service-packages.js";
+import { INTRO_ADDONS, REMOVED_PACKAGE_SLUGS, LOCAL_HOSTING_ADDON, RETIRED_PACKAGES, SERVICE_PACKAGES, isAnnualPlan, isYearly, packageBySlug, packageForDoc, packagesIn, resolvePackageRoute, packageWaHref } from "../lib/service-packages.js";
 import { buildPackageDoc, durationHeading } from "../lib/package-docs.js";
 import { paymentPlan } from "../lib/quote-defaults.js";
 import { isDiscountable } from "../lib/discounts.js";
 
 const company = packageForDoc("website-companies");
 
-test("one all-inclusive introductory website package is offered: 320 SAR", () => {
-  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-introductory", 320]]);
-  const [pkg] = SERVICE_PACKAGES;
-  assert.equal(pkg.featured, true);
-  assert.deepEqual(pkg.cardFeatures.ar, ["موقع تعريفي عربي وإنجليزي", "لوحة تحكم", "تهيئة محركات البحث (SEO)", "شامل الاستضافة والدومين لأول سنة", "ربط إيميل رسمي"]);
-  assert.equal(pkg.cardFeatures.ar.length, pkg.cardFeatures.en.length);
+test("two introductory website packages are offered: individuals 320 SAR and companies 2,300 SAR", () => {
+  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-introductory", 320], ["website-company", 2300]]);
+  const [individuals, companies] = SERVICE_PACKAGES;
+  assert.equal(individuals.featured, undefined);
+  assert.equal(companies.featured, true);
+  assert.deepEqual(individuals.cardFeatures.ar, [
+    "صفحة تعريفية واحدة فقط",
+    "لغة واحدة (عربي أو إنجليزي)",
+    "تصميم بقالب جاهز مرتب",
+    "دومين واستضافة مجانية للسنة الأولى",
+    "زر تواصل واتساب مباشر",
+    "ظهور أساسي في قوقل",
+    "تعديل واحد فقط بعد التسليم",
+  ]);
+  assert.deepEqual(individuals.cardExcluded.ar, ["بدون لوحة تحكم", "بدون إيميل رسمي باسم الدومين"]);
+  assert.equal(individuals.cardFeatures.ar.length, individuals.cardFeatures.en.length);
+  assert.equal(companies.cardFeatures.ar.length, companies.cardFeatures.en.length);
   assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-comprehensive"), false);
   assert.deepEqual(INTRO_ADDONS, []);
+  assert.equal(packageWaHref(individuals, "ar"), "https://wa.me/966555916989?text=" + encodeURIComponent("السلام عليكم، أرغب في باقة الأفراد (320 ريال)"));
+  assert.equal(packageWaHref(companies, "en"), "https://wa.me/966555916989?text=" + encodeURIComponent("Hello, I would like the Companies Package (2,300 SAR)"));
 });
 
 test("the removed Professional and Complete packages stay readable for saved documents and their links are not routable as packages", () => {
@@ -33,10 +46,10 @@ test("the removed Basic and Business packages stay readable for saved documents"
   assert.equal(resolvePackageRoute("website-arabic"), null);
 });
 
-test("the retired Large Companies package is still readable for saved documents and its link points to the current package", () => {
+test("the retired Large Companies package is still readable for saved documents and its link points to the companies package", () => {
   assert.equal(packageForDoc("website-comprehensive").price, 65900);
   assert.equal(packageBySlug("website-comprehensive"), null);
-  assert.equal(resolvePackageRoute("website-comprehensive").pkg.slug, "website-introductory");
+  assert.equal(resolvePackageRoute("website-comprehensive").pkg.slug, "website-company");
 });
 
 test("company package is annual, 32,000, and not discountable", () => {

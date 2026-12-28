@@ -5,7 +5,8 @@
 import { getContent } from "@/lib/content";
 import { localize, prefix } from "@/lib/i18n";
 import { homeSections } from "@/lib/home-sections";
-import { lumenCopy, fmt, PKG, FL_NO } from "@/lib/lumen-copy";
+import { lumenCopy, fmt, PKG_COMPANY, FL_NO } from "@/lib/lumen-copy";
+
 import { LumenShell, LumenPricing, LumenFaq, LumenCta, WorkMarquee, Em, Arrow, Check, waLinkOf, faqJsonLd } from "./LumenParts";
 
 const WaIcon = () => (
@@ -161,7 +162,7 @@ function Bento({ L }) {
           </article>
           <article className="lm-cell lm-spot lm-s3">
             <div className="lm-panel lm-budget">
-              <div className="lm-budget-top"><b id="lm-spend" data-to={PKG.price}>{fmt(PKG.price)}</b><span>{B.price.of}</span></div>
+              <div className="lm-budget-top"><b id="lm-spend" data-to={PKG_COMPANY.price}>{fmt(PKG_COMPANY.price)}</b><span>{B.price.of}</span></div>
               <div className="lm-meter"><i /><u /></div>
               <div className="lm-budget-rows">
                 {B.price.rows.map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}
@@ -197,7 +198,7 @@ function Console({ L }) {
                 {C.side.map((s, i) => <a key={s} className={i === 0 ? "act" : ""}>{ic}{s}</a>)}
                 <div className="lm-sep" />
                 <small>{C.sideLabel}</small>
-                <a>{PKG.title[L.dir === "rtl" ? 0 : 1]}</a><a>{L.dir === "rtl" ? "موقع تعريفي عربي وإنجليزي" : "Arabic + English introductory website"}</a>
+                <a>{PKG_COMPANY.title[L.dir === "rtl" ? 0 : 1]}</a><a>{L.dir === "rtl" ? "موقع رسمي عربي وإنجليزي" : "Arabic + English official website"}</a>
               </aside>
               <div className="lm-mock-main">
                 <div className="lm-mock-h"><h4>{C.h4} <span>{C.h4s}</span></h4><div className="lm-mock-tabs"><span className="act">{C.tabs[0]}</span><span>{C.tabs[1]}</span></div></div>
@@ -279,7 +280,7 @@ function StepVisual({ i, L }) {
         <div className="lm-ln">→ https <span className="lm-g">✓</span></div>
         <div className="lm-ln">→ global hosting <span className="lm-g">✓</span></div>
         <div className="lm-ln"><span className="lm-g">Live</span> on <span className="lm-w">your-domain</span></div>
-        <div className="lm-ln">revisions left: <span className="lm-w">3</span></div>
+        <div className="lm-ln">revisions: <span className="lm-w">by package</span></div>
       </div>
     </div>
   );

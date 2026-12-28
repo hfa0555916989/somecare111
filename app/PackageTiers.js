@@ -41,7 +41,7 @@ export function TierCard({ p, lang }) {
   const term = p.plan === "annual" ? packageSpecs(p, lang).find((r) => r[0] === (en ? "Term" : "مدة الباقة")) : null;
   return (
     <a className={"tier" + (p.featured ? " tier-featured" : "") + (p.premium ? " tier-premium" : "")} href={packagePath(p, lang)}>
-      {p.featured && <span className="tier-badge">{p.cat === "support" ? (en ? "Recommended" : "الخيار المقترح") : en ? "Most requested" : "الأكثر طلباً"}</span>}
+      {p.featured && <span className="tier-badge">{p.badge ? p.badge[en ? 1 : 0] : p.cat === "support" ? (en ? "Recommended" : "الخيار المقترح") : en ? "Most requested" : "الأكثر طلباً"}</span>}
       {p.premium && <span className="tier-badge tier-badge-premium">{en ? "Annual" : "سنوية"}</span>}
       <h3>{p.title ? p.title[en ? 1 : 0] : en ? p.en : p.ar}</h3>
       <p className="tier-price">
@@ -105,8 +105,8 @@ export default function PackageTiers({ lang, only, title, lead, strip = true, al
       <p className="sub">
         {lead ||
           (en
-            ? "One complete all-inclusive package for 320 SAR. Open the package to see its full specifications."
-            : "باقة واحدة كاملة ومتكاملة بـ 320 ريال. افتح الباقة لترى مواصفاتها الكاملة.")}
+            ? "Companies package for 2,300 SAR, and Individuals package for 320 SAR. Open a package to see its full specifications."
+            : "باقة الشركات بـ 2,300 ريال، وباقة الأفراد بـ 320 ريال. افتح الباقة لترى مواصفاتها الكاملة.")}
       </p>
       {cats.map((c) => (
         <TierGroup key={c.id} cat={c.id} lang={lang} heading="h3" strip={strip} allLink={allLink} />
@@ -122,7 +122,7 @@ export function StartsFromLinks({ lang, cats = ["intro"] }) {
   return (
     <ul className="tier-links">
       <li>
-        <a href={base + "#tiers-intro"}>{en ? "Website: one complete all-inclusive package for 320 SAR" : "الموقع التعريفي: باقة واحدة كاملة ومتكاملة بـ 320 ريال"}</a>
+        <a href={base + "#tiers-intro"}>{en ? "Website: companies 2,300 SAR · individuals 320 SAR" : "الموقع التعريفي: شركات 2,300 ريال · أفراد 320 ريال"}</a>
       </li>
       <li>
         <a href={base + "#addons"}>{en ? "Add-on services (separate from the packages)" : "الخدمات الإضافية (منفصلة عن الباقات)"}</a>
