@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
-test("the two-package comparison table is not shown when only one package remains", () => {
+test("the comparison table is available when two packages are offered", () => {
   const cmp = read("../app/PackageCompare.js");
   const packages = read("../app/lumen/LumenPackages.js");
   const detail = read("../app/PackageDetail.js");

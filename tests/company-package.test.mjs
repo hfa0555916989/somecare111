@@ -7,16 +7,31 @@ import { isDiscountable } from "../lib/discounts.js";
 
 const company = packageForDoc("website-companies");
 
-test("only the companies introductory website package is offered: 2,300 SAR", () => {
-  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-company", 2300]]);
-  const [companies] = SERVICE_PACKAGES;
-  assert.equal(companies.featured, true);
-  assert.equal(companies.cardFeatures.ar.length, companies.cardFeatures.en.length);
+test("two official website packages are offered: Professional 4,800 and Premium 7,300", () => {
+  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-official-pro", 4800], ["website-premium", 7300]]);
+  const [pro, premium] = SERVICE_PACKAGES;
+  assert.equal(pro.featured, undefined);
+  assert.equal(premium.featured, true);
+  assert.deepEqual(premium.badge, ["الأكثر طلباً للشركات", "Most chosen by companies"]);
+  assert.equal(pro.cardFeatures.ar.length, pro.cardFeatures.en.length);
+  assert.equal(premium.cardFeatures.ar.length, premium.cardFeatures.en.length);
   assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-comprehensive"), false);
   assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-introductory"), false);
+  assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-company"), false);
   assert.deepEqual(INTRO_ADDONS, []);
-  assert.equal(packageWaHref(companies, "ar"), "https://wa.me/966555916989?text=" + encodeURIComponent("السلام عليكم، أرغب في باقة الشركات (2,300 ريال)"));
-  assert.equal(packageWaHref(companies, "en"), "https://wa.me/966555916989?text=" + encodeURIComponent("Hello, I would like the Companies Package (2,300 SAR)"));
+  assert.equal(packageWaHref(pro, "ar"), "https://wa.me/966555916989?text=" + encodeURIComponent("السلام عليكم، أرغب في الباقة الاحترافية (4,800 ريال)"));
+  assert.equal(packageWaHref(pro, "en"), "https://wa.me/966555916989?text=" + encodeURIComponent("Hello, I would like the Professional Package (4,800 SAR)"));
+  assert.equal(packageWaHref(premium, "ar"), "https://wa.me/966555916989?text=" + encodeURIComponent("السلام عليكم، أرغب في الباقة المميزة (7,300 ريال)"));
+  assert.equal(packageWaHref(premium, "en"), "https://wa.me/966555916989?text=" + encodeURIComponent("Hello, I would like the Premium Package (7,300 SAR)"));
+  const liveCopy = JSON.stringify(SERVICE_PACKAGES);
+  assert.doesNotMatch(liveCopy, /موقع تعريفي|introductory website/i);
+});
+
+test("the removed Companies package stays readable for saved documents and its link is not routable as a package", () => {
+  assert.equal(packageForDoc("website-company").price, 2300);
+  assert.equal(packageBySlug("website-company"), null);
+  assert.equal(REMOVED_PACKAGE_SLUGS.has("website-company"), true);
+  assert.equal(resolvePackageRoute("website-company"), null);
 });
 
 test("the removed Individuals package stays readable for saved documents and its link is not routable as a package", () => {
@@ -42,10 +57,16 @@ test("the removed Basic and Business packages stay readable for saved documents"
   assert.equal(resolvePackageRoute("website-arabic"), null);
 });
 
-test("the retired Large Companies package is still readable for saved documents and its link points to the companies package", () => {
+test("the retired Large Companies package is still readable for saved documents and its link points to the premium package", () => {
   assert.equal(packageForDoc("website-comprehensive").price, 65900);
   assert.equal(packageBySlug("website-comprehensive"), null);
-  assert.equal(resolvePackageRoute("website-comprehensive").pkg.slug, "website-company");
+  assert.equal(resolvePackageRoute("website-comprehensive").pkg.slug, "website-premium");
+});
+
+test("retired website-pro stays readable at 7,900 and is not the live Professional package", () => {
+  assert.equal(packageForDoc("website-pro").price, 7900);
+  assert.equal(packageBySlug("website-pro"), null);
+  assert.equal(resolvePackageRoute("website-pro").pkg.slug, "website-premium");
 });
 
 test("company package is annual, 32,000, and not discountable", () => {
@@ -122,4 +143,8 @@ test("local hosting add-on is a 4,500 yearly line and the year is still paid upf
   const notIncluded = quote.annex.find((a) => a.title === "غير مشمول في الباقة").points.join("\n");
   assert.doesNotMatch(included, /دومين|استضافة/);
   assert.doesNotMatch(notIncluded, /الدومين والاستضافة المحلية/);
+});
+
+test("packagesIn intro returns both live packages", () => {
+  assert.deepEqual(packagesIn("intro").map((p) => p.slug), ["website-official-pro", "website-premium"]);
 });

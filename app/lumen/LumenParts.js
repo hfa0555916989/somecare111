@@ -146,7 +146,7 @@ export function LumenPricing({ c, active = 0 }) {
           <span className="lm-eyebrow">{P.eyebrow}</span>
           <h2 className="lm-h2" data-split><Em text={P.title} /></h2>
         </div>
-        <div className={"lm-plans " + (pk.length === 1 ? "lm-plans-one" : "lm-plans-two")} data-reveal>
+        <div className={"lm-plans " + (pk.length === 1 ? "lm-plans-one" : pk.length === 2 ? "lm-plans-two" : "")} data-reveal>
           {pk.map((p) => (
             <article key={p.slug} className={"lm-plan" + (p.featured ? " lm-featured" : "")}>
               <h3>{en ? p.title[1] : p.title[0]}{(p.badge || p.featured) && <span>{p.badge ? p.badge[en ? 1 : 0] : P.pkgBadge}</span>}</h3>

@@ -29,8 +29,8 @@ export default async function IntroLanding({ lang = "ar", path = "/" }) {
           <p className="hero-specialty">{en ? SPECIALTY.en : SPECIALTY.ar}</p>
           <p className="sub">
             {en
-              ? "We now specialize in introductory websites only. Companies & Establishments 2,300 SAR."
-              : "نتخصص الآن في المواقع التعريفية فقط. الشركات والمؤسسات 2,300 ريال."}
+              ? "Official company websites. Professional 4,800 SAR, Premium 7,300 SAR."
+              : "مواقع رسمية للشركات. الاحترافية 4,800 ريال، والمميزة 7,300 ريال."}
           </p>
           <SbcCertificateBadge lang={c.lang} compact variant="page" />
           <PackageTiers lang={c.lang} />

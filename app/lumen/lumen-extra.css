@@ -146,7 +146,9 @@
 @media (max-width:700px){.lm .lm-plans.lm-plans-four,.lm .lm-pkd-cols .lm-plans.lm-plans-four{grid-template-columns:1fr}}
 
 /* باقتان للشركات: عمودان متوازنان على سطح المكتب، وعمود واحد على الجوال */
-.lm .lm-plans.lm-plans-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:980px;margin-inline:auto}
+.lm .lm-plans.lm-plans-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1040px;margin-inline:auto;align-items:stretch}
+.lm .lm-plans.lm-plans-two .lm-plan{padding:34px 30px 30px}
+.lm .lm-plans.lm-plans-two .lm-plan ul{flex:1}
 /* باقة الشركات والمؤسسات وحدها: بطاقة تنفيذية في المنتصف */
 .lm .lm-plans.lm-plans-one{grid-template-columns:minmax(0,1fr);max-width:720px;margin-inline:auto;margin-top:48px}
 .lm .lm-plans.lm-plans-one .lm-plan{padding:40px 40px 36px;gap:22px}
