@@ -7,7 +7,8 @@ const NOTES = {
   "website-business": ["عربي وإنجليزي، نموذج تواصل وخرائط.", "Arabic and English, contact form and maps."],
   "website-professional": ["تصميم مخصص عربي وإنجليزي، لوحة تحكم كاملة للمحتوى والهوية، مقالات، SEO وإحصائيات الزوار، استضافة ودومين مجانيان لأول سنة، 3 تعديلات.", "Custom Arabic and English design, full content and identity dashboard, articles, SEO and visitor statistics, free hosting and domain for the first year, 3 revisions."],
   "website-integrated": ["بريد داخلي، صلاحيات موظفين، دعم فني سنة.", "Internal email, staff permissions, one year of support."],
-  "website-company": ["موقع رسمي متكامل بعدة أقسام، عربي وإنجليزي، تصميم مخصص، لوحة تحكم، إيميل رسمي وتهيئة SEO كاملة.", "Complete multi-section official website in Arabic and English, with custom design, a dashboard, official email and full SEO."],
+  "website-official-pro": ["موقع رسمي عربي وإنجليزي، حتى 6 صفحات، لوحة تحكم، إيميل رسمي واحد وSEO أساسي.", "Official Arabic and English website, up to 6 pages, dashboard, 1 official email and basic SEO."],
+  "website-premium": ["كل ما في الاحترافية، حتى 12 صفحة، حتى 5 إيميلات، SEO متقدم وخرائط قوقل، ونموذج طلب وكتابة محتوى.", "Everything in Professional, up to 12 pages, up to 5 emails, advanced SEO and Google Maps, a request form and content writing."],
 };
 const row = (p, en) => ({ label: p.title[en ? 1 : 0], price: p.price.toLocaleString("en-US") + (en ? " SAR" : " ريال"), note: NOTES[p.slug][en ? 1 : 0] });
 const ROWS = { ar: SERVICE_PACKAGES.map((p) => row(p, false)), en: SERVICE_PACKAGES.map((p) => row(p, true)) };

@@ -1,6 +1,6 @@
 /*
  * /packages and /en/packages in the Lumen design (adapted from Lumen, MIT, app/lumen/vendor/LICENSE).
- * Same URL and SEO metadata as before; the companies package and the add-ons in Lumen's pricing section.
+ * Same URL and SEO metadata as before; the Professional and Premium packages in Lumen's pricing section.
  */
 import { getContent } from "@/lib/content";
 import { localize, prefix } from "@/lib/i18n";
