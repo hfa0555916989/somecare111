@@ -23,16 +23,16 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const pageSrc = () =>
   [read("../app/offer/page.js"), read("../app/offer/OfferLanding.js"), read("../lib/offer-landing.js")].join("\n");
 
-test("the 780 SAR offer page stays off the main nav and main pricing", () => {
+test("the 550 SAR offer page stays off the main nav and main pricing", () => {
   assert.equal(OFFER_PATH, "/offer");
-  assert.equal(OFFER_PRICE, 780);
+  assert.equal(OFFER_PRICE, 550);
   assert.equal(OFFER_NAME, "باقة الانطلاقة");
   assert.equal(MENU_NAV.some((item) => item.path === "/offer" || item.id === "offer"), false);
   assert.equal(RESERVED_SLUGS.has("offer"), true);
   const home = read("../app/lumen/LumenHome.js") + read("../app/page.js") + read("../lib/lumen-copy.js");
   const packages = read("../app/lumen/LumenPackages.js") + read("../app/packages/page.js");
   const chrome = read("../app/SiteChrome.js") + read("../lib/sitelinks.js");
-  assert.doesNotMatch(home, /\/offer|باقة الانطلاقة|780/);
+  assert.doesNotMatch(home, /\/offer|باقة الانطلاقة|550|780/);
   assert.doesNotMatch(packages, /\/offer|باقة الانطلاقة/);
   assert.doesNotMatch(chrome, /path: "\/offer"/);
   assert.match(read("../app/sitemap.js"), /\/offer/);
@@ -40,7 +40,7 @@ test("the 780 SAR offer page stays off the main nav and main pricing", () => {
 
 test("offer copy stays within the package facts and required contact rules", () => {
   const src = pageSrc();
-  assert.equal(OFFER_TITLE, "موقع لنشاطك بـ 780 ريال | المطور حسن");
+  assert.equal(OFFER_TITLE, "موقع لنشاطك بـ 550 ريال | المطور حسن");
   assert.equal(OFFER_PHONE, "0555916989");
   assert.equal(OFFER_WHATSAPP, "966555916989");
   assert.match(offerWaHref(), /^https:\/\/wa\.me\/966555916989\?text=/);
@@ -61,9 +61,10 @@ test("offer copy stays within the package facts and required contact rules", () 
   assert.doesNotMatch(read("../app/offer/page.js"), /موقع تعريفي|مواقع تعريفية/);
   assert.match(read("../app/layout.js"), /x-offer-page/);
   assert.match(read("../app/offer/OfferLanding.js"), /href="\/packages"/);
-  const visiblePrice = read("../app/offer/OfferLanding.js").match(/780/g) || [];
+  const visiblePrice = read("../app/offer/OfferLanding.js").match(/780|550/g) || [];
   assert.equal(visiblePrice.length, 0);
   assert.match(read("../app/offer/OfferLanding.js"), /\{OFFER_PRICE\}/);
+  assert.doesNotMatch(pageSrc(), /780/);
 });
 
 test("offer portfolio reuses existing work and skips excluded sites", () => {
