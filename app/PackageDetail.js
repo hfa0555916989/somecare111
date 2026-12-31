@@ -13,14 +13,16 @@ import AllPackagesButton from "./AllPackagesButton";
 import { OfferPrice, StoreDiscountStrip } from "./OfferPrice";
 import { getDiscounts } from "@/lib/discounts-store";
 import { packageSellPrice } from "@/lib/package-offers";
+import { premiumLanding } from "@/lib/premium-landing";
 
 export function packageMeta(slug, lang) {
   const p = resolvePackageRoute(slug)?.pkg;
   if (!p) return {};
   const en = lang === "en";
-  const title = `${packageTitle(p, lang)} ${en ? `for ${formatPrice(p.price)} SAR` : `بـ ${formatPrice(p.price)} ريال`} | ${en ? "Developer Hassan" : "المطور حسن"}`;
+  const landing = p.slug === "website-premium" ? premiumLanding(lang) : null;
+  const title = landing?.title || `${packageTitle(p, lang)} ${en ? `for ${formatPrice(p.price)} SAR` : `بـ ${formatPrice(p.price)} ريال`} | ${en ? "Developer Hassan" : "المطور حسن"}`;
   const features = p.cardFeatures ? p.cardFeatures[en ? "en" : "ar"] : packageFeatures(p, lang);
-  const description = isAnnualPlan(p)
+  const description = landing?.description || (isAnnualPlan(p)
     ? en
       ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR a year, paid upfront, with no monthly option. ${features.join(", ")}.`
       : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال سنوياً تُدفع مقدّماً، بلا خيار شهري: ${features.join("، ")}.`
@@ -34,7 +36,7 @@ export function packageMeta(slug, lang) {
       : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة: ${features.slice(0, 4).join("، ")}.`
     : en
     ? `${packageTitle(p, "en")}: ${formatPrice(p.price)} SAR one-time. ${features.slice(0, 4).join(", ")}. Domain, hosting and one year of support included. Delivery: ${p.delivery[1]}.`
-    : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة: ${features.slice(0, 4).join("، ")}. يشمل الدومين والاستضافة والدعم الفني لسنة. مدة التسليم: ${p.delivery[0]}.`;
+    : `${packageTitle(p, "ar")} بـ ${formatPrice(p.price)} ريال مرة واحدة: ${features.slice(0, 4).join("، ")}. يشمل الدومين والاستضافة والدعم الفني لسنة. مدة التسليم: ${p.delivery[0]}.`);
   const path = packagePath(p, lang);
   const image = { url: packageImage(p), width: 1080, height: 1350, alt: packageTitle(p, lang) };
   return {
@@ -56,6 +58,7 @@ export default async function PackageDetail({ slug, lang }) {
   const cat = categoryOf(p);
   const home = prefix(c.lang) || "/";
   const title = packageTitle(p, L);
+  const landing = p.slug === "website-premium" ? premiumLanding(L) : null;
   const features = packageFeatures(p, L);
   const highlights = p.cardFeatures ? p.cardFeatures[L] : null;
   const inherited = highlights ? features.filter((f) => !highlights.includes(f)) : [];
@@ -79,7 +82,7 @@ export default async function PackageDetail({ slug, lang }) {
         "@type": "Product",
         name: title,
         image: `${site}${packageImage(p)}`,
-        description: features.join(en ? ", " : "، "),
+        description: landing?.description || features.join(en ? ", " : "، "),
         brand: { "@type": "Brand", name: en ? "Developer Hassan" : "المطور حسن" },
         offers: { "@type": "Offer", price: String(packageSellPrice(p, Date.now(), discounts)), priceCurrency: "SAR", availability: "https://schema.org/InStock", url },
       },
@@ -101,8 +104,8 @@ export default async function PackageDetail({ slug, lang }) {
               <span aria-current="page">{en ? p.en : p.ar}</span>
             </nav>
             {from && <p className="lm-moved" role="note">{LC.moved} <a href={packagePath(p, L)}>{title}</a></p>}
-            <span className="lm-eyebrow" style={{ marginTop: 22 }}>{en ? cat.en : cat.ar}</span>
-            <h1 className="lm-display">{title}</h1>
+            <span className="lm-eyebrow" style={{ marginTop: 22 }}>{landing ? landing.eyebrow : en ? cat.en : cat.ar}</span>
+            <h1 className="lm-display">{landing ? landing.h1 : title}</h1>
             <div className="lm-pkd-price"><b>{formatPrice(sell)}</b><small>{en ? "SAR, one-time payment" : "ريال، تُدفع مرة واحدة"}</small></div>
             <p className="lm-lead">{p.subtitle ? p.subtitle[en ? 1 : 0] : en ? cat.leadEn : cat.leadAr}</p>
             <div className="lm-hero-ctas" style={{ marginTop: 30 }}>
@@ -120,6 +123,21 @@ export default async function PackageDetail({ slug, lang }) {
           </div>
         </div>
       </section>
+      {landing && (
+        <section className="lm-pkd-about lm-solid lm-edge">
+          <div className="lm-wrap">
+            <div className="lm-sec-head">
+              <span className="lm-eyebrow">{landing.sectionEyebrow}</span>
+              {landing.blocks.map((block) => (
+                <div key={block.h2} className="lm-pkd-about-block">
+                  <h2 className="lm-h2">{block.h2}</h2>
+                  <p className="lm-lead">{block.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <section className="lm-pkd-cols lm-solid lm-edge">
         <div className="lm-wrap">
           <div className="lm-plans" data-reveal>

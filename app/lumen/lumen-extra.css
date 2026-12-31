@@ -85,6 +85,11 @@
 .lm .lm-pkd-price{display:flex;align-items:baseline;gap:10px;margin:6px 0 20px}
 .lm .lm-pkd-price b{font-size:clamp(52px,6vw,84px);font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .lm .lm-pkd-price small{font-size:15px;color:var(--fg-50)}
+.lm .lm-pkd-about{padding:clamp(48px,7vw,90px) 0}
+.lm .lm-pkd-about .lm-sec-head{margin-bottom:0;gap:28px}
+.lm .lm-pkd-about-block{display:grid;gap:16px}
+.lm .lm-pkd-about .lm-h2{font-size:clamp(28px,3.6vw,48px)}
+.lm .lm-pkd-about .lm-lead{max-width:68ch}
 .lm .lm-pkd-cols{padding:clamp(60px,8vw,110px) 0}
 .lm .lm-pkd-cols .lm-plans{margin-top:0;grid-template-columns:1.3fr 1fr}
 .lm .lm-pkd-cols .lm-plan ul{border-top:0;padding-top:0}
