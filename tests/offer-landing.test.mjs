@@ -23,9 +23,9 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const pageSrc = () =>
   [read("../app/offer/page.js"), read("../app/offer/OfferLanding.js"), read("../lib/offer-landing.js")].join("\n");
 
-test("the 550 SAR offer page stays off the main nav and main pricing", () => {
+test("the 320 SAR offer page stays off the main nav and main pricing", () => {
   assert.equal(OFFER_PATH, "/offer");
-  assert.equal(OFFER_PRICE, 550);
+  assert.equal(OFFER_PRICE, 320);
   assert.equal(OFFER_NAME, "باقة الانطلاقة");
   assert.equal(MENU_NAV.some((item) => item.path === "/offer" || item.id === "offer"), false);
   assert.equal(RESERVED_SLUGS.has("offer"), true);
@@ -40,7 +40,7 @@ test("the 550 SAR offer page stays off the main nav and main pricing", () => {
 
 test("offer copy stays within the package facts and required contact rules", () => {
   const src = pageSrc();
-  assert.equal(OFFER_TITLE, "موقع لنشاطك بـ 550 ريال | المطور حسن");
+  assert.equal(OFFER_TITLE, "موقع لنشاطك بـ 320 ريال | المطور حسن");
   assert.equal(OFFER_PHONE, "0555916989");
   assert.equal(OFFER_WHATSAPP, "966555916989");
   assert.match(offerWaHref(), /^https:\/\/wa\.me\/966555916989\?text=/);
@@ -61,10 +61,10 @@ test("offer copy stays within the package facts and required contact rules", () 
   assert.doesNotMatch(read("../app/offer/page.js"), /موقع تعريفي|مواقع تعريفية/);
   assert.match(read("../app/layout.js"), /x-offer-page/);
   assert.match(read("../app/offer/OfferLanding.js"), /href="\/packages"/);
-  const visiblePrice = read("../app/offer/OfferLanding.js").match(/780|550/g) || [];
+  const visiblePrice = read("../app/offer/OfferLanding.js").match(/780|550|320/g) || [];
   assert.equal(visiblePrice.length, 0);
   assert.match(read("../app/offer/OfferLanding.js"), /\{OFFER_PRICE\}/);
-  assert.doesNotMatch(pageSrc(), /780/);
+  assert.doesNotMatch(pageSrc(), /780|550/);
 });
 
 test("offer portfolio reuses existing work and skips excluded sites", () => {
