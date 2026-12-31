@@ -16,6 +16,7 @@ const localContent = async () => localize(await getContent(), await pageLang());
 
 export async function generateMetadata() {
   const c = await localContent();
+  const offerPage = (await headers()).get("x-offer-page") === "1";
   const title = plain(c.seo.title);
   const description = c.seo.description;
   const images = c.seo.ogImage ? [c.seo.ogImage] : undefined;
@@ -24,7 +25,7 @@ export async function generateMetadata() {
     metadataBase: new URL(siteUrl(c)),
     title,
     description,
-    ...(c.seo.keywords ? { keywords: String(c.seo.keywords) } : {}),
+    ...(!offerPage && c.seo.keywords ? { keywords: String(c.seo.keywords) } : {}),
     applicationName: c.brand.name,
     openGraph: { type: "website", locale: ui(c.lang).locale, siteName: c.brand.name, title, description, images },
     twitter: { card: "summary_large_image", title, description, images, ...(handle ? { site: handle, creator: handle } : {}) },
@@ -60,6 +61,7 @@ const initScript = (mode) =>
 
 export default async function RootLayout({ children }) {
   const c = await localContent();
+  const offerPage = (await headers()).get("x-offer-page") === "1";
   const L = ui(c.lang);
   const t = c.theme;
   const site = siteUrl(c);
@@ -143,7 +145,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\u003c") }} />
+        {!offerPage && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\u003c") }} />}
         <Tracking t={c.tracking} />
         <SbcSeal />
       </body>
