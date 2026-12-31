@@ -16,6 +16,7 @@ export default async function sitemap() {
   return [
     { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1, alternates: { languages: both("") } },
     { url: `${base}/en`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9, alternates: { languages: both("") } },
+    { url: `${base}/offer`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
     ...MENU_NAV.flatMap((item) => [
       { url: `${base}${item.path}`, lastModified: dated, changeFrequency: "weekly", priority: 0.8, alternates: { languages: both(item.path) } },
       { url: `${base}/en${item.path}`, lastModified: dated, changeFrequency: "weekly", priority: 0.7, alternates: { languages: both(item.path) } },

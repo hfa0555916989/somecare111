@@ -29,6 +29,13 @@ export function proxy(req) {
     return NextResponse.rewrite(url);
   }
 
+  // صفحة العرض الإعلانية: نمرّر علامة حتى لا ترث عبارات التخصص من تخطيط الموقع
+  if (pathname === "/offer" || pathname.startsWith("/offer/")) {
+    const headers = new Headers(req.headers);
+    headers.set("x-offer-page", "1");
+    return NextResponse.next({ request: { headers } });
+  }
+
   if (pathname === "/go" || pathname.startsWith("/go/")) {
     const headers = new Headers(req.headers);
     const forwarded = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim()
@@ -45,5 +52,5 @@ export function proxy(req) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/admin552255", "/admin552255/:path*", "/en", "/en/:path*", "/go", "/go/:path*"],
+  matcher: ["/admin", "/admin/:path*", "/admin552255", "/admin552255/:path*", "/en", "/en/:path*", "/go", "/go/:path*", "/offer", "/offer/:path*"],
 };
