@@ -5,11 +5,12 @@ import {
   OFFER_DESCRIPTION,
   OFFER_FAQ,
   OFFER_FEATURES,
+  OFFER_FEATURE_TITLES,
   OFFER_NAME,
+  OFFER_PACKAGES_NOTE,
   OFFER_PHONE,
   OFFER_PRICE,
   OFFER_STEPS,
-  OFFER_UPGRADE_NOTE,
   OFFER_WORK,
   offerTelHref,
   offerWaHref,
@@ -92,15 +93,15 @@ export default async function OfferLanding() {
               <p className="of-kicker"><i aria-hidden="true" />عرض خاص للأنشطة في السعودية</p>
               <h1>موقع لنشاطك <em>يليق بهويتك</em> ويوصلك بعميلك</h1>
               <p className="of-lead">
-                {OFFER_NAME}: موقع عربي من صفحة إلى 3 صفحات، بتصميم مخصص على هوية نشاطك، مع واتساب ونموذج تواصل وخرائط قوقل. تسليم خلال 5 أيام.
+                {OFFER_NAME}: موقع بتصميم جذاب بالعربي والإنجليزي حتى 3 صفحات، مع لوحة تحكم وتهيئة SEO وإيميل رسمي وواتساب ونموذج تواصل وخرائط قوقل. تسليم خلال 5 أيام.
               </p>
               <div className="of-hero-ctas">
                 <WaBtn className="of-btn of-btn-gold of-btn-lg">اطلب الباقة عبر واتساب</WaBtn>
                 <a className="of-btn of-btn-ghost of-btn-lg" href="#package">تفاصيل الباقة</a>
               </div>
               <ul className="of-hero-points">
-                <li>تصميم على هوية نشاطك</li>
-                <li>دومين واستضافة للسنة الأولى</li>
+                <li>عربي وإنجليزي</li>
+                <li>لوحة تحكم وSEO</li>
                 <li>تسليم خلال 5 أيام</li>
               </ul>
             </div>
@@ -134,7 +135,7 @@ export default async function OfferLanding() {
               </ul>
               <WaBtn className="of-btn of-btn-gold">اطلب الباقة عبر واتساب</WaBtn>
               <p className="of-note">
-                {OFFER_UPGRADE_NOTE}{" "}
+                {OFFER_PACKAGES_NOTE}{" "}
                 <a href="/packages">شاهد باقات الموقع الرئيسي</a>
               </p>
             </article>
@@ -142,9 +143,9 @@ export default async function OfferLanding() {
               <h3>مناسبة لمن يبدأ حضوره على الإنترنت</h3>
               <p>إن كان نشاطك يحتاج موقعاً واضحاً يعرّف بك ويسهّل التواصل، فهذه الباقة تغطي الأساس بدون تعقيد.</p>
               <ul className="of-side-list">
-                <li>صفحات مرتبة على الجوال والكمبيوتر</li>
-                <li>تواصل مباشر عبر واتساب ونموذج</li>
-                <li>ظهور النشاط على خرائط قوقل</li>
+                <li>موقع بالعربي والإنجليزي حتى 3 صفحات</li>
+                <li>لوحة تحكم لتعديل المحتوى</li>
+                <li>إيميل رسمي وتهيئة SEO</li>
               </ul>
             </aside>
           </div>
@@ -157,7 +158,7 @@ export default async function OfferLanding() {
             <div className="of-feats">
               {OFFER_FEATURES.map((item, i) => (
                 <article className="of-feat" key={item}>
-                  <b>{["الموقع والتصميم", "التواصل والخرائط", "الدومين والاستضافة", "التعديل", "التسليم"][i]}</b>
+                  <b>{OFFER_FEATURE_TITLES[i]}</b>
                   <p>{item}</p>
                 </article>
               ))}
