@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: { absolute: OFFER_TITLE },
   description: OFFER_DESCRIPTION,
-  keywords: "باقة الانطلاقة, موقع لنشاطك, تصميم موقع عربي, واتساب, خرائط قوقل, المطور حسن",
+  keywords: "باقة الانطلاقة, موقع لنشاطك, تصميم موقع عربي وإنجليزي, لوحة تحكم, واتساب, خرائط قوقل, المطور حسن",
   alternates: { canonical: OFFER_PATH },
   robots: { index: true, follow: true },
   openGraph: {

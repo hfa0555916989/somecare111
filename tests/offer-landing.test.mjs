@@ -5,6 +5,7 @@ import {
   OFFER_DESCRIPTION,
   OFFER_FAQ,
   OFFER_FEATURES,
+  OFFER_FEATURE_TITLES,
   OFFER_NAME,
   OFFER_PATH,
   OFFER_PHONE,
@@ -46,8 +47,22 @@ test("offer copy stays within the package facts and required contact rules", () 
   assert.match(offerWaHref(), /^https:\/\/wa\.me\/966555916989\?text=/);
   assert.match(offerWaHref(), new RegExp(encodeURIComponent(OFFER_WA_TEXT)));
   assert.equal(offerTelHref(), "tel:+966555916989");
-  assert.equal(OFFER_FEATURES.length, 5);
+  assert.equal(OFFER_FEATURES.length, 8);
+  assert.equal(OFFER_FEATURE_TITLES.length, 8);
+  assert.deepEqual(OFFER_FEATURES, [
+    "موقع بتصميم جذاب بالعربي والإنجليزي (حتى 3 صفحات)",
+    "لوحة تحكم تعدّل منها محتواك",
+    "تهيئة لمحركات البحث (SEO)",
+    "ربط إيميل رسمي باسم نشاطك",
+    "زر واتساب ونموذج تواصل وخرائط قوقل",
+    "الاستضافة والدومين لأول سنة",
+    "جولة تعديل واحدة",
+    "تسليم خلال 5 أيام",
+  ]);
   assert.equal(OFFER_FAQ.length, 4);
+  assert.match(OFFER_DESCRIPTION, /بالعربي والإنجليزي/);
+  assert.match(OFFER_DESCRIPTION, /لوحة تحكم/);
+  assert.doesNotMatch(src, /موقع عربي من|موقع عربي فقط|الباقات الأعلى|النسخة الإنجليزية ضمن/);
   assert.match(OFFER_TRUST, /FL-273857775/);
   assert.match(OFFER_TRUST, /0000341941/);
   assert.match(src, /dir="ltr"/);
