@@ -15,7 +15,7 @@ test("the homepage targets introductory websites only, and the cybersecurity pag
   assert.deepEqual(HOME_LANDING.ar.doors.map((d) => d.href), ["/packages", "/works"]);
   assert.deepEqual(HOME_LANDING.en.doors.map((d) => d.href), ["/packages", "/works"]);
   assert.match(HOME_TITLE_AR, /تصميم مواقع تعريفية/);
-  assert.match(HOME_DESC_EN, /introductory websites/);
+  assert.match(HOME_DESC_EN, /Launch package/);
   assert.doesNotMatch(HOME_DESC_EN, /store|app/i);
   assert.match(HOME_TITLE_AR, /تصميم مواقع تعريفية للشركات/);
   assert.doesNotMatch(page, /<Security s=\{sec\}/);

@@ -5,7 +5,9 @@
 import { getContent } from "@/lib/content";
 import { localize, prefix } from "@/lib/i18n";
 import { homeSections } from "@/lib/home-sections";
-import { lumenCopy, fmt, PKG_PRO, PKG_PREMIUM, FL_NO } from "@/lib/lumen-copy";
+import { lumenCopy, fmt, FL_NO } from "@/lib/lumen-copy";
+import { OFFER_NAME, OFFER_PRICE } from "@/lib/offer-landing";
+import { PUBLIC_PACKAGES } from "@/lib/public-packages";
 
 import { LumenShell, LumenPricing, LumenFaq, LumenCta, WorkMarquee, Em, Arrow, Check, waLinkOf, faqJsonLd } from "./LumenParts";
 
@@ -162,7 +164,7 @@ function Bento({ L }) {
           </article>
           <article className="lm-cell lm-spot lm-s3">
             <div className="lm-panel lm-budget">
-              <div className="lm-budget-top"><b id="lm-spend" data-to={PKG_PRO.price}>{fmt(PKG_PRO.price)}</b><span>{B.price.of}</span></div>
+              <div className="lm-budget-top"><b id="lm-spend" data-to={OFFER_PRICE}>{fmt(OFFER_PRICE)}</b><span>{B.price.of}</span></div>
               <div className="lm-meter"><i /><u /></div>
               <div className="lm-budget-rows">
                 {B.price.rows.map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}
@@ -198,7 +200,7 @@ function Console({ L }) {
                 {C.side.map((s, i) => <a key={s} className={i === 0 ? "act" : ""}>{ic}{s}</a>)}
                 <div className="lm-sep" />
                 <small>{C.sideLabel}</small>
-                <a>{PKG_PREMIUM.title[L.dir === "rtl" ? 0 : 1]}</a><a>{PKG_PRO.title[L.dir === "rtl" ? 0 : 1]}</a>
+                <a>{PUBLIC_PACKAGES[0].title[L.dir === "rtl" ? 0 : 1]}</a>
               </aside>
               <div className="lm-mock-main">
                 <div className="lm-mock-h"><h4>{C.h4} <span>{C.h4s}</span></h4><div className="lm-mock-tabs"><span className="act">{C.tabs[0]}</span><span>{C.tabs[1]}</span></div></div>

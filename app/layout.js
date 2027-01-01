@@ -79,9 +79,7 @@ export default async function RootLayout({ children }) {
   const founder = a.show !== false && a.name
     ? { "@type": "Person", name: a.name, alternateName: c.lang === "en" ? undefined : "Developer Hassan", jobTitle: a.role || undefined, image: abs(a.photo) }
     : undefined;
-  const knowsAbout = [
-    ...(c.packages || []).map((p) => p?.name),
-  ].filter(Boolean);
+  const knowsAbout = ["باقة الانطلاقة"];
   const ld = {
     "@context": "https://schema.org",
     "@graph": [

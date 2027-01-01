@@ -33,8 +33,8 @@ test("the 320 SAR offer page stays off the main nav and main pricing", () => {
   const home = read("../app/lumen/LumenHome.js") + read("../app/page.js") + read("../lib/lumen-copy.js");
   const packages = read("../app/lumen/LumenPackages.js") + read("../app/packages/page.js");
   const chrome = read("../app/SiteChrome.js") + read("../lib/sitelinks.js");
-  assert.doesNotMatch(home, /\/offer|باقة الانطلاقة|550|780/);
-  assert.doesNotMatch(packages, /\/offer|باقة الانطلاقة/);
+  assert.doesNotMatch(home, /href=["']\/offer|550|780|4,800|7,300/);
+  assert.doesNotMatch(packages, /href=["']\/offer|4,800|7,300/);
   assert.doesNotMatch(chrome, /path: "\/offer"/);
   assert.match(read("../app/sitemap.js"), /\/offer/);
 });

@@ -14,7 +14,7 @@ export default async function IntroLanding({ lang = "ar", path = "/" }) {
   const en = c.lang === "en";
   const wa = makeWaLink(c);
   const home = prefix(c.lang) || "/";
-  const h1 = en ? "Introductory website design" : "تصميم المواقع التعريفية";
+  const h1 = en ? "Website design" : "تصميم المواقع";
   return (
     <>
       <SiteHeader c={c} icon={<WaIcon size={18} />} altPath={path} />
@@ -26,19 +26,19 @@ export default async function IntroLanding({ lang = "ar", path = "/" }) {
             <span aria-current="page">{h1}</span>
           </nav>
           <h1>{h1}</h1>
-          <p className="hero-specialty">{en ? SPECIALTY.en : SPECIALTY.ar}</p>
+          <p className="hero-specialty">{en ? "A website for your business, in Arabic and English." : "موقع لنشاطك بتصميم جذاب، عربي وإنجليزي."}</p>
           <p className="sub">
             {en
-              ? "Official company websites. Professional 4,800 SAR, Premium 7,300 SAR."
-              : "مواقع رسمية للشركات. الاحترافية 4,800 ريال، والمميزة 7,300 ريال."}
+              ? "Launch package: 320 SAR."
+              : "باقة الانطلاقة: 320 ريال."}
           </p>
           <SbcCertificateBadge lang={c.lang} compact variant="page" />
           <PackageTiers lang={c.lang} />
           <IntroAddons lang={c.lang} />
           <AllPackagesButton lang={c.lang} />
           <p className="page-cta">
-            <a className="btn" href={wa(en ? "Introductory website" : "موقع تعريفي")} target="_blank" rel="noopener">
-              <WaIcon size={18} /> {en ? "Order your introductory website" : "اطلب موقعك التعريفي"}
+            <a className="btn" href={wa(en ? "Launch package" : "باقة الانطلاقة")} target="_blank" rel="noopener">
+              <WaIcon size={18} /> {en ? "Order the Launch package" : "اطلب باقة الانطلاقة"}
             </a>
           </p>
         </div>

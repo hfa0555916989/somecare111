@@ -34,7 +34,7 @@ export default async function LumenPackages({ lang }) {
             </nav>
             <h1 className="lm-display">{en ? page.en : L.page.packagesH1}</h1>
             <p className="lm-specialty">{L.specialty}</p>
-            <p className="lm-lead">{c.titles?.packagesSub}</p>
+            <p className="lm-lead">{en ? "Launch package for 320 SAR." : "باقة الانطلاقة بـ 320 ريال."}</p>
             <div className="lm-hero-ctas" style={{ marginTop: 30 }}>
               <a href={wa()} target="_blank" rel="noopener" className="lm-btn lm-btn-primary lm-btn-lg lm-magnetic">{L.cta.wa}</a>
               <a href="#pricing" className="lm-btn lm-btn-ghost lm-btn-lg">{L.hero.ctaPackages}</a>
