@@ -16,27 +16,25 @@ const COPY = {
   ar: {
     servicesLead: "متخصصون في المواقع التعريفية — موقعك يعكس هويتك جيداً. نبني من الرياض مواقع تعريفية فقط، ونتقنها.",
     worksLead: "مواقع تعريفية حقيقية منشورة وتعمل الآن، افتحها وشاهد الشكل قبل أن تطلب.",
-    packagesLead: "الباقة الاحترافية بـ 4,800 ريال، والباقة المميزة بـ 7,300 ريال.",
-    blogLead: "مقالات عن تصميم المواقع الرسمية وأسعارها. الاحترافية 4,800 والمميزة 7,300 ريال.",
+    packagesLead: "باقة الانطلاقة بـ 320 ريال.",
+    blogLead: "مقالات عن تصميم المواقع. باقة الانطلاقة 320 ريال.",
     guides: "صفحات الشرح",
     posts: "المقالات",
     ask: "اطلب هذه الخدمة",
     services: [
-      { href: "/packages/website-official-pro", title: "الباقة الاحترافية", text: "موقع رسمي عربي وإنجليزي بتصميم مخصص، حتى 6 صفحات، لوحة تحكم، إيميل رسمي واحد وSEO أساسي: 4,800 ريال مرة واحدة." },
-      { href: "/packages/website-premium", title: "الباقة المميزة", text: "كل ما في الاحترافية، حتى 12 صفحة، حتى 5 إيميلات، SEO متقدم وخرائط قوقل، نموذج طلب وكتابة محتوى: 7,300 ريال مرة واحدة." },
+      { href: "/packages", title: "باقة الانطلاقة", text: "موقع بتصميم جذاب بالعربي والإنجليزي حتى 3 صفحات، لوحة تحكم، SEO، إيميل رسمي، واتساب ونموذج تواصل وخرائط قوقل: 320 ريال مرة واحدة." },
     ],
   },
   en: {
     servicesLead: "Specialists in introductory websites — a website that truly reflects your identity. From Riyadh, we build introductory websites only, and we do them well.",
     worksLead: "Real introductory websites that are live now. Open them and see the look before you order.",
-    packagesLead: "Professional package for 4,800 SAR, and Premium for 7,300 SAR.",
-    blogLead: "The articles are written in Arabic. Professional 4,800 and Premium 7,300 SAR.",
+    packagesLead: "Launch package for 320 SAR.",
+    blogLead: "The articles are written in Arabic. Launch package 320 SAR.",
     guides: "Guides",
     posts: "Articles",
     ask: "Ask about this service",
     services: [
-      { href: "/en/packages/website-official-pro", title: "Professional Package", text: "Official Arabic and English website with custom design, up to 6 pages, dashboard, 1 official email and basic SEO: 4,800 SAR one-time." },
-      { href: "/en/packages/website-premium", title: "Premium Package", text: "Everything in Professional, up to 12 pages, up to 5 emails, advanced SEO and Google Maps, a request form and content writing: 7,300 SAR one-time." },
+      { href: "/en/packages", title: "Launch package", text: "Attractive Arabic and English website up to 3 pages, dashboard, SEO, official email, WhatsApp, contact form and Google Maps: 320 SAR one-time." },
     ],
   },
 };

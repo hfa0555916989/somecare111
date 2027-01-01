@@ -1,4 +1,5 @@
 import { BUILD_CATEGORIES, CATEGORIES, SUPPORT_TERMS, priceUnit, packageFeatures, packageNewFeatures, packagePath, packagesIn, packageSpecs } from "@/lib/service-packages";
+import { PUBLIC_PACKAGES, publicPackagePath } from "@/lib/public-packages";
 import { OfferPrice, StartsFromOffer, StoreDiscountStrip } from "./OfferPrice";
 import PackageCompare from "./PackageCompare";
 import AllPackagesButton from "./AllPackagesButton";
@@ -40,7 +41,7 @@ export function TierCard({ p, lang }) {
   const delivery = packageSpecs(p, lang).find((r) => r[0] === (en ? "Delivery" : "مدة التسليم") || r[0] === (en ? "Response time" : "سرعة الرد"));
   const term = p.plan === "annual" ? packageSpecs(p, lang).find((r) => r[0] === (en ? "Term" : "مدة الباقة")) : null;
   return (
-    <a className={"tier" + (p.featured ? " tier-featured" : "") + (p.premium ? " tier-premium" : "")} href={packagePath(p, lang)}>
+    <a className={"tier" + (p.featured ? " tier-featured" : "") + (p.premium ? " tier-premium" : "")} href={p.slug === "launch" ? publicPackagePath(lang) : packagePath(p, lang)}>
       {p.featured && <span className="tier-badge">{p.badge ? p.badge[en ? 1 : 0] : p.cat === "support" ? (en ? "Recommended" : "الخيار المقترح") : en ? "Most requested" : "الأكثر طلباً"}</span>}
       {p.premium && <span className="tier-badge tier-badge-premium">{en ? "Annual" : "سنوية"}</span>}
       <h3>{p.title ? p.title[en ? 1 : 0] : en ? p.en : p.ar}</h3>
@@ -84,8 +85,8 @@ export function TierGroup({ cat, lang, heading = "h2", strip = true, allLink = f
         </small>
       </H>
       {c.yearly && <p className="sub">{en ? c.leadEn : c.leadAr}</p>}
-      <div className={"tier-grid" + (packagesIn(cat).length >= 4 ? " tier-grid-4" : "")}>
-        {packagesIn(cat).map((p) => (
+      <div className={"tier-grid" + ((cat === "intro" ? PUBLIC_PACKAGES : packagesIn(cat)).length >= 4 ? " tier-grid-4" : "")}>
+        {(cat === "intro" ? PUBLIC_PACKAGES : packagesIn(cat)).map((p) => (
           <TierCard key={p.slug} p={p} lang={lang} />
         ))}
         {c.custom && <CustomTierCard c={c} lang={lang} />}
@@ -105,8 +106,8 @@ export default function PackageTiers({ lang, only, title, lead, strip = true, al
       <p className="sub">
         {lead ||
           (en
-            ? "Professional for 4,800 SAR, and Premium for 7,300 SAR. Open a package to see its full specifications."
-            : "الباقة الاحترافية بـ 4,800 ريال، والباقة المميزة بـ 7,300 ريال. افتح الباقة لترى مواصفاتها الكاملة.")}
+            ? "Launch package for 320 SAR. Paid once."
+            : "باقة الانطلاقة بـ 320 ريال. تُدفع مرة واحدة.")}
       </p>
       {cats.map((c) => (
         <TierGroup key={c.id} cat={c.id} lang={lang} heading="h3" strip={strip} allLink={allLink} />
@@ -122,7 +123,7 @@ export function StartsFromLinks({ lang, cats = ["intro"] }) {
   return (
     <ul className="tier-links">
       <li>
-        <a href={base + "#tiers-intro"}>{en ? "Official website: from 4,800 SAR" : "الموقع الرسمي: من 4,800 ريال"}</a>
+        <a href={base + "#tiers-intro"}>{en ? "Launch package: 320 SAR" : "باقة الانطلاقة: 320 ريال"}</a>
       </li>
       <li>
         <a href={base + "#addons"}>{en ? "Add-on services (separate from the packages)" : "الخدمات الإضافية (منفصلة عن الباقات)"}</a>

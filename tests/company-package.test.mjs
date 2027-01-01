@@ -7,24 +7,16 @@ import { isDiscountable } from "../lib/discounts.js";
 
 const company = packageForDoc("website-companies");
 
-test("two official website packages are offered: Professional 4,800 and Premium 7,300", () => {
-  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["website-official-pro", 4800], ["website-premium", 7300]]);
-  const [pro, premium] = SERVICE_PACKAGES;
-  assert.equal(pro.featured, undefined);
-  assert.equal(premium.featured, true);
-  assert.deepEqual(premium.badge, ["الأكثر طلباً للشركات", "Most chosen by companies"]);
-  assert.equal(pro.cardFeatures.ar.length, pro.cardFeatures.en.length);
-  assert.equal(premium.cardFeatures.ar.length, premium.cardFeatures.en.length);
-  assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-comprehensive"), false);
-  assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-introductory"), false);
-  assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-company"), false);
+test("the only live website package is the Launch package at 320", () => {
+  assert.deepEqual(SERVICE_PACKAGES.map((p) => [p.slug, p.price]), [["launch", 320]]);
+  const [launch] = SERVICE_PACKAGES;
+  assert.equal(launch.cardFeatures.ar.length, launch.cardFeatures.en.length);
+  assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-official-pro"), false);
+  assert.equal(SERVICE_PACKAGES.some((p) => p.slug === "website-premium"), false);
   assert.deepEqual(INTRO_ADDONS, []);
-  assert.equal(packageWaHref(pro, "ar"), "https://wa.me/966555916989?text=" + encodeURIComponent("السلام عليكم، أرغب في الباقة الاحترافية (4,800 ريال)"));
-  assert.equal(packageWaHref(pro, "en"), "https://wa.me/966555916989?text=" + encodeURIComponent("Hello, I would like the Professional Package (4,800 SAR)"));
-  assert.equal(packageWaHref(premium, "ar"), "https://wa.me/966555916989?text=" + encodeURIComponent("السلام عليكم، أرغب في الباقة المميزة (7,300 ريال)"));
-  assert.equal(packageWaHref(premium, "en"), "https://wa.me/966555916989?text=" + encodeURIComponent("Hello, I would like the Premium Package (7,300 SAR)"));
+  assert.equal(packageWaHref(launch, "ar"), "https://wa.me/966555916989?text=" + encodeURIComponent("السلام عليكم، أرغب في باقة الانطلاقة"));
   const liveCopy = JSON.stringify(SERVICE_PACKAGES);
-  assert.doesNotMatch(liveCopy, /موقع تعريفي|introductory website/i);
+  assert.doesNotMatch(liveCopy, /موقع تعريفي|introductory website|4,800|7,300|الباقة الاحترافية|الباقة المميزة/i);
 });
 
 test("the removed Companies package stays readable for saved documents and its link is not routable as a package", () => {
@@ -60,13 +52,13 @@ test("the removed Basic and Business packages stay readable for saved documents"
 test("the retired Large Companies package is still readable for saved documents and its link points to the premium package", () => {
   assert.equal(packageForDoc("website-comprehensive").price, 65900);
   assert.equal(packageBySlug("website-comprehensive"), null);
-  assert.equal(resolvePackageRoute("website-comprehensive").pkg.slug, "website-premium");
+  assert.equal(resolvePackageRoute("website-comprehensive").pkg.slug, "launch");
 });
 
 test("retired website-pro stays readable at 7,900 and is not the live Professional package", () => {
   assert.equal(packageForDoc("website-pro").price, 7900);
   assert.equal(packageBySlug("website-pro"), null);
-  assert.equal(resolvePackageRoute("website-pro").pkg.slug, "website-premium");
+  assert.equal(resolvePackageRoute("website-pro").pkg.slug, "launch");
 });
 
 test("company package is annual, 32,000, and not discountable", () => {
@@ -146,5 +138,5 @@ test("local hosting add-on is a 4,500 yearly line and the year is still paid upf
 });
 
 test("packagesIn intro returns both live packages", () => {
-  assert.deepEqual(packagesIn("intro").map((p) => p.slug), ["website-official-pro", "website-premium"]);
+  assert.deepEqual(packagesIn("intro").map((p) => p.slug), ["launch"]);
 });

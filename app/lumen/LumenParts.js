@@ -8,9 +8,9 @@ import "./lumen.css";
 import { prefix } from "@/lib/i18n";
 import { MENU_NAV, navHref } from "@/lib/sitelinks";
 import { PREVIOUS_WORK } from "@/lib/previous-work";
-import { packagePath, packageWaHref } from "@/lib/service-packages";
+import { packageWaHref } from "@/lib/service-packages";
 import { lumenCopy, fmt, SBC_NO } from "@/lib/lumen-copy";
-import { SERVICE_PACKAGES } from "@/lib/service-packages";
+import { PUBLIC_PACKAGES, publicPackagePath } from "@/lib/public-packages";
 import { FloatingButtons } from "../SiteChrome";
 import LumenMotion from "./LumenMotion";
 
@@ -91,7 +91,7 @@ export function LumenFooter({ c }) {
           </div>
           <div><h5>{F.site}</h5><ul>{navLinks(c.lang).map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul></div>
           <div><h5>{F.packages}</h5><ul>
-            {SERVICE_PACKAGES.map((p) => <li key={p.slug}><a href={packagePath(p, c.lang)}>{en ? p.title[1] : p.title[0]}</a></li>)}
+            {PUBLIC_PACKAGES.map((p) => <li key={p.slug}><a href={publicPackagePath(c.lang)}>{en ? p.title[1] : p.title[0]}</a></li>)}
           </ul></div>
           <div><h5>{F.contact}</h5><ul>
             <li><a href={wa} target="_blank" rel="noopener">{F.wa}</a></li>
@@ -137,7 +137,7 @@ export function LumenPricing({ c, active = 0 }) {
   const L = lumenCopy(c.lang);
   const P = L.pricing;
   const en = c.lang === "en";
-  const pk = SERVICE_PACKAGES;
+  const pk = PUBLIC_PACKAGES;
   return (
     <section className="lm-pricing lm-solid" id="pricing">
       <span id="addons" className="lm-anchor" aria-hidden="true" />
@@ -158,7 +158,7 @@ export function LumenPricing({ c, active = 0 }) {
               </ul>
               <div className="lm-plan-ctas">
                 <a href={packageWaHref(p, c.lang)} target="_blank" rel="noopener" className="lm-btn lm-btn-primary lm-magnetic"><WaIcon />{P.order}</a>
-                <a href={packagePath(p, c.lang)} className="lm-plan-link">{P.details} <Arrow /></a>
+                <a href={publicPackagePath(c.lang)} className="lm-plan-link">{P.details} <Arrow /></a>
               </div>
             </article>
           ))}
